@@ -1,7 +1,29 @@
 (() => {
   "use strict";
 
-  const DATA_ROOT = "./v1";
+  // 基于当前脚本绝对地址（<site_root>/assets/app.js）反推 <site_root>/v1/，
+  // 无论部署在根域名、GitHub Pages 仓库子路径 (/<repo>/)、/index.html 或无尾斜杠路径下均不会 404。
+  function resolveDataRootUrl() {
+    if (document.currentScript && document.currentScript.src) {
+      return new URL("../v1/", document.currentScript.src).toString();
+    }
+    const loc = new URL(window.location.href);
+    if (!loc.pathname.endsWith("/") && !loc.pathname.endsWith(".html")) {
+      loc.pathname += "/";
+    }
+    return new URL("./v1/", loc).toString();
+  }
+
+  const DATA_ROOT_URL = resolveDataRootUrl();
+
+  function buildDataUrl(relPath) {
+    const cleanRel = String(relPath || "").replace(/^\/+/, "");
+    if (!cleanRel || cleanRel.includes("..")) {
+      throw new Error(`非法数据路径: ${relPath}`);
+    }
+    return new URL(cleanRel, DATA_ROOT_URL).toString();
+  }
+
   const CATEGORY_NAMES = {
     ai: "人工智能",
     semiconductor: "半导体",
@@ -75,7 +97,8 @@
   }
 
   async function fetchJson(relPath) {
-    const resp = await fetch(`${DATA_ROOT}/${relPath}`, { cache: "no-cache" });
+    const url = buildDataUrl(relPath);
+    const resp = await fetch(url, { cache: "no-cache" });
     if (!resp.ok) {
       throw new Error(`加载 ${relPath} 失败（HTTP ${resp.status}）`);
     }

@@ -52,20 +52,18 @@ python -m http.server 8080 -d sample-data
    git push -u origin main
    ```
 
-### 步骤 B：配置 `GEMINI_API_KEY` Secret
+### 步骤 B：配置 `GEMINI_API_KEY` Secret 并启用 GitHub Actions Pages
 1. 打开 GitHub 仓库页面 -> **Settings** -> 左侧 **Secrets and variables** -> **Actions**。
 2. 点击 **New repository secret**：
    - Name: `GEMINI_API_KEY`
    - Secret: 填入你的 Gemini API Key
 3. 点击 **Add secret** 保存。
+4. 打开仓库 **Settings** -> 左侧 **Pages**：
+   - **Build and deployment / Source**：选择 **`GitHub Actions`**（采用官方 `configure-pages` + `upload-pages-artifact` + `deploy-pages` 部署机制；`gh-pages` 分支仅用于每日持久化保存历史归档，不依赖分支推送触发构建）。
 
-### 步骤 C：首次手动触发工作流并开启 GitHub Pages
+### 步骤 C：首次手动触发工作流并验证线上站点
 1. 打开仓库 **Actions** 页面 -> 选择左侧 **DailyPulse Scheduled Publish** -> 点击 **Run workflow** -> 保持默认参数点击绿色 **Run workflow**。
-2. 等待约 1 分钟运行完成（可在该次运行的 Summary 查看信源成功率、Token 消耗与估算成本；首次运行会自动创建并推送 `gh-pages` 分支）。
-3. 打开仓库 **Settings** -> 左侧 **Pages**：
-   - **Build and deployment / Source**：选择 `Deploy from a branch`
-   - **Branch**：选择 `gh-pages` 与 `/ (root)`，点击 **Save**。
-4. 等待 1～2 分钟后，即可通过以下地址访问网页版日报与静态 JSON 接口：
+2. 等待约 1 分钟，`build`（抓取、摘要、持久化历史到 `gh-pages`、上传 artifact）与 `deploy`（官方部署 Pages）两个 Job 依次完成后，可直接在工作流 Summary 中查看信源成功率、Token 成本与自动输出的线上访问地址：
    - 网页版阅读器：`https://<你的GitHub用户名>.github.io/<仓库名>/`
    - 最新元数据 API：`https://<你的GitHub用户名>.github.io/<仓库名>/v1/manifest.json`
    - 最新日报 API：`https://<你的GitHub用户名>.github.io/<仓库名>/v1/latest.json`

@@ -21,15 +21,19 @@ on:
         required: false
         default: false
 
+# 权限：contents: write 用于读写 gh-pages 持久化历史数据分支；
+# pages: write 与 id-token: write 用于官方 GitHub Pages Artifact 部署。
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
-  group: daily-pulse-publish
+  group: daily-pulse-pages
   cancel-in-progress: false
 
 jobs:
-  generate-and-publish:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 8
 
@@ -52,7 +56,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install --no-build-isolation -e ".[dev]"
 
-      - name: Prepare persistent gh-pages branch directory
+      - name: Restore persistent history from gh-pages branch
         shell: bash
         run: |
           set -euo pipefail
@@ -61,18 +65,18 @@ jobs:
           git init -b gh-pages
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
-            echo "发现已有 gh-pages 分支，拉取历史日报以保留归档并支持跨日去重..."
+            echo "发现已有 gh-pages 持久化分支，恢复历史日报与月度归档以支持增量更新和跨日去重..."
             git fetch --depth=1 origin gh-pages
             git checkout -B gh-pages FETCH_HEAD
           else
-            echo "首次部署：初始化全新 gh-pages 孤儿分支目录。"
+            echo "首次运行：初始化全新 gh-pages 持久化分支目录。"
           fi
 
       - name: Run DailyPulse pipeline (Linux native network, fail-safe)
         working-directory: repo
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          # 强制禁用本地系统代理探测，验证 GitHub Actions Linux 原生直连网络
+          # 强制禁用本地系统代理探测，确保 GitHub Actions Linux 原生直连网络
           DAILYPULSE_USE_SYSTEM_PROXY: "false"
           DAILYPULSE_LLM_MODEL: ${{ inputs.llm_model }}
         run: |
@@ -90,7 +94,7 @@ jobs:
           fi
           python -m dailypulse.main "${ARGS[@]}"
 
-      - name: Secret leak guard scan before publish
+      - name: Secret leak guard scan before persist and publish
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
@@ -110,12 +114,12 @@ jobs:
               except Exception:
                   continue
               if (secret and secret in text) or pattern.search(text):
-                  print(f"::error::检测到发布产物 {path} 中存在疑似敏感密钥内容，已阻断推送！")
+                  print(f"::error::检测到发布产物 {path} 中存在疑似敏感密钥内容，已阻断推送与部署！")
                   sys.exit(1)
           print("安全门禁扫描通过：所有发布产物均不包含任何密钥内容。")
           PY
 
-      - name: Commit and push to gh-pages (idempotent)
+      - name: Persist updated archive to gh-pages branch (idempotent)
         working-directory: site
         run: |
           set -euo pipefail
@@ -123,12 +127,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then
-            echo "静态站点与日报内容无变化，幂等跳过提交。"
-            exit 0
+            echo "历史数据与站点内容无变化，幂等跳过 gh-pages 提交，继续执行 Pages Artifact 校验部署。"
+          else
+            EDITION_DATE=$(python -c "import json; print(json.load(open('v1/manifest.json', encoding='utf-8'))['latest_date'])")
+            git commit -m "chore(archive): persist DailyPulse edition ${EDITION_DATE}"
+            git push origin gh-pages
           fi
-          EDITION_DATE=$(python -c "import json; print(json.load(open('v1/manifest.json', encoding='utf-8'))['latest_date'])")
-          git commit -m "chore(publish): update DailyPulse edition ${EDITION_DATE}"
-          git push origin gh-pages
 
       - name: Write run summary to GitHub Step Summary
         if: always()
@@ -159,3 +163,33 @@ jobs:
 
           Path(summary_file).write_text("\n".join(lines) + "\n", encoding="utf-8")
           PY
+
+      - name: Strip .git metadata before packaging Pages artifact
+        run: rm -rf site/.git
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Append deployed URL to Step Summary
+        if: success()
+        run: |
+          echo "### GitHub Pages 部署地址" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 网页版日报: ${{ steps.deployment.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 最新元数据: ${{ steps.deployment.outputs.page_url }}v1/manifest.json" >> "$GITHUB_STEP_SUMMARY"

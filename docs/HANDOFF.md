@@ -9,10 +9,10 @@
 - **已完成阶段**：
   - **阶段 0**：Git 仓库初始化、Schema v1 数据契约、项目文档与交接体系
   - **阶段 1（含收尾优化）**：Python 云端流水线、`gemini-3.5-flash-lite` 默认模型、503/429/超时有限重试与 180s 全局时间上限、跨媒体同事件去重、主/关联分类与事实/AI简评分离、结构化运行统计（`v1/status/latest_run.json`）及 12 条原文事实抽样核验
-  - **阶段 2（本地工程与工作流完备）**：原生 HTML/CSS/JS 响应式网页阅读器（`web/`）、GitHub Actions 定时/手动部署工作流（`gh-pages` 分支持久化 + 密钥防泄漏扫描 + 失败保护）与 CI 检查工作流
+  - **阶段 2（本地工程与工作流完备）**：原生 HTML/CSS/JS 响应式网页阅读器（`web/`，加固仓库子路径 URL 解析防 404）、GitHub Actions 官方 Pages Artifact 双 Job 部署工作流（`actions/configure-pages@v5` + `upload-pages-artifact@v3` + `deploy-pages@v4`，保留 `gh-pages` 历史持久化 + `.git` 清理 + 密钥防泄漏门禁）与 CI 检查工作流
 - **当前暂停点**：**按要求停在阶段 2 验收点**，尚未进入阶段 3 Android 客户端开发。
 - **待用户完成的云端动作（因本机尚未绑定 GitHub 远程仓库）**：
-  - 按 `START.md` 第 2 节三步指引创建 GitHub 仓库、推送 `main`、配置 `GEMINI_API_KEY` Secret、手动触发一次 `DailyPulse Scheduled Publish` 并在仓库 Settings 开启 GitHub Pages（`gh-pages` 分支 `/` 根目录），从而完成 GitHub Actions Linux 真实云端首跑验证并获得公网可访问 URL。
+  - 按 `START.md` 第 2 节三步指引创建 GitHub 仓库、推送 `main`、配置 `GEMINI_API_KEY` Secret、在 **Settings -> Pages** 将 Source 设为 **`GitHub Actions`**，然后手动触发一次 `DailyPulse Scheduled Publish` 完成 Linux 云端首跑与公网部署。
 
 ---
 
@@ -39,7 +39,7 @@
   node --check web/assets/app.js
   ```
 - **真实结果**：
-  - `pytest`: **19 passed in 1.46s**（覆盖：URL 规范化与跨日去重、跨媒体同事件去重、新闻时效性 `lookback_hours` 过滤与未来时间修正、HTML 与提示词注入逃逸防护、主/关联分类与标签清洗、503/429 有限重试上限、全局时间上限熔断、`DAILYPULSE_USE_SYSTEM_PROXY=false` 无代理直连、美元成本估算、防覆盖失败保护、同日幂等发布、运行统计与网页资产同步）
+  - `pytest`: **22 passed in 1.55s**（覆盖：URL 规范化与跨日去重、跨媒体同事件去重、新闻时效性 `lookback_hours` 过滤与未来时间修正、HTML 与提示词注入逃逸防护、主/关联分类与标签清洗、503/429 有限重试上限、全局时间上限熔断、`DAILYPULSE_USE_SYSTEM_PROXY=false` 无代理直连、美元成本估算、防覆盖失败保护、同日幂等发布、运行统计与网页资产同步、官方 GitHub Pages Artifact 工作流规范与前端仓库子路径 URL 解析校验）
   - `ruff check`: **All checks passed!**
   - `node --check web/assets/app.js`: **JS syntax OK**
 
