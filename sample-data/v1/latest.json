@@ -1,0 +1,584 @@
+{
+  "schema_version": 1,
+  "edition_id": "2026-12-03",
+  "date": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "generated_at": "2026-12-03T14:25:18Z",
+  "headline_preview": "全球科技与宏观要闻：Gemini 4 Live发布、NVIDIA面对国会质询、多方呼吁向后量子加密转型",
+  "daily_overview": "本日全球科技与宏观领域聚焦多项重磅进展。人工智能方面，Google发布Gemini 4 Live及Live Translate，显著提升语音代理响应速度；AWS推出面向编程任务的开源权重模型Ergo。半导体与硬件方面，Linux内核迎来针对AMD、NVIDIA及Xbox等平台的显卡驱动与编译器更新。国际政治与安全方面，科技巨头联合发布声明，呼吁加速向后量子密码标准过渡；NVIDIA CEO黄仁勋出席美国参议院听证会面临芯片出口管制质询。",
+  "stats": {
+    "sources_attempted": 26,
+    "sources_succeeded": 26,
+    "raw_fetched_count": 167,
+    "deduplicated_count": 163,
+    "candidates_sent_count": 65,
+    "selected_count": 20,
+    "llm_provider": "gemini",
+    "llm_model": "gemini-3.5-flash-lite",
+    "usage": {
+      "input_tokens": 10430,
+      "output_tokens": 5606,
+      "thought_tokens": 0,
+      "cached_tokens": 0,
+      "total_tokens": 16036
+    },
+    "estimated_cost_usd": 0.017144,
+    "duration_seconds": 37.27
+  },
+  "categories": [
+    {
+      "id": "ai",
+      "name": "人工智能",
+      "count": 5
+    },
+    {
+      "id": "semiconductor",
+      "name": "半导体",
+      "count": 7
+    },
+    {
+      "id": "computing",
+      "name": "计算机技术",
+      "count": 2
+    },
+    {
+      "id": "finance",
+      "name": "金融市场",
+      "count": 2
+    },
+    {
+      "id": "geopolitics",
+      "name": "国际政治",
+      "count": 2
+    },
+    {
+      "id": "science",
+      "name": "科学前沿",
+      "count": 2
+    }
+  ],
+  "articles": [
+    {
+      "id": "ce1e0c10cf63d903",
+      "category": "geopolitics",
+      "related_categories": [
+        "finance",
+        "semiconductor"
+      ],
+      "title_zh": "NVIDIA CEO黄仁勋出席美国参议院听证会 接受芯片出口管制质询",
+      "title_original": "Jensen Huang testimony live updates: Nvidia CEO faces Senate questions on China chips",
+      "summary_zh": "NVIDIA首席执行官黄仁勋于周三出席美国参议院银行委员会听证会，就AI芯片出口管制、对华业务关系以及相关股票市场反应等议题接受国会议员的公开质询。此前相关讨论涉及地缘政治与供应链安全等多重背景。",
+      "key_points": [
+        "NVIDIA CEO黄仁勋出席美国参议院听证会。",
+        "核心议题聚焦AI芯片出口管制及中国市场相关问题。",
+        "引发市场对全球半导体供应链与地缘政治博弈的高度关注。"
+      ],
+      "ai_insight": "高级别监管听证会凸显了半导体地缘政治的持续紧绷，AI芯片已上升至国家安全核心资产，出口管制政策正深刻重塑全球半导体产业链。",
+      "source_name": "CNBC Technology",
+      "source_url": "https://cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html",
+      "published_at": "2026-12-03T14:22:11Z",
+      "importance": 5,
+      "tags": [
+        "芯片管制",
+        "NVIDIA",
+        "地缘政治"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "9cf05042ddf293cf",
+      "category": "ai",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "AWS在re:Invent大会发布开源代码大模型Ergo 挑战Anthropic Opus 5.5",
+      "title_original": "Amazon Ergo vs. Claude Opus 5.5: Similar scores, but far from perfect",
+      "summary_zh": "AWS在年度re:Invent大会上推出面向编程工作的开源权重模型Ergo，支持开发者自行下载或通过Amazon Bedrock调用，输入与输出价格分别为每百万tokens 1美元和3美元。在内部基准测试AI SWE中，Ergo平均每任务耗时14.3分钟、成本1.41美元，其成本与耗时显著低于Anthropic的Claude Opus 5.5。",
+      "key_points": [
+        "AWS推出专注于编程任务的开源权重模型Ergo。",
+        "Bedrock服务定价为输入1美元/M tokens，输出3美元/M tokens。",
+        "相较于Claude Opus 5.5，Ergo在编程基准测试中展现出更高的性价比。"
+      ],
+      "ai_insight": "AWS通过推出Ergo进一步加码AI代码辅助市场，开源权重策略与极具竞争力的API定价将对闭源编程大模型生态形成强力冲击。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/amazon-ergo-vs-claude-opus-5-5",
+      "published_at": "2026-12-03T14:00:00Z",
+      "importance": 5,
+      "tags": [
+        "开源模型",
+        "AI编程",
+        "AWS Bedrock"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "66a06c37ae9835a3",
+      "category": "ai",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Google发布Gemini 4 Live与Live Translate语音模型 延迟降至0.39秒",
+      "title_original": "Google reveals Gemini 4 Live and Gemini 4 Live Translate with a major speed boost",
+      "summary_zh": "Google正式发布Gemini 4 Live与Gemini 4 Live Translate，全面替换旧版语音模型并应用于Google AI生态及即将推出的智能眼镜中。新模型在平衡速度与准确性方面取得重大突破，其中Gemini 4 Live的运行速度比前代快三倍以上，首个回复的延迟降至0.39秒。",
+      "key_points": [
+        "Gemini 4 Live及Live Translate全面升级Google语音生态。",
+        "首个回复延迟大幅缩减至0.39秒。",
+        "运行速度较前代Gemini 3.8 Live提升三倍以上。"
+      ],
+      "ai_insight": "语音代理的实时交互延迟降至0.4秒以内，标志着端侧与云端多模态大模型在降低延迟方面取得关键工程突破，将加速智能硬件的语音交互普及。",
+      "source_name": "Ars Technica AI",
+      "source_url": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost",
+      "published_at": "2026-12-02T19:21:36Z",
+      "importance": 5,
+      "tags": [
+        "多模态模型",
+        "语音AI",
+        "低延迟"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "5bd1befd09e03063",
+      "category": "ai",
+      "related_categories": [
+        "geopolitics"
+      ],
+      "title_zh": "亚马逊、微软、OpenAI等科技巨头联合发布声明 呼吁加速过渡至后量子密码标准",
+      "title_original": "Joint statement on transition to post-quantum cryptography",
+      "summary_zh": "亚马逊、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI和Oracle等八大科技巨头联合发布声明，公开支持美国加速采用美国国家标准与技术研究院（NIST）制定的后量子密码学标准，以应对未来量子计算对现有加密体系带来的安全威胁。",
+      "key_points": [
+        "八大科技巨头联合呼吁过渡至后量子密码标准。",
+        "响应美国官方及NIST的相关安全倡议。",
+        "旨在防范未来量子计算对全球数字基础设施构成的加密安全风险。"
+      ],
+      "ai_insight": "科技巨头罕见联合发声表明后量子密码迁移已从学术研究走向工程紧迫阶段，AI时代的网络安全正面临底层加密算法全面升级的压力。",
+      "source_name": "OpenAI News",
+      "source_url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+      "published_at": "2026-12-02T08:00:00Z",
+      "importance": 5,
+      "tags": [
+        "后量子密码",
+        "网络安全",
+        "加密标准"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "c3179ed2352b77ec",
+      "category": "finance",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "微软6万名员工买断计划截止日期临近 预示AI正在重塑企业劳动力经济学",
+      "title_original": "Microsoft’s 60,000-worker buyout offer deadline is near. Corporate America is watching closely",
+      "summary_zh": "微软针对6万名员工的买断（buyout）优惠计划截止日期即将到来，引发全美企业界的密切关注。随着人工智能技术开始平衡和重塑劳动力经济学，业内普遍预计全美各行业的企业未来将更频繁地推出员工买断与精简计划。",
+      "key_points": [
+        "微软的大规模员工买断计划接近最后期限。",
+        "引发整个美国企业界对劳动力结构调整的关注。",
+        "AI技术应用正持续推动企业劳动力成本与岗位优化。"
+      ],
+      "ai_insight": "大模型与自动化Agent的普及正在直接侵蚀传统白领岗位，微软的买断计划是AI技术重构企业人力成本结构的宏观风向标。",
+      "source_name": "CNBC Technology",
+      "source_url": "https://cnbc.com/2026/12/03/microsoft-buyout-ai-jobs-workforce.html",
+      "published_at": "2026-12-03T14:00:01Z",
+      "importance": 4,
+      "tags": [
+        "劳动力市场",
+        "企业裁员",
+        "AI经济学"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "62f1bd57fc00b6b0",
+      "category": "semiconductor",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "NVIDIA在GTC华盛顿发布高端Nemotron 4 Super与决策模型",
+      "title_original": "Nvidia debuts new AI models at GTC Washington, including Nemotron 4 Super and Jev-like decision model",
+      "summary_zh": "NVIDIA在GTC华盛顿大会上公布了多款开源模型，其中包括高端的Nemotron 4 Super以及全新的Nemotron 3.5决策模型。相关发布正值美国收紧对华GPU出口通道、亚洲云端GPU租赁价格出现波动的背景之下。",
+      "key_points": [
+        "NVIDIA在GTC华盛顿推出Nemotron 4 Super和Nemotron 3.5模型。",
+        "进一步丰富了其开源模型产品矩阵。",
+        "发布时机伴随全球芯片出口管制与云算力价格调整的宏观背景。"
+      ],
+      "ai_insight": "NVIDIA持续加码开源模型生态，旨在通过软件模型粘性对冲硬件出口管制带来的市场不确定性。",
+      "source_name": "Tom's Hardware",
+      "source_url": "https://tomshardware.com/tech-industry/artificial-intelligence/nvidia-debuts-new-ai-models-at-gtc-washington-including-nemotron-4-super-and-jev-like-decision-model-own-your-own-intelligence-company-says-in-the-wake-of-heightened-export-controls",
+      "published_at": "2026-12-03T12:30:00Z",
+      "importance": 4,
+      "tags": [
+        "NVIDIA",
+        "开源模型",
+        "GTC"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "94cb7fddbde4a258",
+      "category": "finance",
+      "related_categories": [
+        "geopolitics"
+      ],
+      "title_zh": "美国国家安全局发布网络安全警告后 科技巨头联合敦促企业升级后量子加密",
+      "title_original": "'Do not ignore this’: Tech giants urge post-quantum encryption after NSA cybersecurity warning",
+      "summary_zh": "在密码学领域取得突破性进展以及美国国家安全局（NSA）发布网络安全警告之后，各大科技企业于周四联合发出呼吁，敦促商业机构迅速采用更强的加密技术，以抵抗未来量子计算机的破解威胁。",
+      "key_points": [
+        "科技巨头响应NSA网络安全警告。",
+        "呼吁企业界全面升级加密系统以抵御量子计算威胁。",
+        "密码学突破加速推动后量子加密的商业部署。"
+      ],
+      "ai_insight": "来自国家安全机构的警告与底层加密的突破正在将后量子安全合规转化为企业级的刚性财务与技术投入。",
+      "source_name": "CNBC Technology",
+      "source_url": "https://cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html",
+      "published_at": "2026-12-03T11:46:16Z",
+      "importance": 4,
+      "tags": [
+        "网络安全",
+        "后量子密码",
+        "合规"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "de53ec5e258969f6",
+      "category": "science",
+      "related_categories": [
+        "semiconductor"
+      ],
+      "title_zh": "物理学家成功将光的轨道角动量转移至超导体 改变材料底层特性",
+      "title_original": "Physicists transfer the angular momentum of light to a superconductor",
+      "summary_zh": "物理学家研究发现，具有扭曲波图形的光束可以携带与物理系统旋转运动相关的轨道角动量。实验成功将这种角动量转移到了超导体中，该物理特性有望对物质产生影响并改变其底层物理特征。",
+      "key_points": [
+        "科学家成功将光的轨道角动量转移至超导体。",
+        "扭曲波形光束携带与旋转运动相关的角动量。",
+        "该机制为调控物质底层物理特性提供了新途径。"
+      ],
+      "ai_insight": "光学角动量与超导体的相互作用研究拓展了量子光学与凝聚态物理的交叉领域，对新型光电与量子计算器件研发具有基础科学价值。",
+      "source_name": "Phys.org",
+      "source_url": "https://phys.org/news/2026-12-physicists-angular-momentum-superconductor.html",
+      "published_at": "2026-12-03T11:40:01Z",
+      "importance": 4,
+      "tags": [
+        "量子物理",
+        "超导体",
+        "光学前沿"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "c933bf5e96c7967c",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "开源Linux Nvidia GPU驱动程序更新 释放Tesla V100等硬件隐藏性能",
+      "title_original": "New open-source Linux Nvidia GPU driver unlocks hidden performance and features",
+      "summary_zh": "全新的开源Linux Nvidia GPU驱动程序正式发布，成功解锁了多项隐藏性能与功能。其中包括针对Tesla V100显卡的VRAM带宽提升26%，并带来了卡间通信支持以及完整的遥测功能，为Linux生态下的Nvidia硬件加速提供了新的开源选择。",
+      "key_points": [
+        "开源Linux Nvidia驱动带来多项性能解锁。",
+        "Tesla V100显卡的VRAM带宽实现26%的显著提升。",
+        "支持卡间通信与完整遥测功能。"
+      ],
+      "ai_insight": "开源Nvidia驱动的性能突破有助于改善Linux生态下的AI与科学计算硬件利用率，削弱长期存在的驱动闭源限制瓶颈。",
+      "source_name": "Tom's Hardware",
+      "source_url": "https://tomshardware.com/pc-components/gpus/new-open-source-linux-nvidia-gpu-driver-unlocks-hidden-performance-and-features-26-percent-vram-bandwidth-boost-on-tesla-v100-cards-unlocks-sr-iov-vgpu-and-peer-to-peer-pcie-driver-written-in-rust",
+      "published_at": "2026-12-03T10:30:00Z",
+      "importance": 4,
+      "tags": [
+        "开源驱动",
+        "NVIDIA",
+        "Linux"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "c0de7e971bc903ab",
+      "category": "computing",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "OpenAI与SpaceX历时3个月对峙结束 达成合作将OpenAI模型引入Grok Build",
+      "title_original": "“This is a nothingburger”: OpenAI and SpaceX end 3-month standoff, but Grok Build subscribers will pay extra for GPT models",
+      "summary_zh": "在OpenAI因Cursor被马斯克的SpaceX以60亿美元收购而撤销对其直接模型访问权限三个月后，双方达成最新协议。OpenAI的最强模型Astra将通过新更名的Grok Build平台提供给用户，Grok Build订阅用户使用GPT模型需支付额外费用。",
+      "key_points": [
+        "OpenAI与SpaceX解决持续三个月的访问对峙。",
+        "OpenAI最强模型Astra将整合进SpaceX的Grok Build平台。",
+        "Grok Build订阅用户需为使用GPT模型支付额外费用。"
+      ],
+      "ai_insight": "商业利益与技术生态的博弈最终促成了头部大模型与商业航天/AI集成巨头的妥协与合作，重塑了AI辅助编程工具的商业分发格局。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/openai-spacex-grok-build",
+      "published_at": "2026-12-03T10:05:14Z",
+      "importance": 4,
+      "tags": [
+        "OpenAI",
+        "SpaceX",
+        "商业合作"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "eb0cc80db630a0b2",
+      "category": "geopolitics",
+      "related_categories": [
+        "science"
+      ],
+      "title_zh": "11月全球平均气温创下异常纪录 气候指标较预期提前七至八年到达",
+      "title_original": "'Crazy' November record heat hit levels not expected until the 2030s",
+      "summary_zh": "地球11月的平均气温飙升至许多气候模型预测在七到八年之后才会达到的极端水平。科学家们对这一超预期的高温数据表示震惊，并使用了极端的措辞来形容当前异常的气候状况。",
+      "key_points": [
+        "11月全球平均气温打破历史记录。",
+        "升温水平比气候模型的预期提前了7到8年。",
+        "引发科学界对全球气候加速变暖的严重担忧。"
+      ],
+      "ai_insight": "气候模型预测与实际观测值出现显著提前偏差，凸显全球气候演变的不确定性与生态宏观风险的严峻性。",
+      "source_name": "NPR World",
+      "source_url": "https://npr.org/2026/12/03/g-s1-156750/climate-november-record-heat",
+      "published_at": "2026-12-03T06:55:46Z",
+      "importance": 4,
+      "tags": [
+        "气候变化",
+        "宏观环境",
+        "科学前沿"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "b76378ab5ed2a226",
+      "category": "science",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "科研团队实现首次4D电子显微镜视频捕获 观测液体中纳米颗粒形态动态变化",
+      "title_original": "First 4D electron microscopy videos show nanoparticles changing shape in liquid",
+      "summary_zh": "研究人员开发了一种自动化成像方法，成功捕获了液体中纳米颗粒随时间变化的3D结构，实现了纳米分辨率下液体中粒子三维形状、动态演化的首次4D电子显微镜“纳米视频”录制。",
+      "key_points": [
+        "开发出自动化4D电子显微镜成像方法。",
+        "首次实现液体中纳米颗粒变化的3D形态追踪。",
+        "在纳米分辨率下实现对微观动态演化的视频记录。"
+      ],
+      "ai_insight": "4D电镜成像突破了静态平铺图像的局限，为材料科学、纳米化学等领域的微观动态实时观测提供了强有力的技术工具。",
+      "source_name": "Phys.org",
+      "source_url": "https://phys.org/news/2026-12-4d-electron-microscopy-videos-nanoparticles.html",
+      "published_at": "2026-12-03T00:40:06Z",
+      "importance": 4,
+      "tags": [
+        "电子显微镜",
+        "纳米技术",
+        "科学前沿"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "1cc4b6122e734fe6",
+      "category": "computing",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "Subquadratic发布具有400万Token上下文的推理模型Sawant 改变长文本经济学",
+      "title_original": "4 million tokens for 40 cents — the economics of RAG just changed",
+      "summary_zh": "Subquadratic公司宣布推出拥有400万token上下文窗口的推理模型SubQ Savant并实现全面商用。该模型对未缓存输入的填充成本约为每400万token 40美分，其定价标准为每百万输入token 0.10美元、输出0.50美元、缓存输入0.01美元，大幅降低了长文本推理的经济门槛。",
+      "key_points": [
+        "SubQ Savant提供400万token超长上下文窗口。",
+        "未缓存输入的填充成本降至400万token 40美分。",
+        "输入定价0.10美元/M tokens，输出0.50美元/M tokens。"
+      ],
+      "ai_insight": "超长上下文推理成本的急剧下降将重构RAG（检索增强生成）与AI Agent的架构设计，减少对外部复杂上下文管理系统的依赖。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/subquadratic-savant-context-window",
+      "published_at": "2026-12-02T21:31:38Z",
+      "importance": 4,
+      "tags": [
+        "长上下文",
+        "大模型推理",
+        "AI Infra"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "12996cd2fb938e2b",
+      "category": "ai",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Google智能代码审查工具Sashiko v0.9.6扩展支持LLVM/Clang与Binutils-GDB",
+      "title_original": "Sashiko 0.9.6 Now Provides First-Class AI Code Review For LLVM/Clang & Binutils-GDB",
+      "summary_zh": "Google用于代理式AI代码审查的开源项目Sashiko发布v0.9.6版本。该项目此前主要应用于Linux内核的代码补丁审查，本次更新将其应用范围扩展至LLVM/Clang与Binutils-GDB补丁审查工作流，提供第一级别的原生AI代码审查支持。",
+      "key_points": [
+        "Sashiko发布v0.9.6版本，扩展AI代理代码审查范围。",
+        "新增对LLVM/Clang和Binutils-GDB工作流的第一级集成。",
+        "持续赋能开源核心基础设施代码库的自动化审查。"
+      ],
+      "ai_insight": "Agentic AI在底层编译器与工具链开发中的渗透正在加深，Sashiko从Linux内核向LLVM/GDB的扩展验证了AI代码审查在复杂软件工程中的实用价值。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/Sashiko-0.9.6",
+      "published_at": "2026-12-02T16:13:17Z",
+      "importance": 4,
+      "tags": [
+        "AI Agent",
+        "代码审查",
+        "开源工具"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "b63be8ae138dbd99",
+      "category": "ai",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Hugging Face博客介绍MolmoWeb 2 推进基于强化学习的开源视觉网页代理",
+      "title_original": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+      "summary_zh": "Hugging Face技术博客介绍了MolmoWeb 2的最新进展，该项目专注于通过强化学习技术推进开源视觉网页代理（Visual Web Agents）的发展，旨在提升多模态模型在复杂网页交互与自动化任务中的执行能力。",
+      "key_points": [
+        "MolmoWeb 2致力于推进开源视觉网页代理发展。",
+        "采用强化学习优化多模态模型的网页端交互性能。",
+        "增强了开源社区在浏览器端AI Agent方向的技术积累。"
+      ],
+      "ai_insight": "视觉网页代理结合强化学习是实现通用GUI操作Agent的关键路径，开源方案的演进正在缩小其与闭源商业产品在网页复杂交互上的差距。",
+      "source_name": "Hugging Face Blog",
+      "source_url": "https://huggingface.co/blog/allenai/molmoweb2",
+      "published_at": "2026-12-02T15:59:23Z",
+      "importance": 4,
+      "tags": [
+        "AI Agent",
+        "多模态大模型",
+        "强化学习"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "432af5e5fbd09759",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "微软在Xbox Series X|S上实验性引入Mesa的ACO着色器编译器",
+      "title_original": "Microsoft Now Using Mesa's ACO Compiler As Experimental Shader Compiler On Xbox",
+      "summary_zh": "微软目前正在Xbox Series X|S主机上实验性地采用Mesa的ACO着色器编译器。ACO是由Valve工程师最初为改善Linux图形堆栈中Radeon GPU性能而开发的编译器，可作为AMDGPU LLVM着色器编译器的替代方案。",
+      "key_points": [
+        "微软在Xbox Series X|S上测试Mesa ACO编译器。",
+        "ACO最初由Valve开发用于Linux平台Radeon GPU图形堆栈优化。",
+        "为主机平台图形渲染编译提供了新的技术路线。"
+      ],
+      "ai_insight": "跨平台开源图形技术的反向引入展示了高性能着色器编译器在主机硬件优化上的灵活性，体现了开源技术对闭源游戏主机生态的渗透。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/Mesa-ACO-Xbox",
+      "published_at": "2026-12-03T11:10:16Z",
+      "importance": 3,
+      "tags": [
+        "编译器",
+        "Xbox",
+        "图形渲染"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "31cce652ebce7c9f",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "微软发布DirectStorage 1.4 引入Zstd压缩与最高50%更小的游戏资产纹理",
+      "title_original": "DirectStorage 1.4 brings Zstd compression and up to 50% smaller textures to PC games",
+      "summary_zh": "微软推出DirectStorage 1.4与GACL 1.2更新，为Windows游戏资产引入了Zstd压缩与纹理调节（conditioning）技术。该技术可将PC游戏资产纹理体积缩小最多50%，大幅优化存储传输效率。",
+      "key_points": [
+        "微软发布DirectStorage 1.4和GACL 1.2。",
+        "引入Zstd压缩算法对游戏资产进行优化。",
+        "游戏纹理资产体积可缩小最多50%。"
+      ],
+      "ai_insight": "更高效的数据压缩与存储直通技术不仅能改善游戏资产加载性能，对处理海量多模态训练数据的I/O吞吐也有潜在借鉴意义。",
+      "source_name": "Tom's Hardware",
+      "source_url": "https://tomshardware.com/video-games/pc-gaming/directstorage-1-4-brings-zstd-compression-and-up-to-50-percent-smaller-textures-to-pc-games-developers-must-rebuild-titles-and-some-gpus-still-fall-back-to-cpu-decompression",
+      "published_at": "2026-12-03T10:00:00Z",
+      "importance": 3,
+      "tags": [
+        "DirectStorage",
+        "微软",
+        "存储压缩"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "13e8cca0a2453111",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "NVIDIA推出面向太空应用的Kyber Galaxy与Vera Rubin NVL72系统",
+      "title_original": "NVIDIA Kyber Galaxy is bringing Vera Rubin NVL72 to Space",
+      "summary_zh": "NVIDIA在本周展示了专为太空应用定制的Vera Rubin NVL72系统，并将其归入名为“NVIDIA Kyber Galaxy”的全新太空计算架构计划中，拓展了顶级AI算力硬件在航空航天领域的应用边界。",
+      "key_points": [
+        "NVIDIA推出面向太空环境的Vera Rubin NVL72系统。",
+        "建立名为NVIDIA Kyber Galaxy的太空计算项目。",
+        "将高性能NVL72架构推向太空极端应用场景。"
+      ],
+      "ai_insight": "将顶配AI数据中心架构延伸至太空计算，表明极端环境下的高算力需求正在催生全新的专用硬件工程设计规范。",
+      "source_name": "ServeTheHome",
+      "source_url": "https://servethehome.com/nvidia-kyber-galaxy-is-bringing-vera-rubin-nvl72-to-space",
+      "published_at": "2026-12-03T03:23:14Z",
+      "importance": 3,
+      "tags": [
+        "NVIDIA",
+        "太空计算",
+        "Vera Rubin"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "cb80713a742b2602",
+      "category": "semiconductor",
+      "related_categories": [
+        "ai",
+        "computing"
+      ],
+      "title_zh": "AMD支持的本地AI服务器Lemonade 2026.49发布 引入HRX Loom实验性后端",
+      "title_original": "Experimental HRX Loom Backend Lands In Lemonade 2026.49 For Faster AI",
+      "summary_zh": "AMD支持的开源本地AI服务器Lemonade发布2026.49版本。新版本最大亮点是引入了HRX Loom的实验性后端，旨在为最新的RDNA4架构GPU以及Strix/Gorgon Halo等硬件提供显著提升的AI运行性能。",
+      "key_points": [
+        "Lemonade 2026.49开源本地AI服务器正式发布。",
+        "加入HRX Loom实验性后端以提升运行性能。",
+        "重点优化RDNA4 GPU及Strix/Gorgon Halo等硬件。"
+      ],
+      "ai_insight": "随着端侧AI推理需求爆发，AMD正在通过持续更新本地AI服务器栈与专用后端，优化其消费级及移动端GPU的AI推理效率。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/Lemonade-2026.49",
+      "published_at": "2026-12-02T19:11:35Z",
+      "importance": 3,
+      "tags": [
+        "本地AI",
+        "RDNA4",
+        "AI Infra"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "777e0254897e4426",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "AI生成逆向开源Nvidia驱动NVDRIVER v0.2发布 改进安装程序与硬件修复",
+      "title_original": "AI-Developed NVDRIVER v0.2 Brings Improved Installer, Hardware Fixes",
+      "summary_zh": "被称为AI生成、逆向工程开源Nvidia驱动的NVDRIVER发布v0.2版本。该驱动采用Rust语言编写，独立于Nova和Nouveau驱动项目，属于树外（out-of-tree）内核驱动，支持配备GPU系统处理器（GSP）的较新NVIDIA GPU及前GSP硬件。",
+      "key_points": [
+        "AI生成的开源Nvidia驱动NVDRIVER发布v0.2更新。",
+        "采用Rust语言编写，独立于Nouveau和Nova驱动。",
+        "支持带有GSP的现代NVIDIA GPU以及部分老旧硬件。"
+      ],
+      "ai_insight": "利用AI辅助逆向并用Rust重写GPU驱动是一个极具实验性的方向，为解决长期困扰Linux生态的Nvidia显卡开源驱动难题提供了新思路。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/NVDRIVER-0.2",
+      "published_at": "2026-12-02T11:07:54Z",
+      "importance": 3,
+      "tags": [
+        "Rust",
+        "开源驱动",
+        "逆向工程"
+      ],
+      "extensions": {}
+    }
+  ]
+}

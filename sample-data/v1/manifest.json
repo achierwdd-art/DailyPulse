@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-03T14:25:18Z",
+  "timezone": "Asia/Shanghai",
+  "latest_edition_id": "2026-12-03",
+  "latest_date": "2026-12-03",
+  "latest_path": "latest.json",
+  "latest_edition_path": "editions/2026-12/2026-12-03.json",
+  "latest_archive_month": "2026-12",
+  "months_index_path": "archive/months.json",
+  "status_path": "status/latest_run.json",
+  "article_count": 20,
+  "headline_preview": "全球科技与宏观要闻：Gemini 4 Live发布、NVIDIA面对国会质询、多方呼吁向后量子加密转型",
+  "content_sha256": "73c314847faaa1a7fe9f65f8ce34e76791d2b64f5e783a240f5334c9ffbdaa27"
+}

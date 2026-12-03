@@ -1,0 +1,44 @@
+name: DailyPulse CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  pipeline-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "pipeline/pyproject.toml"
+
+      - name: Install pipeline with dev dependencies
+        working-directory: pipeline
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --no-build-isolation -e ".[dev]"
+
+      - name: Run ruff lint check
+        run: ruff check pipeline/src pipeline/tests
+
+      - name: Run pytest unit tests
+        env:
+          DAILYPULSE_USE_SYSTEM_PROXY: "false"
+        run: pytest -v pipeline/tests
+
+      - name: Verify web static files exist
+        run: |
+          test -f web/index.html
+          test -f web/assets/style.css
+          test -f web/assets/app.js
+          test -f web/.nojekyll
