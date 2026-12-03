@@ -1,0 +1,217 @@
+# DailyPulse 全球新闻 RSS/Atom 信源清单
+# 按 6 大分类组织，支持随时增删、启用/禁用或调整单源抓取条数与权重
+
+sources:
+  # ==================== 1. 人工智能 (ai) ====================
+  - id: "huggingface-blog"
+    name: "Hugging Face Blog"
+    url: "https://huggingface.co/blog/feed.xml"
+    category: "ai"
+    max_items: 12
+    weight: 1.3
+    enabled: true
+
+  - id: "openai-news"
+    name: "OpenAI News"
+    url: "https://openai.com/news/rss.xml"
+    category: "ai"
+    max_items: 10
+    weight: 1.35
+    enabled: true
+
+  - id: "simon-willison"
+    name: "Simon Willison's Weblog"
+    url: "https://simonwillison.net/atom/everything/"
+    category: "ai"
+    max_items: 15
+    weight: 1.25
+    enabled: true
+
+  - id: "arstechnica-ai"
+    name: "Ars Technica AI"
+    url: "https://arstechnica.com/ai/feed/"
+    category: "ai"
+    max_items: 12
+    weight: 1.15
+    enabled: true
+
+  - id: "mit-tech-review-ai"
+    name: "MIT Technology Review AI"
+    url: "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+    category: "ai"
+    max_items: 10
+    weight: 1.2
+    enabled: true
+
+  # ==================== 2. 半导体 (semiconductor) ====================
+  - id: "nvidia-tech-blog"
+    name: "NVIDIA Technical Blog"
+    url: "https://developer.nvidia.com/blog/feed"
+    category: "semiconductor"
+    max_items: 12
+    weight: 1.35
+    enabled: true
+
+  - id: "servethehome"
+    name: "ServeTheHome"
+    url: "https://www.servethehome.com/feed/"
+    category: "semiconductor"
+    max_items: 12
+    weight: 1.3
+    enabled: true
+
+  - id: "tomshardware"
+    name: "Tom's Hardware"
+    url: "https://www.tomshardware.com/feeds.xml"
+    category: "semiconductor"
+    max_items: 15
+    weight: 1.15
+    enabled: true
+
+  - id: "phoronix"
+    name: "Phoronix"
+    url: "https://www.phoronix.com/rss.php"
+    category: "semiconductor"
+    max_items: 15
+    weight: 1.2
+    enabled: true
+
+  - id: "chips-and-cheese"
+    name: "Chips and Cheese"
+    url: "https://chipsandcheese.com/feed/"
+    category: "semiconductor"
+    max_items: 10
+    weight: 1.3
+    enabled: true
+
+  # ==================== 3. 计算机技术 (computing) ====================
+  - id: "hackernews-frontpage"
+    name: "Hacker News"
+    url: "https://news.ycombinator.com/rss"
+    category: "computing"
+    max_items: 20
+    weight: 1.3
+    enabled: true
+
+  - id: "the-new-stack"
+    name: "The New Stack"
+    url: "https://thenewstack.io/feed/"
+    category: "computing"
+    max_items: 12
+    weight: 1.2
+    enabled: true
+
+  - id: "lobsters"
+    name: "Lobsters"
+    url: "https://lobste.rs/rss"
+    category: "computing"
+    max_items: 15
+    weight: 1.25
+    enabled: true
+
+  - id: "github-blog"
+    name: "GitHub Blog"
+    url: "https://blog.github.com/feed/"
+    category: "computing"
+    max_items: 10
+    weight: 1.2
+    enabled: true
+
+  # ==================== 4. 金融市场 (finance) ====================
+  - id: "cnbc-tech"
+    name: "CNBC Technology"
+    url: "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910"
+    category: "finance"
+    max_items: 12
+    weight: 1.2
+    enabled: true
+
+  - id: "cnbc-finance"
+    name: "CNBC Finance"
+    url: "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664"
+    category: "finance"
+    max_items: 12
+    weight: 1.15
+    enabled: true
+
+  - id: "wsj-markets"
+    name: "WSJ Markets"
+    url: "https://feeds.a.dj.com/rss/RSSMarketsMain.xml"
+    category: "finance"
+    max_items: 12
+    weight: 1.2
+    enabled: true
+
+  - id: "marketwatch-top"
+    name: "MarketWatch"
+    url: "https://feeds.content.dowjones.io/public/rss/mw_topstories"
+    category: "finance"
+    max_items: 12
+    weight: 1.1
+    enabled: true
+
+  # ==================== 5. 国际政治 (geopolitics) ====================
+  - id: "bbc-world"
+    name: "BBC World News"
+    url: "https://feeds.bbci.co.uk/news/world/rss.xml"
+    category: "geopolitics"
+    max_items: 15
+    weight: 1.25
+    enabled: true
+
+  - id: "guardian-world"
+    name: "The Guardian World"
+    url: "https://www.theguardian.com/world/rss"
+    category: "geopolitics"
+    max_items: 15
+    weight: 1.15
+    enabled: true
+
+  - id: "npr-world"
+    name: "NPR World"
+    url: "https://feeds.npr.org/1004/rss.xml"
+    category: "geopolitics"
+    max_items: 12
+    weight: 1.15
+    enabled: true
+
+  - id: "aljazeera"
+    name: "Al Jazeera"
+    url: "https://www.aljazeera.com/xml/rss/all.xml"
+    category: "geopolitics"
+    max_items: 12
+    weight: 1.05
+    enabled: true
+
+  # ==================== 6. 科学前沿 (science) ====================
+  - id: "quanta-magazine"
+    name: "Quanta Magazine"
+    url: "https://www.quantamagazine.org/feed/"
+    category: "science"
+    max_items: 10
+    weight: 1.3
+    enabled: true
+
+  - id: "nature-news"
+    name: "Nature"
+    url: "https://www.nature.com/nature.rss"
+    category: "science"
+    max_items: 12
+    weight: 1.25
+    enabled: true
+
+  - id: "phys-org"
+    name: "Phys.org"
+    url: "https://phys.org/rss-feed/breaking/"
+    category: "science"
+    max_items: 12
+    weight: 1.1
+    enabled: true
+
+  - id: "arstechnica-science"
+    name: "Ars Technica Science"
+    url: "https://arstechnica.com/science/feed/"
+    category: "science"
+    max_items: 10
+    weight: 1.15
+    enabled: true

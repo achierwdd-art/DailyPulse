@@ -1,0 +1,134 @@
+# DailyPulse 云端流水线统一配置
+# 所有关键参数均支持环境变量覆盖（见 pipeline/.env.example）
+
+timezone: "Asia/Shanghai"
+
+# 单次流水线全局执行时间硬上限（秒），禁止无限等待或无限重试
+max_execution_seconds: 180
+
+http:
+  timeout_seconds: 15.0
+  max_concurrency: 8
+  user_agent: "DailyPulse/0.2 (+https://github.com/dailypulse)"
+  # 本地开发自动探测系统代理；GitHub Actions Linux 环境设置 DAILYPULSE_USE_SYSTEM_PROXY=false 原生直连
+  use_system_proxy: true
+  proxy: null
+
+selection:
+  # 防覆盖保护：抓取去重后的有效候选低于此值时中止任务，不覆盖上一期日报
+  min_candidate_articles: 25
+  # 送入大模型的候选文章上限（严格控制输入 Token 成本）
+  max_candidate_articles: 65
+  # 最终精选条数区间（20~30 条，低于 min_total_articles 时中止发布）
+  min_total_articles: 20
+  target_total_articles: 25
+  max_total_articles: 30
+  # 优先保留近 N 小时内的新鲜报道
+  lookback_hours: 36
+  # 跨日去重窗口：回读最近 N 天已发布日报避免重复报道
+  history_dedup_days: 5
+  # 跨媒体同事件标题相似度折叠阈值
+  title_similarity_threshold: 0.72
+
+  # 6 大分类弹性参考权重与候选池上限（不强制凑满某分类配额，宁缺毋滥）
+  category_quotas:
+    ai:
+      name: "人工智能"
+      target: 7
+      max_candidates: 16
+    semiconductor:
+      name: "半导体"
+      target: 5
+      max_candidates: 12
+    computing:
+      name: "计算机技术"
+      target: 5
+      max_candidates: 13
+    finance:
+      name: "金融市场"
+      target: 3
+      max_candidates: 8
+    geopolitics:
+      name: "国际政治"
+      target: 3
+      max_candidates: 8
+    science:
+      name: "科学前沿"
+      target: 2
+      max_candidates: 8
+
+  # 重点关注主题关键词加权词表（大模型、AI Agent、GPU、CUDA、AI Infra、开源等）
+  focus_keywords:
+    - "llm"
+    - "large language model"
+    - "gpt"
+    - "gemini"
+    - "claude"
+    - "llama"
+    - "qwen"
+    - "deepseek"
+    - "agent"
+    - "agentic"
+    - "mcp"
+    - "rag"
+    - "reasoning"
+    - "multimodal"
+    - "gpu"
+    - "cuda"
+    - "rocm"
+    - "triton"
+    - "nvlink"
+    - "hbm"
+    - "tsmc"
+    - "nvidia"
+    - "amd"
+    - "intel"
+    - "asic"
+    - "tpu"
+    - "foundry"
+    - "wafer"
+    - "lithography"
+    - "inference"
+    - "vllm"
+    - "sglang"
+    - "ai infra"
+    - "open source"
+    - "open-source"
+    - "github"
+    - "linux"
+    - "kernel"
+    - "rust"
+    - "compiler"
+    - "kubernetes"
+    - "distributed"
+    - "database"
+    - "quantization"
+
+llm:
+  provider: "gemini"
+  # 默认使用高速、低成本且实测稳定的 gemini-3.5-flash-lite
+  # 可选高级模型：gemini-4-hydrogen（可通过修改此处或设置 DAILYPULSE_LLM_MODEL 切换）
+  model: "gemini-3.5-flash-lite"
+  api_version: "v1"
+  # low 思考级别在实测中能稳定输出 20~30 条高准确度结构化摘要且耗时仅约 20s
+  thinking_level: "low"
+  max_output_tokens: 16384
+  # 截断单篇外部文章送入模型的最大字符数，兼顾事实完整度与输入 Token 控制
+  max_input_chars_per_article: 1000
+  # 无状态每日批处理，不在服务端留存会话
+  store: false
+  timeout_seconds: 60
+  # 仅针对 503/429/超时/网络瞬断进行有限重试，严禁无限重试
+  max_retries: 2
+  retry_backoff_seconds: [2.0, 5.0]
+
+  # 官方公开参考单价（美元 / 1M Tokens，用于生成结构化运行成本估算）
+  pricing_per_million_usd:
+    gemini-3.5-flash-lite:
+      input: 0.30
+      output: 2.50
+      cached_input: 0.03
+    gemini-4-hydrogen:
+      input: 1.50
+      output: 7.50
+      cached_input: 0.075

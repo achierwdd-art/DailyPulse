@@ -1,0 +1,42 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+
+# Secrets & local configuration (NEVER commit API keys)
+.env
+.env.*
+!.env.example
+pipeline/.env
+pipeline/.env.*
+!pipeline/.env.example
+*.local.*
+*.key
+*.pem
+local.properties
+
+# Temporary pipeline outputs
+pipeline/dist/
+tmp/
+
+# Android (reserved for Phase 3+)
+android/.gradle/
+android/build/
+android/app/build/
+android/captures/
+*.apk
+*.aab
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
