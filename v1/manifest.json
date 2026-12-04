@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T12:18:49Z",
+  "updated_at": "2026-12-04T22:48:13Z",
   "timezone": "Asia/Shanghai",
-  "latest_edition_id": "2026-12-04",
-  "latest_date": "2026-12-04",
+  "latest_edition_id": "2026-12-05",
+  "latest_date": "2026-12-05",
   "latest_path": "latest.json",
-  "latest_edition_path": "editions/2026-12/2026-12-04.json",
+  "latest_edition_path": "editions/2026-12/2026-12-05.json",
   "latest_archive_month": "2026-12",
   "months_index_path": "archive/months.json",
   "status_path": "status/latest_run.json",
-  "article_count": 25,
-  "headline_preview": "2026年12月全球科技动态：AWS与Nvidia密集发布AI基础设施工具，黄仁勋国会听证会引发地缘震动",
-  "content_sha256": "2f66beb25a8dae100fd7ceb481e479414978d2b7a3f2352e98ef6061b5faf3d4"
+  "article_count": 24,
+  "headline_preview": "全球科技与宏观动态：英伟达CEO国会闭门听证引发关注，阿里云开源Qwen4-35B模型",
+  "content_sha256": "432ab05bce058c2d76280a90fabd167796b31c8503cfe8d77ab756edb2c8b6ac"
 }
