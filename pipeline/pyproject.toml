@@ -1,12 +1,11 @@
 [build-system]
-requires = ["setuptools>=69.0"]
+requires = ["setuptools>=69.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "dailypulse-pipeline"
 version = "0.1.0"
 description = "DailyPulse 云端新闻抓取、去重、分类与 Gemini 中文摘要流水线"
-readme = "../README.md"
 requires-python = ">=3.11"
 dependencies = [
     "google-genai>=3.6.1,<4.0.0",

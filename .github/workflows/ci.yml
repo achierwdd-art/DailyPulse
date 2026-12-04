@@ -13,10 +13,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: "pip"
@@ -25,8 +25,8 @@ jobs:
       - name: Install pipeline with dev dependencies
         working-directory: pipeline
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install --no-build-isolation -e ".[dev]"
+          python -m pip install --upgrade pip setuptools wheel
+          python -m pip install -e ".[dev]"
 
       - name: Run ruff lint check
         run: ruff check pipeline/src pipeline/tests

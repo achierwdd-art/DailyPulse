@@ -153,6 +153,9 @@ class GeminiProvider:
         system_instruction = _build_system_instruction(config, edition_date)
         user_input = _build_user_payload(candidates)
         schema = LLMCuratedBatch.model_json_schema()
+        if "properties" in schema and "items" in schema["properties"]:
+            schema["properties"]["items"]["minItems"] = config.selection.min_total_articles
+            schema["properties"]["items"]["maxItems"] = config.selection.max_total_articles
 
         generation_config: dict[str, object] = {
             "max_output_tokens": llm_cfg.max_output_tokens,
