@@ -9,10 +9,11 @@
 - **已完成阶段**：
   - **阶段 0**：Git 仓库初始化、Schema v1 数据契约、项目文档与交接体系
   - **阶段 1（含收尾优化）**：Python 云端流水线、`gemini-3.5-flash-lite` 默认模型、503/429/超时有限重试与 180s 全局时间上限、跨媒体同事件去重、主/关联分类与事实/AI简评分离、结构化运行统计（`v1/status/latest_run.json`）及 12 条原文事实抽样核验
-  - **阶段 2（本地工程与工作流完备）**：原生 HTML/CSS/JS 响应式网页阅读器（`web/`，加固仓库子路径 URL 解析防 404）、GitHub Actions 官方 Pages Artifact 双 Job 部署工作流（`actions/configure-pages@v5` + `upload-pages-artifact@v3` + `deploy-pages@v4`，保留 `gh-pages` 历史持久化 + `.git` 清理 + 密钥防泄漏门禁）与 CI 检查工作流
-- **当前暂停点**：**按要求停在阶段 2 验收点**，尚未进入阶段 3 Android 客户端开发。
-- **待用户完成的云端动作（因本机尚未绑定 GitHub 远程仓库）**：
-  - 按 `START.md` 第 2 节三步指引创建 GitHub 仓库、推送 `main`、配置 `GEMINI_API_KEY` Secret、在 **Settings -> Pages** 将 Source 设为 **`GitHub Actions`**，然后手动触发一次 `DailyPulse Scheduled Publish` 完成 Linux 云端首跑与公网部署。
+  - **阶段 2（全部验收完成）**：原生 HTML/CSS/JS 响应式网页阅读器（`web/`，加固仓库子路径 URL 解析防 404）、GitHub Actions 官方 Pages Artifact 双 Job 部署工作流（`actions/configure-pages@v6` + `upload-pages-artifact@v5` + `deploy-pages@v5`，保留 `gh-pages` 历史持久化 + `.git` 清理 + 密钥防泄漏门禁）、CI 检查工作流，以及真实云端 Ubuntu Linux 首跑与公网 GitHub Pages 上线验收通过
+- **当前暂停点**：**阶段 2 全部结项停止**，等待用户指令启动阶段 3 Android 客户端开发。
+- **已上线默认数据源 Base URL（供阶段 3 Android 客户端默认配置）**：
+  - 网页版阅读器：`https://achierwdd-art.github.io/DailyPulse/`
+  - 静态 JSON 根目录：`https://achierwdd-art.github.io/DailyPulse/v1/`
 
 ---
 
@@ -74,9 +75,19 @@
 | 11 | `geopolitics` / `science` | NPR World · `match=True` | **准确** | 11 月创纪录高温提前 7~8 年、科学家措辞准确 |
 | 12 | `science` / `computing` | Phys.org · `match=True` | **准确** | 首次 4D 电子显微镜液体纳米颗粒视频准确 |
 
-### 3.4 GitHub Actions Linux 真实云端首跑验证（**尚未在 GitHub 远端执行**）
-- **原因**：本机仓库尚未关联远端 GitHub 仓库与 Secrets。
-- **本地前置保障**：已通过单元测试验证 `DAILYPULSE_USE_SYSTEM_PROXY=false` 时不读取本地代理，并在 `daily-pulse.yml` 中显式设置该变量及密钥防泄漏扫描门禁。待用户完成推送并触发首跑后补充线上运行记录与 URL。
+### 3.4 GitHub Actions Linux 真实云端首跑与公网 Pages 验收（已执行，全部通过）
+- **云端工作流记录（commit `cb70a00`，Ubuntu Linux 原生无代理直连）**：
+  - `DailyPulse Scheduled Publish`: **success**（https://github.com/achierwdd-art/DailyPulse/actions/runs/47332938890）
+  - `DailyPulse CI`: **success**（https://github.com/achierwdd-art/DailyPulse/actions/runs/47332798041）
+- **公网 GitHub Pages 实测访问结果**：
+  - 网页版阅读器 `https://achierwdd-art.github.io/DailyPulse/`: **HTTP 200 OK**
+  - 元数据清单 `https://achierwdd-art.github.io/DailyPulse/v1/manifest.json`: **HTTP 200 OK**，响应头实测包含标准 **`ETag: W/"6b12afb6-283"`**（满足阶段 3/4 Android 客户端条件请求需求）
+  - 运行统计 `https://achierwdd-art.github.io/DailyPulse/v1/status/latest_run.json`: **HTTP 200 OK**
+- **云端首跑真实指标（`run_id: 2026-12-04-121811Z`，日报日期 `2026-12-04`）**：
+  - 信源抓取：**26/26 成功（100.0%）**，Linux 原生网络仅耗时 **`1.91s`**
+  - 数据漏斗：原始 `185` 条 ➔ 去重 `177` 条 ➔ 候选 `65` 条 ➔ 入选 **`25` 条**（`ai: 6, semiconductor: 3, computing: 4, finance: 4, geopolitics: 5, science: 3`）
+  - 模型与重试：`gemini-3.5-flash-lite`（云端实测触发 `retry_count=2` 有限退避重试后自动恢复成功，LLM 耗时 `33.71s`，总耗时 `37.93s`）
+  - Token 与估算成本：`input=12,242`, `output=7,586`, `thought=0`, `total=19,828`，估算成本 **`$0.022638`**
 
 ---
 
@@ -84,11 +95,10 @@
 
 1. **短摘要条目偶发时间/子机构外推**：抽样核验第 1 条发现，当单条 RSS 原始摘要很短且仅含 `today` / `the Senate` 时，轻量模型偶发根据记忆补全具体星期几或委员会名。后续可在 Prompt 中注入当日准确星期几，并强调“禁止补充原文未出现的具体机构子部门名与星期”。
 2. **跨源同主题语义去重**：抽样第 8 条（OpenAI 官网联合声明）与第 9 条（CNBC 报道 NSA 后量子警告）标题词面差异较大但主题高度相关，后续可在 Prompt 中增加一条“避免在同一期日报内重复入选高度重叠的同一新闻事件”。
-3. **云端线上验证待触发**：待用户按 `START.md` 创建 GitHub 仓库、配置 `GEMINI_API_KEY` Secret 并开启 Pages 后，执行首次 `workflow_dispatch` 验证线上真实链接。
+3. **次日定时触发与跨日去重实网观察**：首次 `workflow_dispatch` 与 `gh-pages` 初始化均已验证成功，待明日北京时间 06:00（UTC 22:00）首次 `schedule` 定时触发后，可顺带观察平台实际排队延迟及从 `gh-pages` 回读昨日数据进行跨日去重的线上表现。
 
 ---
 
-## 5. 下一阶段待办（阶段 3，需用户确认阶段 2 线上验收后启动）
+## 5. 下一阶段待办（阶段 3，等待用户指令启动）
 
-- [ ] 验证 GitHub Actions `daily-pulse.yml` 首次运行成功并确认 GitHub Pages 网页与 `/v1/manifest.json` 公网可访问。
-- [ ] 进入 **阶段 3**：搭建 Android 原生客户端（Kotlin + Jetpack Compose + MVVM + Room 离线缓存 + ETag 条件请求）。
+- [ ] 进入 **阶段 3**：搭建 Android 原生客户端（Kotlin + Jetpack Compose + MVVM + Room 离线缓存 + ETag 条件请求），默认对接 `https://achierwdd-art.github.io/DailyPulse/v1/`。

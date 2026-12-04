@@ -2,6 +2,10 @@
 
 **DailyPulse** 是一款面向个人长期自用、低成本且易于开源维护的每日全球 AI 与科技热点中文简报系统。采用 **Monorepo + Python 云端流水线 + GitHub Actions + 静态 JSON / 轻量网页版阅读器（GitHub Pages）+ Android 原生客户端（阶段 3+）** 架构，零常驻后端与数据库运维负担。
 
+- **在线网页版日报**：https://achierwdd-art.github.io/DailyPulse/
+- **静态 JSON 入口（Manifest）**：https://achierwdd-art.github.io/DailyPulse/v1/manifest.json
+- **最新运行统计**：https://achierwdd-art.github.io/DailyPulse/v1/status/latest_run.json
+
 ---
 
 ## 核心特性与工程原则
