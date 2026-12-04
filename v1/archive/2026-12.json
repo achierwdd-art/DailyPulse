@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "month": "2026-12",
+  "updated_at": "2026-12-04T12:18:49Z",
+  "editions": [
+    {
+      "edition_id": "2026-12-04",
+      "date": "2026-12-04",
+      "generated_at": "2026-12-04T12:18:49Z",
+      "article_count": 25,
+      "headline_preview": "2026年12月全球科技动态：AWS与Nvidia密集发布AI基础设施工具，黄仁勋国会听证会引发地缘震动",
+      "edition_path": "editions/2026-12/2026-12-04.json",
+      "content_sha256": "2f66beb25a8dae100fd7ceb481e479414978d2b7a3f2352e98ef6061b5faf3d4"
+    }
+  ]
+}
