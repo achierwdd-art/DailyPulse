@@ -18,7 +18,7 @@
 4. **主分类 + 关联分类 + 多标签**：6 大核心分类（人工智能、半导体、计算机技术、金融市场、国际政治、科学前沿），不强制凑满冷门分类配额，跨领域动态通过 `related_categories` 与多标签精准呈现。
 5. **可控有限重试 & 防覆盖保护**：针对 `503`/`429`/网络超时执行有限重试（默认最多 2 次）并设置全局执行时间硬上限（默认 180 秒）；抓取不足或校验失败时中止发布，绝不覆盖上一期正常日报。
 6. **原生零框架网页阅读器**：内置纯 HTML/CSS/JS 响应式阅读器，支持深浅色模式、分类筛选（含关联分类）、实时搜索、按月/日历史归档切换及原文直达。
-7. **定时调度与 Pages 部署架构**：默认通过 GitHub Actions 在北京时间每日 **06:00**（UTC `22:00`）运行。采用**存储与发布职责分离**设计：`gh-pages` 分支负责持久化历史归档与跨日去重底座，实际站点发布采用官方 Pages Artifact 链路（`actions/configure-pages@v5` + `actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`），避免 `GITHUB_TOKEN` 推送分支不触发 Pages 构建的限制；注意定时队列在整点高峰可能存在 5～30 分钟延迟。
+7. **定时调度与 Pages 部署架构**：默认通过 GitHub Actions 在北京时间每日 **06:00**（UTC `22:00`）运行。采用**存储与发布职责分离**设计：`gh-pages` 分支负责持久化历史归档与跨日去重底座，实际站点发布采用官方 Pages Artifact 链路（`actions/configure-pages@v6` + `actions/upload-pages-artifact@v5` + `actions/deploy-pages@v5`），避免 `GITHUB_TOKEN` 推送分支不触发 Pages 构建的限制；注意定时队列在整点高峰可能存在 5～30 分钟延迟。
 
 ---
 

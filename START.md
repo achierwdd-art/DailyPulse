@@ -20,7 +20,7 @@ Copy-Item pipeline\.env.example pipeline\.env
 
 ```powershell
 pipeline\.venv\Scripts\python.exe -m pytest -v pipeline/tests
-python -m ruff check pipeline/src pipeline/tests
+pipeline\.venv\Scripts\python.exe -m ruff check --config pipeline/pyproject.toml pipeline/src pipeline/tests
 node --check web/assets/app.js
 ```
 
