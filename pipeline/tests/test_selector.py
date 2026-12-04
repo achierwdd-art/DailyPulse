@@ -1,6 +1,6 @@
 """候选新闻配额筛选与关键词加权测试。"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from dailypulse.config import CategoryQuotaConfig, SelectionConfig
 from dailypulse.deduplicator import canonicalize_url, compute_article_id
@@ -29,7 +29,7 @@ def _selection_cfg() -> SelectionConfig:
 
 
 def test_keyword_boost_and_candidate_ids():
-    now = datetime(2026, 12, 2, 12, 0, tzinfo=timezone.utc)
+    now = datetime(2026, 12, 2, 12, 0, tzinfo=UTC)
     entries = []
     for i, (cat, title) in enumerate(
         [

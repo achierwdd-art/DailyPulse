@@ -9,7 +9,7 @@ import logging
 import sys
 import time
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -112,7 +112,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
     logger = logging.getLogger("dailypulse")
 
     t_start = time.monotonic()
-    started_utc = datetime.now(timezone.utc)
+    started_utc = datetime.now(UTC)
 
     config = load_pipeline_config(config_path=args.config)
     sources = load_sources_config(sources_path=args.sources)
@@ -240,7 +240,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
         for cat in CategoryId
     ]
 
-    finished_utc = datetime.now(timezone.utc)
+    finished_utc = datetime.now(UTC)
     total_duration = round(time.monotonic() - t_start, 2)
 
     edition = DailyEdition(

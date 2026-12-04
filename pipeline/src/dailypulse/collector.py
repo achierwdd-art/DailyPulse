@@ -6,7 +6,7 @@ import asyncio
 import calendar
 import logging
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import feedparser
 import httpx
@@ -48,7 +48,7 @@ def _extract_published_utc(entry: dict, fallback_utc: datetime) -> tuple[datetim
         if parsed:
             try:
                 ts = calendar.timegm(parsed)
-                dt = datetime.fromtimestamp(ts, tz=timezone.utc)
+                dt = datetime.fromtimestamp(ts, tz=UTC)
                 # 防范极端未来时间戳
                 if dt > fallback_utc + timedelta(hours=2):
                     return fallback_utc, True
@@ -148,7 +148,7 @@ async def _fetch_one_source(
             return await asyncio.to_thread(
                 parse_feed_entries, raw_bytes, source, now_utc, cutoff_utc
             )
-        except asyncio.TimeoutError:
+        except TimeoutError:
             logger.warning("抓取信源超时 [%s] (>%.0fs)", source.id, hard_timeout)
             return [], SourceFetchReport(
                 source_id=source.id,
@@ -176,7 +176,7 @@ async def collect_feeds(
     now_utc: datetime | None = None,
 ) -> CollectionResult:
     """并发抓取所有启用的 RSS/Atom 源，单源异常不阻塞全局。"""
-    current_utc = now_utc or datetime.now(timezone.utc)
+    current_utc = now_utc or datetime.now(UTC)
     cutoff_utc = current_utc - timedelta(hours=lookback_hours)
 
     semaphore = asyncio.Semaphore(http_config.max_concurrency)

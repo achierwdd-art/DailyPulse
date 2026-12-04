@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
-from enum import Enum
+from datetime import UTC, datetime
+from enum import StrEnum
 from typing import Any
 
 from pydantic import BaseModel, Field, field_validator
 
 
-class CategoryId(str, Enum):
+class CategoryId(StrEnum):
     AI = "ai"
     SEMICONDUCTOR = "semiconductor"
     COMPUTING = "computing"
@@ -31,9 +31,9 @@ CATEGORY_DISPLAY_NAMES: dict[CategoryId, str] = {
 def format_utc_iso(dt: datetime) -> str:
     """将 datetime 统一转换为 UTC ISO-8601 字符串（Z 结尾）。"""
     if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
+        dt = dt.replace(tzinfo=UTC)
     else:
-        dt = dt.astimezone(timezone.utc)
+        dt = dt.astimezone(UTC)
     return dt.replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 

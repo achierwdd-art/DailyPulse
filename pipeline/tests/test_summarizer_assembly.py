@@ -1,7 +1,6 @@
 """防幻觉元数据隔离与组装校验测试。"""
 
 import pytest
-
 from dailypulse.llm.base import InsufficientArticlesError, assemble_verified_articles
 from dailypulse.models import (
     CandidateArticle,

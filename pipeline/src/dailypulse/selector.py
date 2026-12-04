@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from dailypulse.config import SelectionConfig
 from dailypulse.models import CandidateArticle, CategoryId, RawFeedEntry, format_utc_iso
@@ -39,7 +39,7 @@ def build_candidate_pool(
     now_utc: datetime | None = None,
 ) -> list[CandidateArticle]:
     """按 6 大分类配额与综合得分构建送审候选池，并分配唯一临时编号 C01..CN。"""
-    current_utc = now_utc or datetime.now(timezone.utc)
+    current_utc = now_utc or datetime.now(UTC)
 
     scored_by_cat: dict[CategoryId, list[tuple[float, RawFeedEntry, str, str]]] = defaultdict(list)
     for entry, canon_url, article_id in deduped:

@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
 import time
+from datetime import UTC, datetime, timedelta
 
 import pytest
-
 from dailypulse.collector import _extract_published_utc, parse_feed_entries
 from dailypulse.config import (
     CategoryQuotaConfig,
@@ -55,7 +54,7 @@ def _make_config() -> PipelineConfig:
 
 
 def test_future_timestamp_clamped_and_missing_timestamp_estimated():
-    now = datetime(2026, 12, 3, 12, 0, tzinfo=timezone.utc)
+    now = datetime(2026, 12, 3, 12, 0, tzinfo=UTC)
     future_entry = {"published_parsed": (now + timedelta(days=3)).utctimetuple()}
     dt, estimated = _extract_published_utc(future_entry, now)
     assert dt == now
@@ -67,7 +66,7 @@ def test_future_timestamp_clamped_and_missing_timestamp_estimated():
 
 
 def test_collector_filters_out_stale_news_beyond_lookback_hours():
-    now = datetime(2026, 12, 3, 12, 0, tzinfo=timezone.utc)
+    now = datetime(2026, 12, 3, 12, 0, tzinfo=UTC)
     cutoff = now - timedelta(hours=36)
 
     fresh_pub = "Thu, 03 Dec 2026 08:00:00 GMT"
@@ -76,7 +75,7 @@ def test_collector_filters_out_stale_news_beyond_lookback_hours():
     <rss version="2.0"><channel><title>Test</title>
       <item><title>Fresh AI News</title><link>https://example.com/fresh</link><pubDate>{fresh_pub}</pubDate></item>
       <item><title>Stale Old News</title><link>https://example.com/stale</link><pubDate>{stale_pub}</pubDate></item>
-    </channel></rss>""".encode("utf-8")
+    </channel></rss>""".encode()
 
     src = SourceConfig(
         id="test-rss",

@@ -1,7 +1,7 @@
 """URL 规范化、跨日历史去重与相似标题折叠测试。"""
 
-from datetime import datetime, timezone
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 
 from dailypulse.deduplicator import (
@@ -28,7 +28,7 @@ def _make_entry(
         title_original=title,
         summary_raw=summary,
         source_url=url,
-        published_at=datetime(2026, 12, 2, 10, 0, tzinfo=timezone.utc),
+        published_at=datetime(2026, 12, 2, 10, 0, tzinfo=UTC),
     )
 
 
