@@ -1,0 +1,381 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "794cf7d1fae0e7bd8df795e68cd3b0f4",
+    "entities": [
+      {
+        "tableName": "editions",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`source_key` TEXT NOT NULL, `edition_id` TEXT NOT NULL, `date` TEXT NOT NULL, `timezone` TEXT NOT NULL, `generated_at` TEXT NOT NULL, `headline_preview` TEXT NOT NULL, `daily_overview` TEXT NOT NULL, `article_count` INTEGER NOT NULL, `content_sha256` TEXT NOT NULL, `edition_path` TEXT NOT NULL, `cached_at_epoch_ms` INTEGER NOT NULL, `is_full_content_loaded` INTEGER NOT NULL, PRIMARY KEY(`source_key`, `edition_id`))",
+        "fields": [
+          {
+            "fieldPath": "sourceKey",
+            "columnName": "source_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "editionId",
+            "columnName": "edition_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "date",
+            "columnName": "date",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "timezone",
+            "columnName": "timezone",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "generatedAt",
+            "columnName": "generated_at",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "headlinePreview",
+            "columnName": "headline_preview",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dailyOverview",
+            "columnName": "daily_overview",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "articleCount",
+            "columnName": "article_count",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contentSha256",
+            "columnName": "content_sha256",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "editionPath",
+            "columnName": "edition_path",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cachedAtEpochMs",
+            "columnName": "cached_at_epoch_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isFullContentLoaded",
+            "columnName": "is_full_content_loaded",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "source_key",
+            "edition_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_editions_source_key_date",
+            "unique": false,
+            "columnNames": [
+              "source_key",
+              "date"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_editions_source_key_date` ON `${TABLE_NAME}` (`source_key`, `date`)"
+          },
+          {
+            "name": "index_editions_source_key_cached_at_epoch_ms",
+            "unique": false,
+            "columnNames": [
+              "source_key",
+              "cached_at_epoch_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_editions_source_key_cached_at_epoch_ms` ON `${TABLE_NAME}` (`source_key`, `cached_at_epoch_ms`)"
+          }
+        ],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "articles",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`source_key` TEXT NOT NULL, `edition_id` TEXT NOT NULL, `article_id` TEXT NOT NULL, `position` INTEGER NOT NULL, `category` TEXT NOT NULL, `related_categories_json` TEXT NOT NULL, `title_zh` TEXT NOT NULL, `title_original` TEXT NOT NULL, `summary_zh` TEXT NOT NULL, `key_points_json` TEXT NOT NULL, `ai_insight` TEXT NOT NULL, `source_name` TEXT NOT NULL, `source_url` TEXT NOT NULL, `published_at` TEXT NOT NULL, `importance` INTEGER NOT NULL, `tags_json` TEXT NOT NULL, PRIMARY KEY(`source_key`, `edition_id`, `article_id`), FOREIGN KEY(`source_key`, `edition_id`) REFERENCES `editions`(`source_key`, `edition_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "sourceKey",
+            "columnName": "source_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "editionId",
+            "columnName": "edition_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "articleId",
+            "columnName": "article_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "category",
+            "columnName": "category",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "relatedCategoriesJson",
+            "columnName": "related_categories_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "titleZh",
+            "columnName": "title_zh",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "titleOriginal",
+            "columnName": "title_original",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "summaryZh",
+            "columnName": "summary_zh",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "keyPointsJson",
+            "columnName": "key_points_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "aiInsight",
+            "columnName": "ai_insight",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceName",
+            "columnName": "source_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceUrl",
+            "columnName": "source_url",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "publishedAt",
+            "columnName": "published_at",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "importance",
+            "columnName": "importance",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tagsJson",
+            "columnName": "tags_json",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "source_key",
+            "edition_id",
+            "article_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_articles_source_key_edition_id_position",
+            "unique": false,
+            "columnNames": [
+              "source_key",
+              "edition_id",
+              "position"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_articles_source_key_edition_id_position` ON `${TABLE_NAME}` (`source_key`, `edition_id`, `position`)"
+          },
+          {
+            "name": "index_articles_article_id",
+            "unique": false,
+            "columnNames": [
+              "article_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_articles_article_id` ON `${TABLE_NAME}` (`article_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "editions",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "source_key",
+              "edition_id"
+            ],
+            "referencedColumns": [
+              "source_key",
+              "edition_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "user_article_states",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`article_id` TEXT NOT NULL, `is_read` INTEGER NOT NULL, `read_at_epoch_ms` INTEGER, `is_bookmarked` INTEGER NOT NULL, `bookmarked_at_epoch_ms` INTEGER, PRIMARY KEY(`article_id`))",
+        "fields": [
+          {
+            "fieldPath": "articleId",
+            "columnName": "article_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isRead",
+            "columnName": "is_read",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "readAtEpochMs",
+            "columnName": "read_at_epoch_ms",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "isBookmarked",
+            "columnName": "is_bookmarked",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bookmarkedAtEpochMs",
+            "columnName": "bookmarked_at_epoch_ms",
+            "affinity": "INTEGER",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "article_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_user_article_states_is_bookmarked_bookmarked_at_epoch_ms",
+            "unique": false,
+            "columnNames": [
+              "is_bookmarked",
+              "bookmarked_at_epoch_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_user_article_states_is_bookmarked_bookmarked_at_epoch_ms` ON `${TABLE_NAME}` (`is_bookmarked`, `bookmarked_at_epoch_ms`)"
+          }
+        ],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "http_cache_meta",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`source_key` TEXT NOT NULL, `resource_url` TEXT NOT NULL, `etag` TEXT, `last_modified` TEXT, `content_sha256` TEXT, `edition_id` TEXT, `updated_at_epoch_ms` INTEGER NOT NULL, PRIMARY KEY(`source_key`, `resource_url`))",
+        "fields": [
+          {
+            "fieldPath": "sourceKey",
+            "columnName": "source_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "resourceUrl",
+            "columnName": "resource_url",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "etag",
+            "columnName": "etag",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "lastModified",
+            "columnName": "last_modified",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "contentSha256",
+            "columnName": "content_sha256",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "editionId",
+            "columnName": "edition_id",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "updatedAtEpochMs",
+            "columnName": "updated_at_epoch_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "source_key",
+            "resource_url"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": []
+      }
+    ],
+    "views": [],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '794cf7d1fae0e7bd8df795e68cd3b0f4')"
+    ]
+  }
+}

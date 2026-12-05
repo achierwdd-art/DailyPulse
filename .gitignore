@@ -32,6 +32,8 @@ android/.gradle/
 android/build/
 android/app/build/
 android/captures/
+!android/app/schemas/
+!android/app/schemas/**
 *.apk
 *.aab
 

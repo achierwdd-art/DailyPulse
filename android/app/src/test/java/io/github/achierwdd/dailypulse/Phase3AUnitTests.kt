@@ -6,15 +6,15 @@ import io.github.achierwdd.dailypulse.data.model.ManifestDto
 import io.github.achierwdd.dailypulse.data.model.SchemaV1Json
 import io.github.achierwdd.dailypulse.data.remote.FeedHttpException
 import io.github.achierwdd.dailypulse.data.remote.StaticFeedClient
-import io.github.achierwdd.dailypulse.data.repository.NewsDataSource
 import io.github.achierwdd.dailypulse.data.repository.NewsRepository
+import io.github.achierwdd.dailypulse.data.repository.SyncResult
 import io.github.achierwdd.dailypulse.ui.feed.FeedViewModel
 import io.github.achierwdd.dailypulse.ui.feed.ThemeMode
 import io.github.achierwdd.dailypulse.ui.util.TimeFormatter
 import java.io.File
-import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
@@ -105,6 +105,30 @@ class Phase3AUnitTests {
         val server = MockWebServer()
         server.start()
         try {
+            val latestBody = """
+                {
+                  "schema_version": 1,
+                  "edition_id": "2026-12-05",
+                  "date": "2026-12-05",
+                  "generated_at": "2026-12-04T22:48:13Z",
+                  "headline_preview": "测试速览",
+                  "daily_overview": "测试总览",
+                  "articles": [
+                    {
+                      "id": "abc1234567890def",
+                      "category": "ai",
+                      "title_zh": "测试新闻标题",
+                      "title_original": "Test Original Title",
+                      "summary_zh": "测试客观事实摘要",
+                      "source_name": "Ars Technica",
+                      "source_url": "https://example.com/news/1",
+                      "published_at": "2026-12-04T20:00:00Z"
+                    }
+                  ]
+                }
+            """.trimIndent()
+            val sha = StaticFeedClient.sha256Hex(latestBody.toByteArray(Charsets.UTF_8))
+
             server.enqueue(MockResponse().setResponseCode(503).setBody("Temporary Overload"))
             server.enqueue(
                 MockResponse().setResponseCode(200).setBody(
@@ -113,51 +137,27 @@ class Phase3AUnitTests {
                       "schema_version": 1,
                       "latest_edition_id": "2026-12-05",
                       "latest_date": "2026-12-05",
-                      "latest_path": "latest.json"
+                      "latest_path": "latest.json",
+                      "content_sha256": "$sha"
                     }
                     """.trimIndent()
                 )
             )
-            server.enqueue(
-                MockResponse().setResponseCode(200).setBody(
-                    """
-                    {
-                      "schema_version": 1,
-                      "edition_id": "2026-12-05",
-                      "date": "2026-12-05",
-                      "generated_at": "2026-12-04T22:48:13Z",
-                      "headline_preview": "测试速览",
-                      "daily_overview": "测试总览",
-                      "articles": [
-                        {
-                          "id": "abc1234567890def",
-                          "category": "ai",
-                          "title_zh": "测试新闻标题",
-                          "title_original": "Test Original Title",
-                          "summary_zh": "测试客观事实摘要",
-                          "source_name": "Ars Technica",
-                          "source_url": "https://example.com/news/1",
-                          "published_at": "2026-12-04T20:00:00Z"
-                        }
-                      ]
-                    }
-                    """.trimIndent()
-                )
-            )
+            server.enqueue(MockResponse().setResponseCode(200).setBody(latestBody))
 
             val client = StaticFeedClient(
                 baseUrl = server.url("/DailyPulse/v1").toString(),
                 maxRetries = 2,
                 initialBackoffMs = 10L
             )
-            val repo = NewsRepository(client)
-            val result = repo.loadLatestEdition()
+            val store = InMemoryLocalNewsStore()
+            val repo = NewsRepository(client, store)
+            val result = repo.syncLatestEdition()
 
-            assertTrue(result.isSuccess)
-            val edition = result.getOrThrow()
-            assertEquals("2026-12-05", edition.date)
-            assertEquals(1, edition.articles.size)
-            assertEquals("测试新闻标题", edition.articles.first().titleZh)
+            assertTrue(result is SyncResult.Updated)
+            val articles = repo.observeArticles("2026-12-05").first()
+            assertEquals(1, articles.size)
+            assertEquals("测试新闻标题", articles.first().titleZh)
             assertEquals(3, server.requestCount)
         } finally {
             server.shutdown()
@@ -199,56 +199,111 @@ class Phase3AUnitTests {
     }
 
     @Test
-    fun `FeedViewModel handles initial load error retry and preserves content on refresh failure`() = runTest {
-        val sampleEdition = EditionDto(
+    fun `FeedViewModel handles error recovery preserves cached content and cycles theme`() = runTest(testDispatcher) {
+        val sampleEdition = io.github.achierwdd.dailypulse.data.local.CachedEdition(
+            sourceKey = "https://example.com/v1/",
             editionId = "2026-12-05",
             date = "2026-12-05",
+            timezone = "Asia/Shanghai",
             generatedAt = "2026-12-04T22:48:13Z",
             headlinePreview = "今日测试速览",
-            dailyOverview = "今日测试总览内容"
+            dailyOverview = "今日测试总览内容",
+            articleCount = 1,
+            contentSha256 = "sha1",
+            editionPath = "editions/2026-12/2026-12-05.json",
+            cachedAtEpochMs = 1_000L,
+            isFullContentLoaded = true
+        )
+        val sampleArticle = io.github.achierwdd.dailypulse.data.local.CachedArticle(
+            sourceKey = "https://example.com/v1/",
+            editionId = "2026-12-05",
+            articleId = "art_001",
+            position = 0,
+            category = "ai",
+            relatedCategories = emptyList(),
+            titleZh = "测试新闻",
+            titleOriginal = "Test News",
+            summaryZh = "测试摘要",
+            keyPoints = emptyList(),
+            aiInsight = "",
+            sourceName = "TestSource",
+            sourceUrl = "https://example.com/1",
+            publishedAt = "2026-12-04T20:00:00Z",
+            importance = 5,
+            tags = emptyList(),
+            isRead = false,
+            readAtEpochMs = null,
+            isBookmarked = false,
+            bookmarkedAtEpochMs = null
         )
 
+        val editionsFlow = kotlinx.coroutines.flow.MutableStateFlow<List<io.github.achierwdd.dailypulse.data.local.CachedEdition>>(emptyList())
+        val articlesFlow = kotlinx.coroutines.flow.MutableStateFlow<List<io.github.achierwdd.dailypulse.data.local.CachedArticle>>(emptyList())
         var shouldFail = true
-        val fakeDataSource = object : NewsDataSource {
-            override suspend fun loadLatestEdition(): Result<EditionDto> {
+
+        val fakeRepo = object : io.github.achierwdd.dailypulse.data.repository.NewsDataSource {
+            override val sourceKey: String = "https://example.com/v1/"
+            override fun observeEditions() = editionsFlow
+            override fun observeEdition(editionId: String) = kotlinx.coroutines.flow.flowOf(
+                editionsFlow.value.firstOrNull { it.editionId == editionId }
+            )
+            override fun observeArticles(editionId: String) = articlesFlow
+            override fun observeBookmarkedArticles() = kotlinx.coroutines.flow.flowOf(emptyList<io.github.achierwdd.dailypulse.data.local.CachedArticle>())
+            override fun observeBookmarkedCount() = kotlinx.coroutines.flow.flowOf(0)
+            override suspend fun getLatestCachedEditionId(): String? = editionsFlow.value.firstOrNull()?.editionId
+            override suspend fun syncLatestEdition(): SyncResult {
                 return if (shouldFail) {
-                    Result.failure(IOException("模拟网络断开"))
+                    SyncResult.Error("模拟网络断开", isNetworkError = true, hasLocalCache = editionsFlow.value.isNotEmpty())
                 } else {
-                    Result.success(sampleEdition)
+                    editionsFlow.value = listOf(sampleEdition)
+                    articlesFlow.value = listOf(sampleArticle)
+                    SyncResult.Updated("2026-12-05")
                 }
             }
+            override suspend fun syncArchiveIndex(maxMonths: Int) = Result.success(editionsFlow.value.size)
+            override suspend fun loadOrFetchEdition(editionId: String, forceRefresh: Boolean) = syncLatestEdition()
+            override suspend fun markArticleRead(articleId: String) {}
+            override suspend fun toggleBookmark(articleId: String) = true
         }
 
-        val viewModel = FeedViewModel(fakeDataSource)
-        assertTrue(viewModel.uiState.value.isInitialLoading)
-
+        val viewModel = FeedViewModel(fakeRepo)
         advanceUntilIdle()
+
         assertFalse(viewModel.uiState.value.isInitialLoading)
-        assertNull(viewModel.uiState.value.edition)
+        assertNull(viewModel.uiState.value.currentEdition)
+        assertTrue(viewModel.uiState.value.isOfflineMode)
         assertEquals("模拟网络断开", viewModel.uiState.value.errorMessage)
 
-        // 网络恢复后手动刷新成功
+        // 网络恢复后刷新成功
         shouldFail = false
         viewModel.refresh()
         advanceUntilIdle()
-        assertNotNull(viewModel.uiState.value.edition)
-        assertNull(viewModel.uiState.value.errorMessage)
-        assertEquals("2026-12-05", viewModel.uiState.value.edition?.date)
 
-        // 已有内容时再次刷新失败，应保留已展示的日报并给出错误提示
+        assertEquals("2026-12-05", viewModel.uiState.value.currentEdition?.editionId)
+        assertEquals(1, viewModel.uiState.value.articles.size)
+        assertFalse(viewModel.uiState.value.isOfflineMode)
+        assertNull(viewModel.uiState.value.errorMessage)
+
+        // 再次刷新遇错时必须保留已有本地缓存并标记离线模式
         shouldFail = true
         viewModel.refresh()
         advanceUntilIdle()
-        assertNotNull(viewModel.uiState.value.edition)
+
+        assertEquals("2026-12-05", viewModel.uiState.value.currentEdition?.editionId)
+        assertEquals(1, viewModel.uiState.value.articles.size)
+        assertTrue(viewModel.uiState.value.isOfflineMode)
         assertEquals("模拟网络断开", viewModel.uiState.value.errorMessage)
 
-        // 测试主题循环切换
+        // 主题循环切换
         assertEquals(ThemeMode.SYSTEM, viewModel.uiState.value.themeMode)
         viewModel.cycleThemeMode()
+        advanceUntilIdle()
         assertEquals(ThemeMode.LIGHT, viewModel.uiState.value.themeMode)
         viewModel.cycleThemeMode()
+        advanceUntilIdle()
         assertEquals(ThemeMode.DARK, viewModel.uiState.value.themeMode)
         viewModel.cycleThemeMode()
+        advanceUntilIdle()
         assertEquals(ThemeMode.SYSTEM, viewModel.uiState.value.themeMode)
     }
 

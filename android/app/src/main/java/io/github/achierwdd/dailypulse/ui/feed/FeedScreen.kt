@@ -13,18 +13,19 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.ui.res.painterResource
-import io.github.achierwdd.dailypulse.R
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -40,12 +41,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import io.github.achierwdd.dailypulse.data.model.ArticleDto
+import io.github.achierwdd.dailypulse.R
+import io.github.achierwdd.dailypulse.data.local.CachedArticle
+import io.github.achierwdd.dailypulse.data.local.CachedEdition
 import io.github.achierwdd.dailypulse.data.model.CategoryLabels
-import io.github.achierwdd.dailypulse.data.model.EditionDto
 import io.github.achierwdd.dailypulse.ui.util.TimeFormatter
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -53,6 +56,10 @@ import io.github.achierwdd.dailypulse.ui.util.TimeFormatter
 fun FeedScreen(
     uiState: FeedUiState,
     onRefresh: () -> Unit,
+    onSelectEdition: (String) -> Unit,
+    onToggleBookmarksOnly: () -> Unit,
+    onMarkArticleRead: (String) -> Unit,
+    onToggleBookmark: (String) -> Unit,
     onDismissError: () -> Unit,
     onCycleTheme: () -> Unit,
     onOpenArticleUrl: (String) -> Unit,
@@ -61,51 +68,71 @@ fun FeedScreen(
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
-            TopAppBar(
-                title = {
-                    Column {
-                        Text(
-                            text = "DailyPulse",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                        val subtitle = uiState.edition?.let { "${it.date} · 共 ${it.articles.size} 条精选" }
-                            ?: "全球 AI 与科技每日简报"
-                        Text(
-                            text = subtitle,
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                },
-                actions = {
-                    IconButton(
-                        onClick = onCycleTheme,
-                        modifier = Modifier.testTag("theme_toggle_button")
-                    ) {
-                        val (iconRes, desc) = when (uiState.themeMode) {
-                            ThemeMode.SYSTEM -> R.drawable.ic_theme_auto to "当前主题：跟随系统（点击切换浅色）"
-                            ThemeMode.LIGHT -> R.drawable.ic_light_mode to "当前主题：浅色模式（点击切换深色）"
-                            ThemeMode.DARK -> R.drawable.ic_dark_mode to "当前主题：深色模式（点击切换跟随系统）"
+            Column {
+                TopAppBar(
+                    title = {
+                        Column {
+                            Text(
+                                text = "DailyPulse",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                            val subtitle = when {
+                                uiState.showBookmarksOnly ->
+                                    "离线收藏夹 · 共 ${uiState.articles.size} 条"
+                                uiState.currentEdition != null -> {
+                                    val offlineTag = if (uiState.isOfflineMode) " · 离线缓存" else ""
+                                    "${uiState.currentEdition.date} · 共 ${uiState.articles.size} 条精选$offlineTag"
+                                }
+                                else -> "全球 AI 与科技每日简报"
+                            }
+                            Text(
+                                text = subtitle,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
-                        Icon(painter = painterResource(id = iconRes), contentDescription = desc)
-                    }
-                    IconButton(
-                        onClick = onRefresh,
-                        enabled = !uiState.isInitialLoading && !uiState.isRefreshing,
-                        modifier = Modifier.testTag("refresh_button")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Refresh,
-                            contentDescription = "手动刷新日报"
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    titleContentColor = MaterialTheme.colorScheme.onSurface
+                    },
+                    actions = {
+                        IconButton(
+                            onClick = onCycleTheme,
+                            modifier = Modifier.testTag("theme_toggle_button")
+                        ) {
+                            val (iconRes, desc) = when (uiState.themeMode) {
+                                ThemeMode.SYSTEM -> R.drawable.ic_theme_auto to "当前主题：跟随系统（点击切换浅色）"
+                                ThemeMode.LIGHT -> R.drawable.ic_light_mode to "当前主题：浅色模式（点击切换深色）"
+                                ThemeMode.DARK -> R.drawable.ic_dark_mode to "当前主题：深色模式（点击切换跟随系统）"
+                            }
+                            Icon(painter = painterResource(id = iconRes), contentDescription = desc)
+                        }
+                        IconButton(
+                            onClick = onRefresh,
+                            enabled = !uiState.isInitialLoading && !uiState.isRefreshing,
+                            modifier = Modifier.testTag("refresh_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Refresh,
+                                contentDescription = "手动刷新日报"
+                            )
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        titleContentColor = MaterialTheme.colorScheme.onSurface
+                    )
                 )
-            )
+
+                if (uiState.availableEditions.isNotEmpty() || uiState.bookmarkedCount > 0) {
+                    ArchiveAndBookmarkStrip(
+                        editions = uiState.availableEditions,
+                        selectedEditionId = uiState.selectedEditionId,
+                        showBookmarksOnly = uiState.showBookmarksOnly,
+                        bookmarkedCount = uiState.bookmarkedCount,
+                        onSelectEdition = onSelectEdition,
+                        onToggleBookmarksOnly = onToggleBookmarksOnly
+                    )
+                }
+            }
         }
     ) { innerPadding ->
         Box(
@@ -114,33 +141,103 @@ fun FeedScreen(
                 .padding(innerPadding)
         ) {
             when {
-                uiState.isInitialLoading && uiState.edition == null -> {
+                uiState.isInitialLoading && uiState.currentEdition == null && uiState.articles.isEmpty() -> {
                     LoadingStateView()
                 }
 
-                uiState.errorMessage != null && uiState.edition == null -> {
+                !uiState.showBookmarksOnly &&
+                    uiState.errorMessage != null &&
+                    uiState.currentEdition == null &&
+                    uiState.articles.isEmpty() -> {
                     FullErrorStateView(
                         message = uiState.errorMessage,
                         onRetry = onRefresh
                     )
                 }
 
-                uiState.edition != null -> {
+                else -> {
                     PullToRefreshBox(
                         isRefreshing = uiState.isRefreshing,
                         onRefresh = onRefresh,
                         modifier = Modifier.fillMaxSize()
                     ) {
                         EditionFeedContent(
-                            edition = uiState.edition,
-                            bannerError = uiState.errorMessage,
+                            uiState = uiState,
                             onRetry = onRefresh,
                             onDismissError = onDismissError,
-                            onOpenArticleUrl = onOpenArticleUrl
+                            onToggleBookmark = onToggleBookmark,
+                            onOpenArticle = { article ->
+                                onMarkArticleRead(article.articleId)
+                                onOpenArticleUrl(article.sourceUrl)
+                            }
                         )
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun ArchiveAndBookmarkStrip(
+    editions: List<CachedEdition>,
+    selectedEditionId: String?,
+    showBookmarksOnly: Boolean,
+    bookmarkedCount: Int,
+    onSelectEdition: (String) -> Unit,
+    onToggleBookmarksOnly: () -> Unit
+) {
+    Surface(
+        color = MaterialTheme.colorScheme.surface,
+        tonalElevation = 1.dp,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column {
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                item(key = "bookmarks_filter_chip") {
+                    FilterChip(
+                        selected = showBookmarksOnly,
+                        onClick = onToggleBookmarksOnly,
+                        label = {
+                            Text(
+                                text = "收藏 ($bookmarkedCount)",
+                                style = MaterialTheme.typography.labelMedium
+                            )
+                        },
+                        leadingIcon = {
+                            Icon(
+                                painter = painterResource(
+                                    id = if (showBookmarksOnly) R.drawable.ic_bookmark else R.drawable.ic_bookmark_border
+                                ),
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                    )
+                }
+
+                items(
+                    items = editions,
+                    key = { it.editionId }
+                ) { edition ->
+                    val isSelected = !showBookmarksOnly && edition.editionId == selectedEditionId
+                    val suffix = if (edition.isFullContentLoaded) " · 已缓存" else ""
+                    FilterChip(
+                        selected = isSelected,
+                        onClick = { onSelectEdition(edition.editionId) },
+                        label = {
+                            Text(
+                                text = "${edition.date}$suffix",
+                                style = MaterialTheme.typography.labelMedium
+                            )
+                        }
+                    )
+                }
+            }
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         }
     }
 }
@@ -209,11 +306,11 @@ private fun FullErrorStateView(
 
 @Composable
 private fun EditionFeedContent(
-    edition: EditionDto,
-    bannerError: String?,
+    uiState: FeedUiState,
     onRetry: () -> Unit,
     onDismissError: () -> Unit,
-    onOpenArticleUrl: (String) -> Unit
+    onToggleBookmark: (String) -> Unit,
+    onOpenArticle: (CachedArticle) -> Unit
 ) {
     LazyColumn(
         modifier = Modifier
@@ -222,60 +319,96 @@ private fun EditionFeedContent(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        if (bannerError != null) {
-            item(key = "error_banner") {
-                ErrorBannerCard(
-                    message = bannerError,
+        if (uiState.isOfflineMode || uiState.errorMessage != null) {
+            item(key = "status_banner") {
+                StatusBannerCard(
+                    isOffline = uiState.isOfflineMode,
+                    message = uiState.errorMessage ?: "当前处于离线模式，正在阅读本地缓存内容。",
                     onRetry = onRetry,
                     onDismiss = onDismissError
                 )
             }
         }
 
-        item(key = "edition_overview_${edition.editionId}") {
-            EditionOverviewCard(edition = edition)
+        if (!uiState.showBookmarksOnly && uiState.currentEdition != null) {
+            item(key = "edition_overview_${uiState.currentEdition.editionId}") {
+                EditionOverviewCard(edition = uiState.currentEdition)
+            }
         }
 
-        items(
-            items = edition.articles,
-            key = { article -> article.id }
-        ) { article ->
-            ArticleItemCard(
-                article = article,
-                onOpenUrl = { onOpenArticleUrl(article.sourceUrl) }
-            )
+        if (uiState.articles.isEmpty()) {
+            item(key = "empty_list_placeholder") {
+                EmptyStateCard(
+                    showBookmarksOnly = uiState.showBookmarksOnly,
+                    isFullLoaded = uiState.currentEdition?.isFullContentLoaded ?: false,
+                    onRetry = onRetry
+                )
+            }
+        } else {
+            items(
+                items = uiState.articles,
+                key = { article -> "${article.editionId}_${article.articleId}" }
+            ) { article ->
+                ArticleItemCard(
+                    article = article,
+                    showEditionTag = uiState.showBookmarksOnly,
+                    onToggleBookmark = { onToggleBookmark(article.articleId) },
+                    onOpenArticle = { onOpenArticle(article) }
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun ErrorBannerCard(
+private fun StatusBannerCard(
+    isOffline: Boolean,
     message: String,
     onRetry: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    val containerColor = if (isOffline) {
+        MaterialTheme.colorScheme.secondaryContainer
+    } else {
+        MaterialTheme.colorScheme.errorContainer
+    }
+    val contentColor = if (isOffline) {
+        MaterialTheme.colorScheme.onSecondaryContainer
+    } else {
+        MaterialTheme.colorScheme.onErrorContainer
+    }
+
     Card(
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.errorContainer
-        ),
+        colors = CardDefaults.cardColors(containerColor = containerColor),
         shape = RoundedCornerShape(12.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
-        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
-            Text(
-                text = message,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onErrorContainer
-            )
+        Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (isOffline) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_cloud_off),
+                        contentDescription = "离线状态",
+                        tint = contentColor,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                }
+                Text(
+                    text = message,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = contentColor
+                )
+            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End
             ) {
                 TextButton(onClick = onDismiss) {
-                    Text("忽略", color = MaterialTheme.colorScheme.onErrorContainer)
+                    Text("忽略", color = contentColor)
                 }
                 TextButton(onClick = onRetry) {
-                    Text("重试", color = MaterialTheme.colorScheme.onErrorContainer)
+                    Text("重试", color = contentColor)
                 }
             }
         }
@@ -283,7 +416,53 @@ private fun ErrorBannerCard(
 }
 
 @Composable
-private fun EditionOverviewCard(edition: EditionDto) {
+private fun EmptyStateCard(
+    showBookmarksOnly: Boolean,
+    isFullLoaded: Boolean,
+    onRetry: () -> Unit
+) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        shape = RoundedCornerShape(14.dp),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            val title = when {
+                showBookmarksOnly -> "暂无收藏文章"
+                !isFullLoaded -> "该历史期日报尚未离线缓存"
+                else -> "当前暂无可展示的文章"
+            }
+            val desc = when {
+                showBookmarksOnly -> "点击任意新闻卡片右上角的书签按钮，即可永久保存到本地收藏夹。"
+                !isFullLoaded -> "请连接网络后点击重试，将该期历史日报完整下载至本地。"
+                else -> "请尝试下拉刷新获取最新数据。"
+            }
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = desc,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            if (!showBookmarksOnly) {
+                Spacer(modifier = Modifier.height(12.dp))
+                Button(onClick = onRetry) {
+                    Text("重新下载")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun EditionOverviewCard(edition: CachedEdition) {
     Card(
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
@@ -350,8 +529,10 @@ private fun EditionOverviewCard(edition: EditionDto) {
 
 @Composable
 private fun ArticleItemCard(
-    article: ArticleDto,
-    onOpenUrl: () -> Unit
+    article: CachedArticle,
+    showEditionTag: Boolean,
+    onToggleBookmark: () -> Unit,
+    onOpenArticle: () -> Unit
 ) {
     Card(
         shape = RoundedCornerShape(14.dp),
@@ -367,33 +548,91 @@ private fun ArticleItemCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Surface(
-                    color = MaterialTheme.colorScheme.secondaryContainer,
-                    shape = RoundedCornerShape(6.dp)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Text(
-                        text = CategoryLabels.displayName(article.category),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                    )
+                    Surface(
+                        color = MaterialTheme.colorScheme.secondaryContainer,
+                        shape = RoundedCornerShape(6.dp)
+                    ) {
+                        Text(
+                            text = CategoryLabels.displayName(article.category),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        )
+                    }
+
+                    if (showEditionTag) {
+                        Surface(
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            shape = RoundedCornerShape(6.dp)
+                        ) {
+                            Text(
+                                text = article.editionId,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp)
+                            )
+                        }
+                    }
+
+                    if (article.isRead) {
+                        Surface(
+                            color = MaterialTheme.colorScheme.surfaceVariant,
+                            shape = RoundedCornerShape(6.dp)
+                        ) {
+                            Text(
+                                text = "已读",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp)
+                            )
+                        }
+                    }
                 }
 
-                val pubTime = TimeFormatter.formatUtcIso(article.publishedAt)
-                Text(
-                    text = pubTime,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    val pubTime = TimeFormatter.formatUtcIso(article.publishedAt)
+                    Text(
+                        text = pubTime,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    IconButton(
+                        onClick = onToggleBookmark,
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(
+                                id = if (article.isBookmarked) R.drawable.ic_bookmark else R.drawable.ic_bookmark_border
+                            ),
+                            contentDescription = if (article.isBookmarked) "取消收藏" else "收藏文章",
+                            tint = if (article.isBookmarked) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(8.dp))
+
+            val titleColor = if (article.isRead) {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            } else {
+                MaterialTheme.colorScheme.onSurface
+            }
 
             Text(
                 text = article.titleZh.ifBlank { article.titleOriginal },
                 style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.clickable(onClick = onOpenUrl)
+                color = titleColor,
+                modifier = Modifier.clickable(onClick = onOpenArticle)
             )
 
             if (article.titleOriginal.isNotBlank() && article.titleOriginal != article.titleZh) {
@@ -434,7 +673,7 @@ private fun ArticleItemCard(
                 )
 
                 TextButton(
-                    onClick = onOpenUrl,
+                    onClick = onOpenArticle,
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
                 ) {
                     Text(

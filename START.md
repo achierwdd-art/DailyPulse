@@ -86,10 +86,14 @@ python -m http.server 8080 -d sample-data
 Set-Location android
 # 示例：$env:JAVA_HOME = "$env:USERPROFILE\.gradle\jdks\<你的JDK21目录>"
 
-# 1. 执行 JVM 单元测试（Schema v1 解析、MockWebServer 网络重试与 ViewModel 状态测试）
+# 1. 执行 JVM 单元测试（Schema v1 解析、ETag/304 条件请求、SHA-256 校验与 Offline-First 测试）
 .\gradlew.bat testDebugUnitTest
 
-# 2. 构建 Debug APK
+# 2. 执行 Room SQLite 仪器测试（需连接模拟器或真机，建议通过 ANDROID_SERIAL 指定目标设备）
+# $env:ANDROID_SERIAL = "emulator-5554"
+.\gradlew.bat connectedDebugAndroidTest
+
+# 3. 构建 Debug APK
 .\gradlew.bat assembleDebug
 ```
 

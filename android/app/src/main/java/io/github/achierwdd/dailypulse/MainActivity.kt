@@ -54,6 +54,10 @@ class MainActivity : ComponentActivity() {
                 FeedScreen(
                     uiState = uiState,
                     onRefresh = viewModel::refresh,
+                    onSelectEdition = viewModel::selectEdition,
+                    onToggleBookmarksOnly = viewModel::toggleBookmarksOnly,
+                    onMarkArticleRead = viewModel::onMarkArticleRead,
+                    onToggleBookmark = viewModel::onToggleBookmark,
                     onDismissError = viewModel::dismissError,
                     onCycleTheme = viewModel::cycleThemeMode,
                     onOpenArticleUrl = { url -> LinkOpener.openArticleUrl(context, url) }

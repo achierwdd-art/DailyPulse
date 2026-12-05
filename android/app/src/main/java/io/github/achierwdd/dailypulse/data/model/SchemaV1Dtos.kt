@@ -99,3 +99,29 @@ data class ArticleDto(
     @SerialName("tags") val tags: List<String> = emptyList(),
     @SerialName("extensions") val extensions: JsonObject = JsonObject(emptyMap())
 )
+
+@Serializable
+data class MonthsIndexDto(
+    @SerialName("schema_version") val schemaVersion: Int = 1,
+    @SerialName("updated_at") val updatedAt: String = "",
+    @SerialName("months") val months: List<String> = emptyList()
+)
+
+@Serializable
+data class MonthArchiveDto(
+    @SerialName("schema_version") val schemaVersion: Int = 1,
+    @SerialName("month") val month: String,
+    @SerialName("updated_at") val updatedAt: String = "",
+    @SerialName("editions") val editions: List<ArchiveEditionEntryDto> = emptyList()
+)
+
+@Serializable
+data class ArchiveEditionEntryDto(
+    @SerialName("edition_id") val editionId: String,
+    @SerialName("date") val date: String,
+    @SerialName("generated_at") val generatedAt: String = "",
+    @SerialName("article_count") val articleCount: Int = 0,
+    @SerialName("headline_preview") val headlinePreview: String = "",
+    @SerialName("edition_path") val editionPath: String,
+    @SerialName("content_sha256") val contentSha256: String = ""
+)
