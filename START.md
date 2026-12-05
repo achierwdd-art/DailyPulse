@@ -70,3 +70,38 @@ python -m http.server 8080 -d sample-data
    - 运行统计 API：`https://<你的GitHub用户名>.github.io/<仓库名>/v1/status/latest_run.json`
 
 > **定时说明**：此后每日北京时间 **06:00**（UTC `22:00`）自动运行。GitHub Actions 定时任务可能存在 5～30 分钟平台排队延迟，属正常现象。
+
+---
+
+## 3. Android 客户端本地构建、测试与安装（阶段 3A+）
+
+### 3.1 环境前置要求
+- **JDK**：需要兼容 AGP 8.7.x 的 **JDK 17 或 JDK 21**（若系统全局 `JAVA_HOME` 为更高版本如 JDK 24，可在构建终端临时设置 `$env:JAVA_HOME` 指向本地 JDK 17/21，无需修改系统全局环境变量）。
+- **Android SDK**：安装 `platforms;android-35` 与 `build-tools;35.0.0`（或通过环境变量 `ANDROID_HOME` 指定，或在已被 Git 忽略的 `android/local.properties` 中写入 `sdk.dir=<你的SDK路径>`）。
+
+### 3.2 运行单元测试与构建 Debug APK
+
+```powershell
+# 进入 android 目录（按需在当前会话指定 JDK 17/21 路径）
+Set-Location android
+# 示例：$env:JAVA_HOME = "$env:USERPROFILE\.gradle\jdks\<你的JDK21目录>"
+
+# 1. 执行 JVM 单元测试（Schema v1 解析、MockWebServer 网络重试与 ViewModel 状态测试）
+.\gradlew.bat testDebugUnitTest
+
+# 2. 构建 Debug APK
+.\gradlew.bat assembleDebug
+```
+
+- 构建产物路径：`android/app/build/outputs/apk/debug/app-debug.apk`
+
+### 3.3 安装至模拟器或真机
+
+```powershell
+# 确认设备在线（USB 调试真机或已启动的 Android 模拟器）
+adb devices
+
+# 覆盖安装并启动 DailyPulse
+adb install -r app\build\outputs\apk\debug\app-debug.apk
+adb shell am start -n io.github.achierwdd.dailypulse/.MainActivity
+```

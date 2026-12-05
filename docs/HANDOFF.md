@@ -9,13 +9,13 @@
 - **已完成阶段**：
   - **阶段 0**：Git 仓库初始化、Schema v1 数据契约、项目文档与交接体系
   - **阶段 1（含收尾优化）**：Python 云端流水线、`gemini-3.5-flash-lite` 默认模型、503/429/超时有限重试与 180s 全局时间上限、跨媒体同事件去重、主/关联分类与事实/AI简评分离、结构化运行统计（`v1/status/latest_run.json`）及 12 条原文事实抽样核验
-  - **阶段 2（全部验收完成）**：原生 HTML/CSS/JS 响应式网页阅读器（`web/`，加固仓库子路径 URL 解析防 404）、GitHub Actions 官方 Pages Artifact 双 Job 部署工作流（`actions/configure-pages@v6` + `upload-pages-artifact@v5` + `deploy-pages@v5`，保留 `gh-pages` 历史持久化 + `.git` 清理 + 密钥防泄漏门禁）、CI 检查工作流，以及真实云端 Ubuntu Linux 首跑与公网 GitHub Pages 上线验收通过
-- **当前暂停点**：**阶段 2 全部结项停止**，等待用户指令启动阶段 3 Android 客户端开发。
+  - **阶段 2（全部验收完成）**：原生 HTML/CSS/JS 响应式网页阅读器（`web/`）、GitHub Actions 官方 Pages Artifact 双 Job 部署工作流、CI 检查工作流，以及真实云端 Ubuntu Linux 首跑与定时发布验收通过
+  - **阶段 3A（全部验收完成）**：`android/` 工程与完整 Gradle 8.11.1 Wrapper 初始化、Version Catalog 稳定版本锁定、Schema v1 基础 DTO（`kotlinx.serialization` 开启 `ignoreUnknownKeys = true`）、OkHttp 有限重试客户端、最简 MVVM（`AppContainer` + `NewsRepository` + `FeedViewModel`）、Material 3 深浅色原生阅读界面，以及连接真实公网数据源的单元测试、APK 构建与 Android 35 模拟器安装截图验收
+- **当前暂停点**：**阶段 3A 全部结项停止**，等待用户指令启动阶段 3B（Room 离线缓存、ETag 条件请求、历史归档、收藏与已读持久化）。
 - **远端仓库与代码基线**：
   - GitHub 仓库：`https://github.com/achierwdd-art/DailyPulse`（SSH 远端：`git@github.com:achierwdd-art/DailyPulse.git`）
   - 分支结构：`main`（源码与工作流）+ `gh-pages`（每日历史归档持久化存储）
-  - 阶段 2 代码验证基线提交：`cb70a00`（`DailyPulse CI` 与 `DailyPulse Scheduled Publish` 双绿），最新文档基线见 `git log -n 1`
-- **已上线默认数据源 Base URL（供阶段 3 Android 客户端默认配置）**：
+- **已上线默认数据源 Base URL（Android 客户端默认配置）**：
   - 网页版阅读器：`https://achierwdd-art.github.io/DailyPulse/`
   - 静态 JSON 根目录：`https://achierwdd-art.github.io/DailyPulse/v1/`
   - 元数据心跳：`https://achierwdd-art.github.io/DailyPulse/v1/manifest.json`
@@ -30,80 +30,61 @@
 | 组件 | 实测版本 / 配置 | 核实方式 |
 | :--- | :--- | :--- |
 | Python | `3.12.0` (Windows) | `python --version` |
-| `google-genai` | `3.6.1` | 虚拟环境安装并核实 `HttpOptions(retry_options=HttpRetryOptions(attempts=1))` 与 `interactions.create` |
-| `feedparser` | `6.0.14` | 虚拟环境安装核实 |
+| `google-genai` / `feedparser` | `3.6.1` / `6.0.14` | 虚拟环境安装核实 |
 | `pydantic` / `httpx` | `2.14.4` / `0.28.1` | 虚拟环境核实 |
 | 默认模型 | `gemini-3.5-flash-lite`（`$0.30/1M in`, `$2.50/1M out`） | 官方 Docs 核实定价 + 实网运行通过 |
-| 可选高级模型 | `gemini-4-hydrogen`（`$1.50/1M in`, `$7.50/1M out`） | 官方 Docs 核实定价；测试时段曾返回 `503 high demand`，保留配置可随时切换 |
+| Android 构建 JDK（会话隔离） | Temurin OpenJDK `21.0.13.1+2` LTS（不修改系统全局 JDK 24） | 用户缓存目录隔离调用，Git 仓库零硬编码路径 |
+| Gradle Wrapper / AGP | Gradle `8.11.1` / AGP `8.7.3`（`compileSdk 35`, `minSdk 26`, `targetSdk 35`） | `.\gradlew.bat testDebugUnitTest assembleDebug` 实测通过 |
+| Kotlin / Compose BOM | Kotlin `2.0.21` / Compose BOM `2024.12.01` | 官方稳定版本矩阵验证 |
+| OkHttp / Kotlinx Serialization | `4.12.0` / `1.7.3` | 单元测试与模拟器实网验证通过 |
 
 ---
 
 ## 3. 真实测试执行记录
 
-### 3.1 单元测试、代码规范与前端语法检查（已执行，全部通过）
+### 3.1 Python 流水线单元测试、代码规范与前端语法检查（已执行，全部通过）
+- `pipeline\.venv\Scripts\python.exe -m pytest -v pipeline/tests`: **22 passed**
+- `ruff check`: **All checks passed!**
+- `node --check web/assets/app.js`: **JS syntax OK**
+
+### 3.2 12 条生成摘要与原始信源快照一对一事实核验（阶段 1 已执行）
+- 覆盖全部 6 大分类共 **12 条**，元数据（URL、UTC 时间、来源名、英文原标题）100% 匹配，11/12 核心事实与数字完全准确，1 条存在短摘要星期/子机构外推（见第 4 节）。
+
+### 3.3 GitHub Actions 真实云端首跑与定时触发验收（已执行，全部通过）
+- **云端手动首跑（`2026-12-04` 期）**：26/26 信源成功，入选 25 条，总耗时 `37.93s`，成本 `$0.022638`。
+- **云端首次 `schedule` 定时运行（`run_id: 2026-12-05-224752Z`，日报日期 `2026-12-05`）**：
+  - UTC `2026-12-04T22:47:52Z`（北京时间 `06:47:52`，平台排队延迟约 48 分钟）自动触发成功；
+  - 信源抓取 `26/26`（100%，耗时 `1.59s`），`retry_count=0`，总耗时 `21.35s`，入选 `24` 条，估算成本 `$0.018543`；
+  - `archive/2026-12.json` 已验证 `2026-12-05`（24 条）与 `2026-12-04`（25 条）多期归档共存，且 `manifest.json` 正常返回标准 `ETag`。
+
+### 3.4 阶段 3A Android 客户端单元测试、构建与模拟器实网验证（已执行，全部通过）
 - **命令**：
   ```powershell
-  pipeline\.venv\Scripts\python.exe -m pytest -v pipeline/tests
-  python -m ruff check pipeline/src pipeline/tests
-  node --check web/assets/app.js
+  Set-Location android
+  .\gradlew.bat testDebugUnitTest assembleDebug --console=plain
   ```
-- **真实结果**：
-  - `pytest`: **22 passed in 1.55s**（覆盖：URL 规范化与跨日去重、跨媒体同事件去重、新闻时效性 `lookback_hours` 过滤与未来时间修正、HTML 与提示词注入逃逸防护、主/关联分类与标签清洗、503/429 有限重试上限、全局时间上限熔断、`DAILYPULSE_USE_SYSTEM_PROXY=false` 无代理直连、美元成本估算、防覆盖失败保护、同日幂等发布、运行统计与网页资产同步、官方 GitHub Pages Artifact 工作流规范与前端仓库子路径 URL 解析校验）
-  - `ruff check`: **All checks passed!**
-  - `node --check web/assets/app.js`: **JS syntax OK**
-
-### 3.2 升级后真实 Gemini API 流水线与结构化运行统计（已执行，通过）
-- **命令**：
-  ```powershell
-  pipeline\.venv\Scripts\python.exe -m dailypulse.main --output-dir sample-data --skip-history-dedup --save-candidates-snapshot pipeline/dist/candidates_snapshot.json
-  ```
-- **真实结果**（详见 `sample-data/v1/status/latest_run.json`）：
-  - `run_id`: `2026-12-03-142440Z`（日报日期 `2026-12-03`, `Asia/Shanghai`）
-  - **信源抓取**：`26/26` 成功（`100.0%`，耗时 `10.17s`），原始 `167` 条 ➔ 去重 `163` 条 ➔ 候选 `65` 条
-  - **模型调用**：`gemini-3.5-flash-lite`（实测第 1 次遇 `503 high demand`，按可控有限重试策略等待 `2.0s` 后第 2 次成功，`retry_count=1`，LLM 耗时 `25.12s`）
-  - **精选输出**：`20` 条（`ai: 5`, `semiconductor: 7`, `computing: 2`, `finance: 2`, `geopolitics: 2`, `science: 2`），总耗时 `37.27s`
-  - **Token 与估算成本**：`input=10,430`, `output=5,606`, `thought=0`, `total=16,036`，估算成本 **`$0.017144`**
-  - **防覆盖保护实测**：此前将 `thinking_level` 试设为 `minimal` 时模型仅返回 `15` 条（低于下限 `20`），流水线立即中止并报错，完好保留了上一期 `sample-data/v1/latest.json`。
-
-### 3.3 12 条生成摘要与原始信源快照一对一事实核验（已执行）
-抽样覆盖全部 6 大分类共 **12 条**，将 `sample-data/v1/latest.json` 与 `pipeline/dist/candidates_snapshot.json` 逐条比对：
-
-| # | 主分类 / 关联 | 信源 & UTC 时间匹配 | 核心事实/数字核验结果 | 备注 |
-| :-: | :--- | :---: | :---: | :--- |
-| 1 | `geopolitics` / `finance, semiconductor` | CNBC Technology · `match=True` | **轻微偏差** | 原文为 `today before the Senate`（12-03 周四），模型自行补充了“周三”与“参议院银行委员会”（见下方遗留项） |
-| 2 | `ai` / `computing` | The New Stack · `match=True` | **准确** | AWS Ergo 开源权重、Bedrock 价格 `$1/$3`、AI SWE 14.3 分钟/$1.41 与原文一致 |
-| 3 | `finance` / `ai` | CNBC Technology · `match=True` | **准确** | 微软 60,000 人买断计划与 AI 重塑劳动力事实一致 |
-| 4 | `semiconductor` / `ai` | Tom's Hardware · `match=True` | **准确** | GTC Washington、Nemotron 4 Super / Nemotron 3.5 及出口背景一致 |
-| 5 | `science` / `semiconductor` | Phys.org · `match=True` | **准确** | 光的轨道角动量转移至超导体事实准确 |
-| 6 | `computing` / `ai` | The New Stack · `match=True` | **准确** | OpenAI 与 SpaceX 结束 3 个月对峙、Astra 进 Grok Build 及额外收费准确 |
-| 7 | `ai` / `computing` | Ars Technica AI · `match=True` | **准确** | Gemini 4 Live / Live Translate、0.39 秒延迟、3 倍以上提速准确 |
-| 8 | `ai` / `geopolitics` | OpenAI News · `match=True` | **准确** | 8 家科技巨头联合支持 NIST 后量子密码标准准确 |
-| 9 | `finance` / `geopolitics` | CNBC Technology · `match=True` | **准确** | 科技巨头响应 NSA 网络安全警告升级后量子加密准确 |
-| 10 | `semiconductor` / `computing` | Tom's Hardware · `match=True` | **准确** | 开源 Linux Nvidia 驱动、Tesla V100 26% VRAM 带宽提升、卡间通信与遥测准确 |
-| 11 | `geopolitics` / `science` | NPR World · `match=True` | **准确** | 11 月创纪录高温提前 7~8 年、科学家措辞准确 |
-| 12 | `science` / `computing` | Phys.org · `match=True` | **准确** | 首次 4D 电子显微镜液体纳米颗粒视频准确 |
-
-### 3.4 GitHub Actions Linux 真实云端首跑与公网 Pages 验收（已执行，全部通过）
-- **云端工作流记录（commit `cb70a00`，Ubuntu Linux 原生无代理直连）**：
-  - `DailyPulse Scheduled Publish`: **success**（https://github.com/achierwdd-art/DailyPulse/actions/runs/47332938890）
-  - `DailyPulse CI`: **success**（https://github.com/achierwdd-art/DailyPulse/actions/runs/47332798041）
-- **公网 GitHub Pages 实测访问结果**：
-  - 网页版阅读器 `https://achierwdd-art.github.io/DailyPulse/`: **HTTP 200 OK**
-  - 元数据清单 `https://achierwdd-art.github.io/DailyPulse/v1/manifest.json`: **HTTP 200 OK**，响应头实测包含标准 **`ETag: W/"6b12afb6-283"`**（满足阶段 3/4 Android 客户端条件请求需求）
-  - 运行统计 `https://achierwdd-art.github.io/DailyPulse/v1/status/latest_run.json`: **HTTP 200 OK**
-- **云端首跑真实指标（`run_id: 2026-12-04-121811Z`，日报日期 `2026-12-04`）**：
-  - 信源抓取：**26/26 成功（100.0%）**，Linux 原生网络仅耗时 **`1.91s`**
-  - 数据漏斗：原始 `185` 条 ➔ 去重 `177` 条 ➔ 候选 `65` 条 ➔ 入选 **`25` 条**（`ai: 6, semiconductor: 3, computing: 4, finance: 4, geopolitics: 5, science: 3`）
-  - 模型与重试：`gemini-3.5-flash-lite`（云端实测触发 `retry_count=2` 有限退避重试后自动恢复成功，LLM 耗时 `33.71s`，总耗时 `37.93s`）
-  - Token 与估算成本：`input=12,242`, `output=7,586`, `thought=0`, `total=19,828`，估算成本 **`$0.022638`**
+- **单元测试结果**：`Phase3AUnitTests` **6/6 passed（0 failures, 耗时 0.455s）**，覆盖：
+  - 真实 `sample-data/v1/manifest.json` 与 `latest.json` Schema v1 反序列化；
+  - `ignoreUnknownKeys = true` 未来未知字段兼容；
+  - `StaticFeedClient` + `MockWebServer` 正常拉取与 `503` 瞬态错误有限退避重试恢复；
+  - `404` 快速失败与 `..` 路径穿越安全拦截；
+  - `FeedViewModel` 首次加载失败重试、刷新失败保留已有日报内容并提示错误、深浅色主题状态循环切换；
+  - UTC ISO-8601 `Z` 时间戳转北京时间格式化与 6 大分类中文名称映射。
+- **APK 打包产物**：`android/app/build/outputs/apk/debug/app-debug.apk`（`10,424,899` bytes，约 `9.94 MB`）。
+- **Android 35 模拟器（`dailypulse_api35`, x86_64, WHPX 硬件加速）实机安装与公网加载验收**：
+  - 安装启动 `io.github.achierwdd.dailypulse/.MainActivity` 后，成功直连 `https://achierwdd-art.github.io/DailyPulse/v1/` 加载线上 `2026-12-05` 期 24 条真实中文简报；
+  - 实机验证并截图确认：日报日期徽章、更新时间、一句话速览、今日总览导语、主分类徽章、中英文标题、客观事实中文摘要、来源名称、深浅色主题实时切换（含系统状态栏/导航栏 Edge-to-Edge 联动）、手动刷新以及点击“阅读原文”调起浏览器访问原文链接均工作正常。
 
 ---
 
-## 4. 已知遗留问题与后续微调建议
+## 4. 已知遗留问题与后续阶段说明
 
-1. **短摘要条目偶发时间/子机构外推**：抽样核验第 1 条发现，当单条 RSS 原始摘要很短且仅含 `today` / `the Senate` 时，轻量模型偶发根据记忆补全具体星期几或委员会名。后续可在 Prompt 中注入当日准确星期几，并强调“禁止补充原文未出现的具体机构子部门名与星期”。
-2. **跨源同主题语义去重**：抽样第 8 条（OpenAI 官网联合声明）与第 9 条（CNBC 报道 NSA 后量子警告）标题词面差异较大但主题高度相关，后续可在 Prompt 中增加一条“避免在同一期日报内重复入选高度重叠的同一新闻事件”。
-3. **次日定时触发与跨日去重实网观察**：首次 `workflow_dispatch` 与 `gh-pages` 初始化均已验证成功，待明日北京时间 06:00（UTC 22:00）首次 `schedule` 定时触发后，可顺带观察平台实际排队延迟及从 `gh-pages` 回读昨日数据进行跨日去重的线上表现。
+1. **阶段 3A 范围边界内的待演进项（按计划留待阶段 3B / 3C / 阶段 4）**：
+   - **离线持久化与 ETag 条件请求（阶段 3B）**：阶段 3A 仅作内存态展示，冷启动断网时展示错误提示页并提供重试按钮，尚未接入 Room 本地数据库与 `If-None-Match` / `304` 缓存；
+   - **多栏导航、分类筛选、搜索、详情页与 AI 简评独立展示（阶段 3C）**：阶段 3A 为单页最小可用阅读器，仅展示纯客观新闻事实摘要 `summary_zh`，`key_points`、`ai_insight` 独立分区卡片、6 大分类（含 `related_categories`）筛选、关键词搜索与自定义数据源设置将在阶段 3C 实现；
+   - **后台同步与本地通知（阶段 4）**：`WorkManager` 非精确窗口同步与通知栏推送归属阶段 4。
+2. **本地 SDK 目录提示**：若本地 Android SDK 的 `platforms` 下存在带后缀的历史目录（如 `android-37.0-2`），Gradle / `avdmanager` 会打印一条无害的 `Observed package id ... in inconsistent location` 警告，不影响 `compileSdk 35` 编译与模拟器运行。
+3. **云端流水线微调备忘（非阻塞）**：短 RSS 原文偶发星期/子机构外推与同主题跨源语义重叠，后续按需微调 Prompt 即可。
 
 ---
 
@@ -111,55 +92,42 @@
 
 | 模块 / 功能点 | 状态 | 验证证据或待验证说明 |
 | :--- | :---: | :--- |
-| 26 个全球 RSS/Atom 信源并发抓取与单源容错 | **已实际验证** | 本地与 GitHub Ubuntu Linux 均实测 26/26（100%），云端耗时 `1.91s` |
+| 26 个全球 RSS/Atom 信源并发抓取与单源容错 | **已实际验证** | 本地与 GitHub Ubuntu Linux 多次实测 26/26（100%） |
 | URL 规范化、跨媒体同事件去重、时效过滤、防注入清洗 | **已实际验证** | `pytest` 22/22 全部通过（本地 + 云端 `DailyPulse CI`） |
-| 防幻觉元数据隔离与事实/AI 简评分离 | **已实际验证** | 12 条样本一对一核验元数据 100% 匹配，11/12 事实完全准确（1 条存在轻微子机构/星期外推，见第 4 节） |
-| `gemini-3.5-flash-lite` 结构化输出、503 有限重试与成本统计 | **已实际验证** | 本地与云端均实测触发 503 退避重试并自动恢复，单日成本约 `$0.017~$0.023` |
-| 防覆盖保护与同日幂等发布 | **已实际验证** | 单元测试覆盖 + 本地 `thinking_level=minimal` 仅返回 15 条时真实触发中止保护 |
-| GitHub Actions Linux 原生直连与官方 Pages Artifact 部署 | **已实际验证** | `workflow_dispatch` 首跑 `success`，公网页面与 JSON 均 `HTTP 200 OK` 且返回 `ETag` |
-| 首次 `schedule` (`0 22 * * *`) 定时自动触发与排队延迟 | **待实际验证** | 首次上线通过手动 `workflow_dispatch` 完成，需在次日北京时间 06:00 后观察首次定时触发 |
-| 云端 `gh-pages` 跨日回读真实历史归档去重 | **待实际验证** | 本地已通过单元测试覆盖，线上需在次日第 2 次云端运行后确认 `历史去重库 > 0` 且两日归档共存 |
-| 可选高级模型 `gemini-4-hydrogen` 线上长时可用性 | **待实际验证** | 阶段 1 实测时段曾遇服务端 `503 high demand`，目前已切换默认 `gemini-3.5-flash-lite`，保留随时切换能力 |
+| 防幻觉元数据隔离与事实/AI 简评分离 | **已实际验证** | 12 条样本一对一核验元数据 100% 匹配，11/12 事实完全准确 |
+| GitHub Actions 官方 Pages 部署、`schedule` 定时触发与多日归档共存 | **已实际验证** | `2026-12-04`（手动）与 `2026-12-05`（定时 `0 22 * * *`）双期在线共存，返回标准 `ETag` |
+| 阶段 3A：Android 最小可用阅读器（DTO + OkHttp + MVVM + Material 3 深浅色） | **已实际验证** | `testDebugUnitTest` 6/6 通过、`assembleDebug` 成功、Android 35 模拟器加载公网 `2026-12-05` 日报并完成浅色/深色/原文跳转截图验证 |
+| 阶段 3B：Room 离线缓存、按源与 URL 隔离的 ETag/304 校验、历史归档与收藏/已读持久化 | **待开发验证** | 下一阶段（3B）实施目标 |
+| 阶段 3C：四栏底部导航、主/关联分类筛选、实时搜索、详情页、AI 简评独立区与数据源配置 | **待开发验证** | 阶段 3B 验收通过后进入阶段 3C |
+| 阶段 4：WorkManager 后台同步与系统通知 | **待开发验证** | 阶段 3C 验收通过后进入阶段 4 |
 
 ---
 
-## 6. 阶段 3 交接规范：Android 原生客户端（暂未开始）
+## 6. 后续阶段交接规范（阶段 3B / 3C / 阶段 4）
 
-### 6.1 技术选型与本机环境提示
-- **核心栈**：Kotlin + Jetpack Compose + Material 3 + Navigation Compose + 精简 MVVM（`ViewModel` + `StateFlow` + `NewsRepository`）
-- **本地存储**：`Room`（离线缓存期刊、文章与本地 `isRead` / `isBookmarked` 状态）+ `DataStore Preferences`（数据源 `base_url`、主题与配置）
-- **网络与序列化**：`OkHttp`（或轻量 `Retrofit`）+ `kotlinx.serialization`（强制 `ignoreUnknownKeys = true`）
-- **依赖注入**：轻量手动 `AppContainer` 构造函数注入，**禁止引入 Hilt/Dagger 或多层空壳 UseCase**
-- **本机环境注意点**：本机已安装 `Android CLI` 插件，全局 `java` 为 Java 24，默认路径尚未初始化 Android SDK；启动阶段 3 前请先读取 `android-cli` 技能按需安装 Android SDK 与兼容 AGP 的 JDK 17/21。
-
-### 6.2 开发约束与数据接口
-- **严禁端侧密钥**：客户端绝不硬编码或请求任何大模型 API Key。
-- **数据接口（严格遵循 `docs/SCHEMA.md` Schema v1）**：
-  - 默认 Base URL：`https://achierwdd-art.github.io/DailyPulse/v1/`（支持在设置中切换自定义静态源 URL）
-  - 入口文件：`manifest.json`、`latest.json`、`archive/months.json`、`archive/{YYYY-MM}.json`、`editions/{YYYY-MM}/{YYYY-MM-DD}.json`
-  - **条件请求与缓存**：支持 `ETag` / `If-None-Match`（`304 Not Modified`）与 `content_sha256` 应用层比对，带有限失败重试。
-- **核心展示与交互**：
-  - 6 大分类筛选须同时匹配主分类 `category` 与关联分类 `related_categories`（关联匹配可加徽章提示）；
-  - 卡片与详情页须视觉区分 **原始新闻事实摘要（`summary_zh` + `key_points`）** 与 **AI 技术/行业简评（`ai_insight`）**；
-  - Room 入库合并策略必须保留本地 `isRead` / `isBookmarked`，云端刷新不可覆盖用户收藏；
-  - 预留排序（`ArticleRanker`）与本地检索（`SearchProvider`）接口，**不开发**账户体系、商业化、语义搜索与复杂推荐；
-  - `WorkManager` 非精确时间窗口同步与系统本地推送通知归属 **阶段 4**（阶段 3 先独立交付可编译、可离线阅读的完整 MVP）。
-
-### 6.3 阶段 3 验收标准
-1. `./gradlew testDebugUnitTest` 与 `./gradlew assembleDebug` 100% 真实通过（覆盖 JSON Schema v1 解析、ETag/缓存合并保留本地收藏、离线回退逻辑）。
-2. 在模拟器或真机运行，联网成功加载 `https://achierwdd-art.github.io/DailyPulse/v1/` 的真实中文日报，支持分类筛选、历史归档切换、关键词本地搜索、收藏与 Custom Tabs / 浏览器打开原文。
-3. 断网并杀进程重启后，已缓存的日报与收藏夹仍可完整离线阅读。
-4. 同步更新 `README.md`、`START.md` 与 `docs/HANDOFF.md` 并如实记录测试结果。
+1. **阶段 3B（下一阶段目标）**：
+   - 引入稳定版 `Room`（KSP）与 `DataStore Preferences`；
+   - 实现日报期刊、文章及用户本地 `isRead` / `isBookmarked` 状态持久化（云端刷新或覆盖入库严禁丢失本地收藏与已读状态）；
+   - 实现 `ETag` / `If-None-Match` 条件请求与 `content_sha256` 校验：**缓存元数据必须按数据源 `base_url` 与资源完整 URL 隔离，且仅当本地对应缓存记录真实有效时才发送条件请求或采信 `304 Not Modified`**；
+   - 实现按月/按日历史归档数据拉取与离线缓存。
+2. **阶段 3C**：
+   - 完善 **今日、归档、收藏、设置** 四个底部导航入口；
+   - 实现 6 大分类筛选（同时匹配 `category` 与 `related_categories`）、实时本地关键词搜索、新闻详情页、`ai_insight` 视觉独立展示、可配置静态数据源 URL 及完整客户端测试。
+3. **阶段 4**：
+   - `WorkManager` 非精确窗口后台同步、自动更新与系统本地通知。
 
 ---
 
 ## 7. 新 Agent 接手最短启动命令
 
 ```powershell
-# 1. 确认分支、最新提交与工作区干净
+# 1. 确认分支、最新提交与工作区状态
 git status -sb; git log --oneline -n 5
 
-# 2. 验证现有 Python 流水线 22 项测试与 lint 全部通过
+# 2. 验证 Python 流水线 22 项单元测试
 pipeline\.venv\Scripts\python.exe -m pytest -v pipeline/tests
-pipeline\.venv\Scripts\python.exe -m ruff check --config pipeline/pyproject.toml pipeline/src pipeline/tests
+
+# 3. 验证 Android 客户端单元测试与 Debug 构建（在会话中指定兼容的本地 JDK 17/21 路径）
+# $env:JAVA_HOME = "<你的本地JDK17或JDK21目录>"
+Set-Location android; .\gradlew.bat testDebugUnitTest assembleDebug
 ```

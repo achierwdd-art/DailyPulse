@@ -39,6 +39,10 @@ NewsPaper/
 │   ├── index.html
 │   └── assets/{style.css,app.js}
 ├── sample-data/                    # 本地完整静态站点样例（含网页与 v1/ 真实数据）
+├── android/                        # Android 原生客户端（Kotlin + Jetpack Compose + Material 3 + MVVM）
+│   ├── gradlew / gradlew.bat       # Gradle 8.11.1 Wrapper（可复现构建）
+│   ├── gradle/libs.versions.toml   # 稳定依赖版本目录
+│   └── app/                        # 主应用模块（minSdk 26, targetSdk 35）
 └── pipeline/                       # 云端 Python 数据生产流水线
     ├── pyproject.toml
     ├── .env.example
@@ -54,8 +58,10 @@ NewsPaper/
 - [x] **阶段 0**：Git 仓库初始化、Schema v1 数据契约、项目文档与交接规范
 - [x] **阶段 1**：云端 Python 抓取、跨媒体去重、防注入/防幻觉 Gemini 摘要、有限重试、运行统计与 12 条原文事实核验
 - [x] **阶段 2**：原生轻量网页版阅读器、GitHub Actions 定时/手动部署（`gh-pages` 持久化 + 密钥门禁）与 CI 工作流
-- [ ] **阶段 3**：Android 原生客户端（Kotlin + Jetpack Compose + MVVM + Room 离线缓存）
-- [ ] **阶段 4**：WorkManager 非精确窗口同步、ETag 条件请求缓存与本地系统通知
+- [x] **阶段 3A**：Android 工程初始化与最小可用阅读器（Gradle Wrapper、Schema v1 DTO、OkHttp、Material 3 深浅色阅读流与公网数据源实机验证）
+- [ ] **阶段 3B**：Room 离线缓存、按数据源与资源 URL 隔离的 ETag 条件请求、历史归档及收藏/已读状态持久化
+- [ ] **阶段 3C**：底部四栏导航（今日/归档/收藏/设置）、分类筛选、实时搜索、新闻详情、AI 简评独立展示与可配置数据源
+- [ ] **阶段 4**：WorkManager 非精确窗口同步、后台条件更新与系统本地通知
 
 ---
 
