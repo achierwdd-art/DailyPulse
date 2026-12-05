@@ -1,8 +1,17 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "updated_at": "2026-12-04T22:48:13Z",
+  "updated_at": "2026-12-05T22:39:40Z",
   "editions": [
+    {
+      "edition_id": "2026-12-06",
+      "date": "2026-12-06",
+      "generated_at": "2026-12-05T22:39:40Z",
+      "article_count": 24,
+      "headline_preview": "全球科技与宏观动态：英伟达CEO国会听证引发关注，AI Agent验证与开源大模型进展显著",
+      "edition_path": "editions/2026-12/2026-12-06.json",
+      "content_sha256": "47210745b1e064e8678ea4765613869ce886665d64531277f25a79db82106022"
+    },
     {
       "edition_id": "2026-12-05",
       "date": "2026-12-05",

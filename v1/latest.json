@@ -1,29 +1,29 @@
 {
   "schema_version": 1,
-  "edition_id": "2026-12-05",
-  "date": "2026-12-05",
+  "edition_id": "2026-12-06",
+  "date": "2026-12-06",
   "timezone": "Asia/Shanghai",
-  "generated_at": "2026-12-04T22:48:13Z",
-  "headline_preview": "全球科技与宏观动态：英伟达CEO国会闭门听证引发关注，阿里云开源Qwen4-35B模型",
-  "daily_overview": "今日全球科技与宏观领域聚焦多项重要进展：半导体与硬件方面，英伟达CEO黄仁勋出席国会闭门听证会并面临质询，同时台积电在亚利桑那州芯片厂动工并追加投资；AI与大模型领域，阿里巴巴发布开源多模态MoE模型Qwen4-35B-A3B，Anthropic调整Claude Code的自动压缩窗口；开源系统与技术前沿亦有多款新驱动与前沿研究发布。",
+  "generated_at": "2026-12-05T22:39:40Z",
+  "headline_preview": "全球科技与宏观动态：英伟达CEO国会听证引发关注，AI Agent验证与开源大模型进展显著",
+  "daily_overview": "今日全球科技与宏观领域重点关注：英伟达CEO黄仁勋国会闭门听证会细节披露及财务透明度引发市场焦虑；Anthropic推出Claude Ship自动化软件工厂与多模态AI验证进展；开源AI及半导体领域迎来多项驱动更新与硬件发布，包括Intel Arc Pro B65 Super与Mozilla Llamafile更新。",
   "stats": {
     "sources_attempted": 26,
     "sources_succeeded": 26,
-    "raw_fetched_count": 201,
-    "deduplicated_count": 186,
+    "raw_fetched_count": 173,
+    "deduplicated_count": 154,
     "candidates_sent_count": 65,
     "selected_count": 24,
     "llm_provider": "gemini",
     "llm_model": "gemini-3.5-flash-lite",
     "usage": {
-      "input_tokens": 11586,
-      "output_tokens": 6027,
+      "input_tokens": 10884,
+      "output_tokens": 6938,
       "thought_tokens": 0,
       "cached_tokens": 0,
-      "total_tokens": 17613
+      "total_tokens": 17822
     },
-    "estimated_cost_usd": 0.018543,
-    "duration_seconds": 21.35
+    "estimated_cost_usd": 0.02061,
+    "duration_seconds": 23.27
   },
   "categories": [
     {
@@ -34,22 +34,22 @@
     {
       "id": "semiconductor",
       "name": "半导体",
-      "count": 9
+      "count": 4
     },
     {
       "id": "computing",
       "name": "计算机技术",
-      "count": 4
+      "count": 5
     },
     {
       "id": "finance",
       "name": "金融市场",
-      "count": 2
+      "count": 3
     },
     {
       "id": "geopolitics",
       "name": "国际政治",
-      "count": 1
+      "count": 4
     },
     {
       "id": "science",
@@ -59,596 +59,617 @@
   ],
   "articles": [
     {
-      "id": "851d3fcbd0f3c9af",
-      "category": "finance",
-      "related_categories": [
-        "geopolitics",
-        "semiconductor"
-      ],
-      "title_zh": "台积电亚利桑那州厂区动工并追加1000亿美元投资",
-      "title_original": "TSMC adds $100 billion to Arizona chipmaking buildout ahead of Trump speech",
-      "summary_zh": "在总统唐纳德·特朗普及美国商务部长霍华德·卢特尼克出席的动工仪式上，台积电宣布将其在亚利桑那州的芯片制造投资总额增至265亿美元，其中包含最新增加的1000亿美元投资，以应对持续增长的AI半导体需求。",
-      "key_points": [
-        "台积电亚利桑那州芯片制造项目追加1000亿美元投资。",
-        "投资总额达到265亿美元，政商高层出席动工仪式。"
-      ],
-      "ai_insight": "台积电大幅扩产美国本土产能，反映了地缘政治压力下全球晶圆代工格局的深度重构与供应链本地化趋势。",
-      "source_name": "CNBC Technology",
-      "source_url": "https://cnbc.com/2026/12/04/tsmc-arizona-groundbreaking-trump-su.html",
-      "published_at": "2026-12-04T22:03:36Z",
-      "importance": 5,
-      "tags": [
-        "台积电",
-        "半导体制造",
-        "资本支出"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "e84a027f38e8ff68",
+      "id": "c1bb235f815b295e",
       "category": "ai",
       "related_categories": [
         "computing"
       ],
-      "title_zh": "阿里巴巴发布开源多模态MoE模型Qwen4-35B-A3B",
-      "title_original": "Alibaba’s open-weight Qwen4 model is the smartest in its size class, but burns way more tokens",
-      "summary_zh": "阿里巴巴正式发布Qwen4系列首款开源权重模型Qwen4-35B-A3B。该模型采用原生多模态混合专家架构（总参数35B，激活3B），支持100万token原生上下文窗口，在Apache 2.0协议下开源，旨在助力AI Agent处理复杂专业任务，并可在量化后单GPU上运行。",
+      "title_zh": "Anthropic 推出自动化软件工厂 Claude Ship，加速 Pull Request 审核流程",
+      "title_original": "Anthropic packaged the software factory. Verification is the piece you need to build.",
+      "summary_zh": "Anthropic 推出了名为 Claude Ship 的 AI 代理集合，旨在将代码 Pull Request (PR) 从创建带入审批全流程。其中包含 Code Review、PR Steward 以及 Claude Approvals 策略模块，内部测试显示合并 PR 数量翻倍且代码回滚率显著下降。",
       "key_points": [
-        "Qwen4-35B-A3B采用MoE架构，总参数35B，激活参数3B。",
-        "支持100万token原生上下文窗口，采用Apache 2.0开源许可证。"
+        "Claude Ship 包含 Code Review、PR Steward 和 Claude Approvals。",
+        "旨在自动化处理从 PR 到审核、CI 检查及策略批准的全套流程。",
+        "内部数据显示合并 PR 数量翻倍且回滚率下降超 40%。"
       ],
-      "ai_insight": "Qwen4-35B展示了MoE架构在平衡推理能力与部署成本方面的潜力，为主流开发者提供了高效运行的长文本多模态开源方案。",
+      "ai_insight": "这是 AI Agent 从辅助编码向全流程软件工厂演进的重要一步，验证了自动化验证和策略审核在工程落地中的关键价值。",
       "source_name": "The New Stack",
-      "source_url": "https://thenewstack.io/alibaba-qwen4-open-weights",
-      "published_at": "2026-12-04T14:01:44Z",
+      "source_url": "https://thenewstack.io/claude-ship-verification-bottleneck",
+      "published_at": "2026-12-05T15:30:00Z",
       "importance": 5,
       "tags": [
-        "大模型",
-        "开源模型",
-        "多模态",
-        "MoE"
+        "AI Agent",
+        "Anthropic",
+        "软件工程"
       ],
       "extensions": {}
     },
     {
-      "id": "8f78c317be2bba8b",
-      "category": "finance",
-      "related_categories": [
-        "geopolitics"
-      ],
-      "title_zh": "英伟达延迟提交10-Q季报并调查前销售主管与客户关系",
-      "title_original": "Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer",
-      "summary_zh": "英伟达在一份监管文件中宣布，由于正在调查前销售主管与某客户的关系，公司将无法按时向美国SEC提交季度财务报告（10-Q），相关财务和合规问题备受市场关注。",
-      "key_points": [
-        "英伟达将延迟向SEC提交10-Q季度财务报告。",
-        "公司正调查前销售主管与客户之间的关联关系。"
-      ],
-      "ai_insight": "合规与治理方面的突发调查给高速增长的芯片巨头带来了短期的财务披露压力与市场股价波动风险。",
-      "source_name": "CNBC Technology",
-      "source_url": "https://cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html",
-      "published_at": "2026-12-04T22:43:28Z",
-      "importance": 4,
-      "tags": [
-        "英伟达",
-        "财务合规",
-        "监管动态"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "400d8bc8735186e0",
+      "id": "828f5bfff8e6b9fe",
       "category": "geopolitics",
       "related_categories": [
         "finance"
       ],
-      "title_zh": "英伟达CEO黄仁勋将出席众议院情报委员会闭门听证会",
-      "title_original": "Jensen Huang to testify at closed-door House Intelligence hearing Dec. 10, committee says",
-      "summary_zh": "据委员会消息，英伟达CEO黄仁勋定于12月10日出席众议院情报委员会的闭门听证会。此次听证会涉及近期围绕其个人及客户关系的外部争议，引发市场对科技领袖监管合规与供应链地缘政治的广泛讨论。",
+      "title_zh": "英伟达CEO黄仁勋国会闭门听证会细节披露：频频回答不记得",
+      "title_original": "Nvidia CEO Huang told House lawmakers he couldn’t recall key details about Megaspeed, closed-hearing transcripts show",
+      "summary_zh": "根据新公布的闭门听证会 transcripts 显示，英伟达 CEO 黄仁勋在向众议院议员作证时，针对 Megaspeed 等核心细节提问，有近 140 次回答“我不记得”，超过 120 次回答“我不知道”，引发市场及投资者对相关合规与财务透明度的广泛关注。",
       "key_points": [
-        "英伟达CEO黄仁勋将于12月10日出席闭门听证会。",
-        "听证会由众议院情报委员会主导。"
+        "黄仁勋在听证会上说“我不记得”达 138 次。",
+        "说“我不知道”的次数超过 122 次。",
+        "涉及 Megaspeed 及相关封闭听证记录。"
       ],
-      "ai_insight": "该听证会凸显了当前地缘政治与关键科技企业高管合规风险的交织，可能对半导体供应链和市场预期产生短期波动。",
+      "ai_insight": "高层听证会上的频繁失忆加剧了市场对半导体巨头合规监管与供应链财务透明度的担忧，可能对后续板块估值产生连锁反应。",
       "source_name": "CNBC Technology",
-      "source_url": "https://cnbc.com/2026/12/04/jensen-huang-nvidia-testimony-congress-intelligence.html",
-      "published_at": "2026-12-04T22:32:18Z",
-      "importance": 4,
+      "source_url": "https://cnbc.com/2026/12/05/nvidia-ceo-huang-said-he-couldnt-recall-key-details-about-megaspeed.html",
+      "published_at": "2026-12-05T13:52:30Z",
+      "importance": 5,
       "tags": [
         "英伟达",
-        "地缘政治",
-        "半导体监管"
+        "国会听证",
+        "合规监管"
       ],
       "extensions": {}
     },
     {
-      "id": "d145f6ef9812ed54",
+      "id": "668c090da66f2db9",
       "category": "science",
-      "related_categories": [],
-      "title_zh": "高速原子力显微镜揭示蛋白质重塑DNA以实现细胞分裂的实时机制",
-      "title_original": "High-speed atomic force microscopy reveals how proteins reshape DNA for healthy cell division",
-      "summary_zh": "金泽大学纳米生命科学研究所的研究人员利用高速原子力显微镜，首次捕捉到凝聚素I和凝聚素II（condensin I & II）两类蛋白质复合物在活体运动状态下如何折叠和组织DNA，促使DNA链形成紧凑结构的动态过程。",
-      "key_points": [
-        "利用高速原子力显微镜观察到蛋白质折叠DNA的实时动态。",
-        "揭示了凝聚素复合体导致DNA环扩展与收缩的微观机理。"
+      "related_categories": [
+        "ai"
       ],
-      "ai_insight": "单分子高分辨率成像技术的突破，为深入理解细胞核内生物大分子的物理动态提供了关键实验证据。",
+      "title_zh": "日本熊本大学研究人员通过靶向关键酶实现造血干细胞体外 500 倍扩增",
+      "title_original": "How blood stem cells multiply while preserving their ability to transform into other cell types",
+      "summary_zh": "熊本大学的研究团队发现了一种使造血干细胞在扩增的同时保持多向分化潜能的机制。通过靶向特定的代谢酶，研究团队在实验室培养中成功将小鼠功能性造血干细胞在 30 天内扩增了约 500 倍，相关成果已发表在《自然·通信》上。",
+      "key_points": [
+        "研究人员揭示了造血干细胞维持多向分化潜能的倍增机制。",
+        "通过靶向代谢酶实现小鼠干细胞 30 天内约 500 倍扩增。",
+        "有望为人类造血干细胞移植和再生医学提供新路径。"
+      ],
+      "ai_insight": "干细胞体外高效扩增技术的突破，为再生医学和血液疾病治疗克服临床细胞来源瓶颈奠定了重要基础。",
       "source_name": "Phys.org",
-      "source_url": "https://phys.org/news/2026-12-high-atomic-microscopy-reveals-proteins.html",
-      "published_at": "2026-12-04T22:20:03Z",
+      "source_url": "https://phys.org/news/2026-12-blood-stem-cells-ability-cell.html",
+      "published_at": "2026-12-05T21:00:01Z",
       "importance": 4,
       "tags": [
-        "生物前沿",
-        "显微镜",
-        "基因组学"
+        "生物医药",
+        "干细胞",
+        "科学前沿"
       ],
       "extensions": {}
     },
     {
-      "id": "c17151564fed7b3e",
+      "id": "ef1e4390f44e5a09",
+      "category": "science",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "韩国 KAIST 开发出双功能陶瓷催化剂：可在二氧化碳转化与制氢之间稳定切换",
+      "title_original": "Working two jobs: One ceramic catalyst switches between converting carbon dioxide and splitting water for hydrogen",
+      "summary_zh": "韩国科学技术院（KAIST）的研究团队开发出一种新型陶瓷催化剂，能够稳定执行两项核心功能：一是将工厂排放的二氧化碳转化为化工原料，二是按需裂解水产生氢燃料。该催化剂可根据原料供应或生产需求在两项反应之间稳定切换。",
+      "key_points": [
+        "KAIST 开发出可实现双重功能的陶瓷催化剂材料。",
+        "支持将二氧化碳转化为基础化工原料及催化水分解制氢。",
+        "能够根据外部需求在两种化学反应之间稳定切换。"
+      ],
+      "ai_insight": "多功能催化材料的开发为碳捕集利用（CCUS）与氢能产业链的灵活性结合提供了切实可行的材料科学方案。",
+      "source_name": "Phys.org",
+      "source_url": "https://phys.org/news/2026-12-jobs-ceramic-catalyst-carbon-dioxide.html",
+      "published_at": "2026-12-05T19:00:04Z",
+      "importance": 4,
+      "tags": [
+        "材料科学",
+        "绿色能源",
+        "催化剂"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "c2d6b8c8ee9fe99b",
       "category": "computing",
       "related_categories": [
         "ai"
       ],
-      "title_zh": "Ghostty创作者推出Rex终端以支持离线持续运行AI编码代理",
-      "title_original": "Ghostty’s creator built a terminal that keeps AI coding agents running after you disconnect",
-      "summary_zh": "由HashiCorp联合创始人兼Ghostty创作者Mitchell Hashimoto等人创立的Superlogical公司，正式向公众推出开源自托管终端Rex。该工具结合了libghostty前端与多路复用器后端，允许开发者在断开远程机器或切换设备时保持AI编码代理持续运行，并为代理提供程序化终端访问接口。",
+      "title_zh": "亚马逊发布开源编程模型 AWS Ergo，对比 GPT-6.2 Astra 表现差异显著",
+      "title_original": "Amazon Ergo vs. GPT-6.2 Astra: Nearly identical performance at 2x the cost and 280% slower",
+      "summary_zh": "AWS 在 re:Invent 大会上发布了用于编程的开源权重模型 AWS Ergo，并公布了包含 12 项基准测试的对比表格。在 DeepSWE 测试中 Ergo 以 74.2% 对 71.2% 微弱领先 Astra，但在内部 AI SWE 测试中 Astra 以 80.8% 对 65.4% 胜出。",
       "key_points": [
-        "Rex终端支持开发者断开连接或切换设备时不中断AI编码代理。",
-        "为AI代理提供程序化终端访问，支持在独立窗格中执行命令。"
+        "AWS Ergo 是在 re:Invent 上发布的开源权重代码生成模型。",
+        "在外部 DeepSWE 基准中以 74.2% 领先 Astra 的 71.2%。",
+        "但在内部 AI SWE 评估中 Astra 表现更好。"
       ],
-      "ai_insight": "随着AI Agent深入开发全流程，专门针对Agent交互与状态持久化的基础设施工具正在快速填补市场空白。",
+      "ai_insight": "大模型在不同编程基准上的性能分化凸显了当前评测标准的局限性，开源权重模型的发布为开发者提供了更多本地化部署选择。",
       "source_name": "The New Stack",
-      "source_url": "https://thenewstack.io/rex-terminal-coding-agents",
-      "published_at": "2026-12-04T20:28:55Z",
+      "source_url": "https://thenewstack.io/amazon-ergo-vs-chatgpt-astra",
+      "published_at": "2026-12-05T17:30:00Z",
+      "importance": 4,
+      "tags": [
+        "开源模型",
+        "AWS",
+        "大模型基准"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "17a30baced644f81",
+      "category": "computing",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "行业领袖聚焦 AI Agent 信任难题：系统执行能力远超验证体系",
+      "title_original": "We have high output but low confidence: 11 leaders on the AI agent trust problem",
+      "summary_zh": "在近期举行的多场技术会议上，多位基金会领袖与基础设施工程师指出，当前 AI Agent 能够执行的实际操作已经远远超过了周围系统所能验证的边界。这种“高输出、低信任”的差距，成为当前最具挑战性的工程学难题。",
+      "key_points": [
+        "行业专家指出 AI Agent 能力与系统验证机制存在错配。",
+        "代理在生产环境中能够执行系统难以实时审计的变更。",
+        "构建安全可信的代理运行边界是当前工程界的核心任务。"
+      ],
+      "ai_insight": "随着 Agent 自主性从演示走向生产，缺乏有效的执行前校验和可解释性回溯机制是阻碍其大规模企业级落地的核心痛点。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/ai-agent-trust-gap",
+      "published_at": "2026-12-05T17:00:00Z",
       "importance": 4,
       "tags": [
         "AI Agent",
-        "开发者工具",
-        "开源终端"
+        "基础设施",
+        "工程实践"
       ],
       "extensions": {}
     },
     {
-      "id": "ea87cec096d5bc7e",
-      "category": "semiconductor",
-      "related_categories": [
-        "ai"
-      ],
-      "title_zh": "亚马逊Ergo 1.1T MoE模型在8x NVIDIA GB10集群上运行",
-      "title_original": "Amazon Ergo 1.1T MoE Model Running on the 8x NVIDIA GB10 Cluster",
-      "summary_zh": "行业评测展示了亚马逊最新发布的Ergo 1.1T参数规模的MoE（混合专家）开源权重模型，在由8个NVIDIA GB10节点组成的集群上的实际运行表现。",
+      "id": "6cba38b818b976d1",
+      "category": "science",
+      "related_categories": [],
+      "title_zh": "欧洲空间局 Gaia 任务发布迄今最庞大银河系及黑洞观测数据集",
+      "title_original": "Gaia unveils 2-billion-star map of our galaxy and beyond",
+      "summary_zh": "欧洲空间局（ESA）的银河系测绘空间望远镜 Gaia 发布了其 11 年任务周期中收集的一半观测数据。该数据库包含了约 20 亿颗恒星的图谱，发现了数千颗新的太阳系外行星候选体，并记录了恒星周围数量最多的“休眠”黑洞。",
       "key_points": [
-        "亚马逊Ergo为1.1T参数规模的MoE开源模型。",
-        "在8节点NVIDIA GB10集群环境中进行了实际运行验证。"
+        "ESA Gaia 任务发布了覆盖 20 亿颗恒星的最新银河系图谱。",
+        "汇集了该任务 11 年生命周期中一半的观测数据。",
+        "包含大量新系外行星候选体与恒星级休眠黑洞记录。"
       ],
-      "ai_insight": "超大规模MoE模型对下一代AI基础设施的带宽与算力密度提出了极高要求，实际集群验证展现了硬件与大模型的适配进展。",
-      "source_name": "ServeTheHome",
-      "source_url": "https://servethehome.com/amazon-ergo-1-1t-moe-model-running-on-the-8x-nvidia-gb10-cluster",
-      "published_at": "2026-12-04T19:00:12Z",
+      "ai_insight": "超大规模天体测量数据的发布为天体物理学研究提供了海量样本，有助于进一步揭示银河系演化及暗天体分布规律。",
+      "source_name": "Phys.org",
+      "source_url": "https://phys.org/news/2026-12-gaia-unveils-billion-star-galaxy.html",
+      "published_at": "2026-12-05T16:30:01Z",
       "importance": 4,
       "tags": [
-        "大模型",
-        "集群评测",
-        "NVIDIA"
+        "天文学",
+        "ESA",
+        "科学前沿"
       ],
       "extensions": {}
     },
     {
-      "id": "173dc41b4f6961ff",
-      "category": "semiconductor",
-      "related_categories": [
-        "ai"
-      ],
-      "title_zh": "英伟达NIM调优技术宣称可为开源模型实现双倍吞吐",
-      "title_original": "How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models",
-      "summary_zh": "英伟达详细介绍了通过NIM Tuning针对开源模型进行推理加速的方法。通过优化兼容检查点、精度、推理引擎以及微调KV缓存、批大小、CUDA图形和投机解码等核心参数，该技术可在特定GPU上将吞吐量提升至原来的两倍。",
-      "key_points": [
-        "NIM Tuning通过优化KV缓存、批大小与CUDA图显著提升推理吞吐。",
-        "可在各款GPU上实现开源模型推理性能的大幅翻倍增长。"
-      ],
-      "ai_insight": "模型推理性能的软件级优化正成为降低大模型企业部署成本的核心竞争力，软硬件协同调优至关重要。",
-      "source_name": "NVIDIA Technical Blog",
-      "source_url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models",
-      "published_at": "2026-12-04T17:49:23Z",
-      "importance": 4,
-      "tags": [
-        "NVIDIA NIM",
-        "推理加速",
-        "大模型部署"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "d468bc9f4b51526f",
-      "category": "semiconductor",
-      "related_categories": [
-        "ai"
-      ],
-      "title_zh": "英伟达推出基于GPU遥测的大规模计算效率指标TFU",
-      "title_original": "Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization",
-      "summary_zh": "英伟达技术博客介绍了一种名为Tensor Flop Utilization（TFU）的新指标，作为大模型训练中Model FLOPs Utilization（MFU）的代理指标。TFU直接通过GPU遥测数据收集而非传统的FLOPs公式计算，从而能够跨大规模英伟达GPU集群进行高效测量。",
-      "key_points": [
-        "引入Tensor Flop Utilization（TFU）替代传统公式计算。",
-        "通过GPU遥测实现大规模集群的机器学习训练效率监控。"
-      ],
-      "ai_insight": "在大规模异构集群训练中，低开销、实时的效率监控指标对优化超大模型训练吞吐和定位性能瓶颈至关重要。",
-      "source_name": "NVIDIA Technical Blog",
-      "source_url": "https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization",
-      "published_at": "2026-12-04T16:00:00Z",
-      "importance": 4,
-      "tags": [
-        "GPU",
-        "AI Infra",
-        "集群监控"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "c88a34744bf28003",
-      "category": "semiconductor",
+      "id": "36671a4647c0d753",
+      "category": "ai",
       "related_categories": [
         "finance"
       ],
-      "title_zh": "英特尔CFO透露客户正考虑对Intel Foundry进行股权投资",
-      "title_original": "Intel Foundry customers mulling equity investments, CFO reveals",
-      "summary_zh": "英特尔计划实质性增加新产能的资本支出，其CFO透露，部分客户正考虑对英特尔代工业务进行股权投资，以期在未来确保可靠的半导体制造产能。",
+      "title_zh": "网关分析显示：Claude 提示词缓存过期显著推高 API 成本",
+      "title_original": "Your coffee breaks could be driving up your Claude API bill — Anthropic explains why",
+      "summary_zh": "根据网关提供商 Requesty 对生产流量的分析，在携带 210,000 token 上下文的 Claude Opus 5.5 编程会话中，因用户暂停（如 8 分钟咖啡休息）导致提示词缓存过期重建，占观察到 Claude API 总支出的 15.2%。",
       "key_points": [
-        "英特尔将增加新生产能力的资本支出（CapEx）。",
-        "部分客户正考虑进行股权投资以绑定未来产能。"
+        "短暂停顿导致的缓存重建占 Claude API 支出的 15.2%。",
+        "对比之下 GPT 模型由于相同原因的占比仅为 0.8%。",
+        "Anthropic 默认 5 分钟超时基于代理执行期间的请求频率设定。"
       ],
-      "ai_insight": "代工模式的资金密集性促使芯片设计商与代工厂探索更深度的资本绑定，以缓解产能短缺和地缘供应链风险。",
-      "source_name": "Tom's Hardware",
-      "source_url": "https://tomshardware.com/tech-industry/semiconductors/intel-foundry-customers-mulling-equity-investments-cfo-reveals-we-do-not-need-to-raise-money-company-says-prepayments-also-being-considered",
-      "published_at": "2026-12-04T15:30:00Z",
-      "importance": 4,
-      "tags": [
-        "英特尔",
-        "晶圆代工",
-        "半导体投资"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "b8a501d0dbba6fac",
-      "category": "computing",
-      "related_categories": [
-        "ai"
-      ],
-      "title_zh": "Anthropic发布Claude Code 2.1.334调整自动压缩窗口至400K",
-      "title_original": "Claude Code will now summarize your session at 400K tokens instead of 1M",
-      "summary_zh": "Anthropic发布Claude Code版本2.1.334，将原先在100万token上下文窗口下于967K触发的自动压缩（autocompact）机制提前至约400,000 token触发。此举旨在降低长会话的token成本并优化系统内存利用率，同时允许用户根据需要手动回滚设置。",
-      "key_points": [
-        "Claude Code 2.1.334将自动压缩触发阈值从近1M调整为400K token。",
-        "旨在减少长会话的token成本与内存消耗，用户可自主配置回滚。"
-      ],
-      "ai_insight": "长上下文管理在工程实践中面临延迟与成本权衡，主动降低自动压缩阈值体现了对开发实用性与经济性的务实优化。",
+      "ai_insight": "对于长上下文和大模型代理应用，提示词缓存策略和空闲超时时间的微调对控制企业 API 运营成本至关重要。",
       "source_name": "The New Stack",
-      "source_url": "https://thenewstack.io/claude-code-400k-autocompact",
-      "published_at": "2026-12-04T14:37:36Z",
+      "source_url": "https://thenewstack.io/claude-prompt-cache-costs",
+      "published_at": "2026-12-05T15:30:00Z",
       "importance": 4,
       "tags": [
-        "AI Infra",
-        "大模型优化",
+        "API 优化",
+        "大模型缓存",
         "Anthropic"
       ],
       "extensions": {}
     },
     {
-      "id": "84137e7e3d6a6041",
+      "id": "e0d091394122f681",
+      "category": "semiconductor",
+      "related_categories": [
+        "finance"
+      ],
+      "title_zh": "美光科技逐步退出智能手机移动 NAND 闪存业务，全面聚焦数据中心 SSD",
+      "title_original": "Micron exits mobile NAND storage business for smartphones after dropping its Crucial retail sales",
+      "summary_zh": "美光 CEO 承认公司已基本退出移动 3D NAND 市场，彻底停止面向智能手机的移动闪存业务。继此前放弃 Crucial 零售业务后，美光将战略重心全面转向高利润的数据中心固态硬盘（SSD）。",
+      "key_points": [
+        "美光确认已退出手机移动 NAND 闪存市场。",
+        "此前已陆续停止 Crucial 部分零售销售业务。",
+        "未来资源将全部集中于数据中心 SSD 领域。"
+      ],
+      "ai_insight": "存储巨头的战略收缩反映了 AI 数据中心对高性能企业级 SSD 需求的极度火热，厂商正将产能向高附加值板块集中。",
+      "source_name": "Tom's Hardware",
+      "source_url": "https://tomshardware.com/pc-components/ssds/micron-exits-mobile-nand-after-dropping-its-crucial-retail-business-ceo-shifts-3d-nand-output-to-high-margin-data-center-ssds-keeps-lpddr5x-and-lpddr6",
+      "published_at": "2026-12-05T11:30:00Z",
+      "importance": 4,
+      "tags": [
+        "美光",
+        "半导体",
+        "数据中心"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "4f74d0be62886077",
+      "category": "ai",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "OpenAI 与 Anthropic 联合发布声明：警示在线密码学面临新兴技术威胁",
+      "title_original": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "summary_zh": "OpenAI 与 Anthropic 近日联合发布声明称，研究报告指出现有部分在线使用的密码学机制存在漏洞，并呼吁行业加快采用 NIST 的后量子密码（Post-Quantum）标准，以应对未来潜在的安全风险。",
+      "key_points": [
+        "OpenAI 与 Anthropic 发布关于网络密码学安全联合声明。",
+        "指出当前部分在线加密方案面临潜在理论弱点。",
+        "呼吁加速转向不受影响的 NIST 后量子密码标准。"
+      ],
+      "ai_insight": "两大前沿 AI 实验室罕见发表联合安全声明，凸显了随着计算能力跃升，密码学基础设施向后量子时代迁移的紧迫性。",
+      "source_name": "OpenAI News",
+      "source_url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "published_at": "2026-12-05T09:00:00Z",
+      "importance": 4,
+      "tags": [
+        "后量子密码",
+        "网络安全",
+        "OpenAI"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "1319921a69f62ec9",
       "category": "computing",
       "related_categories": [
         "ai"
       ],
-      "title_zh": "谷歌发布Gemini 4 Live与实时语音交互功能",
-      "title_original": "Google just gave Antigravity a voice. Here’s why developers will now talk to their codebase.",
-      "summary_zh": "谷歌Gemini音频团队宣布推出Gemini 4 Live及Gemini 4 Live Translate。该技术支持70多种语言的低延迟实时音频交互与多步并行推理，并提供超过2000种富表现力的声音供开发者定制应用个性与特征。",
+      "title_zh": "Nutanix 云原生 CTO 谈生产环境 AI 代理风险：缺乏实时状态回溯与管控",
+      "title_original": "What keeps CTOs up at night? An AI agent’s next move.",
+      "summary_zh": "Nutanix 云原生 CTO Deepak Goel 指出，在生产环境中运行 AI 代理时，Kubernetes 运维面板虽然显示绿灯，但业务数据（如客户记录）可能已被错误修改。如何在代理做出不可逆的业务改变前将其拦截并重建操作路径，是当前架构师面临的核心痛点。",
       "key_points": [
-        "发布Gemini 4 Live支持低延迟实时音频和多语言翻译。",
-        "支持70多种语言及2000余种可定制的角色语音特征。"
+        "生产环境中的 AI 代理可能对业务状态造成不可逆影响。",
+        "现有基础设施指标无法判断代理操作的业务合理性。",
+        "缺乏对代理决策路径的实时重建与精细拦截机制。"
       ],
-      "ai_insight": "大模型实时语音交互向多步骤并行推理演进，正在将AI应用从单向文本交互推向高度拟人的全双工实时协作。",
+      "ai_insight": "基础设施的健康并不等于业务逻辑的安全，AI 代理带来的高自主性正在逼迫企业重构云原生可观测性与权限管控架构。",
       "source_name": "The New Stack",
-      "source_url": "https://thenewstack.io/gemini-live-voice-coding",
-      "published_at": "2026-12-04T13:59:21Z",
+      "source_url": "https://thenewstack.io/kubernetes-ai-agent-approvals",
+      "published_at": "2026-12-04T21:36:13Z",
       "importance": 4,
       "tags": [
-        "语音大模型",
-        "Gemini",
-        "实时交互"
+        "AI Infra",
+        "云原生",
+        "安全性"
       ],
       "extensions": {}
     },
     {
-      "id": "c86dc9c84cf7f490",
-      "category": "ai",
-      "related_categories": [
-        "computing"
-      ],
-      "title_zh": "Hugging Face推出开源视觉语言模型Molmo 3",
-      "title_original": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
-      "summary_zh": "Hugging Face发布Molmo 3，为开源视觉语言模型引入了原生的3D理解和空间对齐（grounding）能力，进一步增强了开源视觉多模态模型在复杂三维环境中的感知与交互水平。",
-      "key_points": [
-        "Molmo 3为开源视觉语言模型带来了3D理解与对齐能力。",
-        "拓展了开源多模态模型在三维物理空间中的感知应用范围。"
-      ],
-      "ai_insight": "视觉大模型正加速从2D图像理解向3D空间物理感知演进，开源社区的快速跟进降低了该方向的研究门槛。",
-      "source_name": "Hugging Face Blog",
-      "source_url": "https://huggingface.co/blog/allenai/molmo3",
-      "published_at": "2026-12-03T15:55:32Z",
-      "importance": 4,
-      "tags": [
-        "多模态大模型",
-        "开源",
-        "3D视觉"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "179975c1529d7824",
-      "category": "science",
+      "id": "85e129702509cdaa",
+      "category": "geopolitics",
       "related_categories": [],
-      "title_zh": "新型共价有机框架膜实现单步分离三种共存离子",
-      "title_original": "Novel covalent organic framework membranes separate three ions in one step",
-      "summary_zh": "中国科学院宁波材料技术与工程研究所与新加坡国立大学的研究人员开发了一种基于羟基工程的策略，使共价有机框架（COF）膜能够在单一操作步骤中选择性分离三种共存离子，大幅提升了离子筛分效率。",
+      "title_zh": "巴基斯坦俾路支省矿山遭遇武装袭击：造成 8 人死亡，包含 3 名外国人",
+      "title_original": "Three foreigners among eight killed in militant attack on Pakistan mine",
+      "summary_zh": "巴基斯坦俾路支省的 Reko Diq 采矿项目遭遇武装分子袭击，事件造成至少 8 人死亡，其中包括 3 名外国公民。袭击发生后，数十名人员被武装分子扣为人质。",
       "key_points": [
-        "开发了基于羟基工程的共价有机框架（COF）膜材料。",
-        "实现了在单一步骤中对三种共存离子的选择性高效分离。"
+        "巴基斯坦 Reko Diq 矿山项目遭到武装袭击。",
+        "造成 8 人死亡，其中包括 3 名外国籍人员。",
+        "袭击伴随有数十人被扣为人质的恶性事件。"
       ],
-      "ai_insight": "该项材料学突破在资源提取、水净化和化学工业的分离纯化流程中具有广阔的工业应用潜力。",
-      "source_name": "Phys.org",
-      "source_url": "https://phys.org/news/2026-12-covalent-framework-membranes-ions.html",
-      "published_at": "2026-12-04T21:40:06Z",
+      "ai_insight": "跨境矿产开发项目所在区域的安全风险依然严峻，地缘冲突对关键矿产供应链的稳定性构成了持续挑战。",
+      "source_name": "BBC World News",
+      "source_url": "https://bbc.co.uk/news/articles/cm782xw1dw56o?at_campaign=rss&at_medium=RSS",
+      "published_at": "2026-12-05T22:02:07Z",
       "importance": 3,
       "tags": [
-        "材料科学",
-        "膜分离",
-        "化学工程"
+        "地缘政治",
+        "海外安全",
+        "矿产资源"
       ],
       "extensions": {}
     },
     {
-      "id": "dcd93bb5762eea59",
+      "id": "242d3bc47e529cdd",
+      "category": "geopolitics",
+      "related_categories": [],
+      "title_zh": "美军一架战机在霍尔木兹海峡坠毁，飞行员成功获救",
+      "title_original": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
+      "summary_zh": "一架美国战斗机在霍尔木兹海峡坠毁，飞行员随后被成功搜救。美国官方表示飞行员目前身体状况良好，但针对飞机具体坠毁原因，官方称“目前尚不清楚具体发生了什么”。",
+      "key_points": [
+        "美军战机在霍尔木兹海峡发生坠毁事故。",
+        "涉事飞行员已被成功搜救且状态良好。",
+        "事故确切原因目前仍在调查之中，细节尚未披露。"
+      ],
+      "ai_insight": "地缘政治敏感区域的军事装备事故往往牵动区域局势神经，突发军事事件对短期大宗商品与宏观避险情绪带来扰动。",
+      "source_name": "BBC World News",
+      "source_url": "https://bbc.co.uk/news/articles/ck868y92xjy6o?at_campaign=rss&at_medium=RSS",
+      "published_at": "2026-12-05T19:04:15Z",
+      "importance": 3,
+      "tags": [
+        "地缘政治",
+        "军事动态"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "b900e1f971d2d41e",
+      "category": "semiconductor",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "英特尔推出 Arc Pro B65 Super 32GB AI 显卡，提升工作站推理性能",
+      "title_original": "Intel Launches Arc Pro B65 Super: 32GB AI Video Card Gets a Bit Faster",
+      "summary_zh": "英特尔扩展了其 Arc Pro 系列工作站和服务器显卡阵容，正式发布 Arc Pro B65 Super。该增强版 B65 提升了 GPU 核心时钟频率，主要面向 AI 工作负载与边缘计算市场。",
+      "key_points": [
+        "英特尔发布 Arc Pro B65 Super 工作站及服务器显卡。",
+        "拥有 32GB 显存并提升了 GPU 时钟频率。",
+        "产品定位主要针对不断增长的 AI 本地市场。"
+      ],
+      "ai_insight": "随着边缘 AI 和本地推理需求的增长，硬件厂商正加速升级工作站级显卡规格以满足中端部署场景。",
+      "source_name": "ServeTheHome",
+      "source_url": "https://servethehome.com/intel-arc-pro-b65-super",
+      "published_at": "2026-12-05T18:00:01Z",
+      "importance": 3,
+      "tags": [
+        "半导体",
+        "英特尔",
+        "AI 硬件"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "74fc1c946fd1e04a",
+      "category": "finance",
+      "related_categories": [
+        "geopolitics"
+      ],
+      "title_zh": "美国总统特朗普签署新法案：旨在缩短能源项目联邦审批周期",
+      "title_original": "Trump just signed a law to speed up energy projects. What it means for consumers and businesses",
+      "summary_zh": "美国总统唐纳德·特朗普正式签署了一项旨在加速能源项目审批的新法案。该法案通过压缩联邦层面的审批时间轴，预计将为相关能源企业及消费者带来更快的项目落地周期与政策红利。",
+      "key_points": [
+        "美国正式通过并签署加速能源项目许可的新法律。",
+        "核心内容为大幅压缩联邦项目的审批时间轴。",
+        "预期将利好相关能源基础设施建设与相关企业。"
+      ],
+      "ai_insight": "能源基础设施审批周期的缩短，对于缓解当前数据中心和 AI 计算集群面临的严峻电力供应短缺具有重要宏观意义。",
+      "source_name": "CNBC Finance",
+      "source_url": "https://cnbc.com/2026/12/05/baaja-permitting-law-energy-data-centers.html",
+      "published_at": "2026-12-05T16:58:33Z",
+      "importance": 3,
+      "tags": [
+        "能源政策",
+        "宏观经济",
+        "基础设施"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "41835d73fb764024",
+      "category": "finance",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "受人工智能破解加密技术担忧影响，比特币价格跌破 41,000 美元",
+      "title_original": "Bitcoin trades below $41,000, cut in half in one month from AI encryption fears",
+      "summary_zh": "比特币近期遭遇持续抛售，价格跌破 41,000 美元，较一个月前的高点腰斩。市场情绪主要受到人工智能未来可能具备破解区块链加密算法能力的担忧所驱动，导致周末前市场避险情绪升温。",
+      "key_points": [
+        "比特币价格跌破 41,000 美元，一个月内跌幅达一半。",
+        "市场担忧先进人工智能技术未来对加密算法构成破解威胁。",
+        "周末前恐慌情绪导致加密资产板块持续承压。"
+      ],
+      "ai_insight": "AI 算力与算法的突破引发了传统加密资产领域对底层安全范式的担忧，短期内宏观市场情绪对技术威胁表现得异常敏感。",
+      "source_name": "CNBC Technology",
+      "source_url": "https://cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html",
+      "published_at": "2026-12-05T15:23:35Z",
+      "importance": 3,
+      "tags": [
+        "加密货币",
+        "金融市场",
+        "AI安全"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "4c1072514e463ca2",
+      "category": "finance",
+      "related_categories": [
+        "semiconductor"
+      ],
+      "title_zh": "基金经理建议配置物理 AI “咽喉”标的：关注 TSMC 及日本机器人公司",
+      "title_original": "Tired of AI whiplash? Buy these 4 ‘chokepoint’ stocks instead, according to one fund manager.",
+      "summary_zh": "面对市场对人工智能概念的波动情绪，有基金经理建议投资者将目光从纯软件转向物理 AI 建设的底层“咽喉”环节，重点看好包括台积电（TSMC）以及两家低调的日本机器人技术公司。",
+      "key_points": [
+        "建议投资组合规避 AI 概念纯软件层面的剧烈波动。",
+        "转向物理 AI 基础设施建设中的关键“咽喉”企业。",
+        "明确提及台积电及特定日本机器人供应商作为标的。"
+      ],
+      "ai_insight": "随着 AI 投资从纯大模型军备竞赛向具身智能和物理基建延伸，具备制造和供应链垄断地位的硬件标的备受资本青睐。",
+      "source_name": "MarketWatch",
+      "source_url": "https://marketwatch.com/story/tired-of-ai-whiplash-buy-these-4-chokepoint-stocks-instead-according-to-one-fund-manager-49d48298?mod=mw_rss_topstories",
+      "published_at": "2026-12-05T13:31:00Z",
+      "importance": 3,
+      "tags": [
+        "金融市场",
+        "物理AI",
+        "半导体产业链"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "938f43a23aed2c28",
       "category": "semiconductor",
       "related_categories": [
         "computing"
       ],
-      "title_zh": "英特尔Nova Lake处理器将兼容现有LGA 1851散热器",
-      "title_original": "Intel’s Nova Lake processors will not require new CPU cooler — chips require new motherboard, but existing LGA 1851 hardware gets compatibility support",
-      "summary_zh": "主板制造商确认，尽管英特尔下一代Nova Lake处理器需要更换新芯片插槽及主板，但现有的LGA 1851兼容散热器将继续获得支持，用户升级时无需更换CPU散热器。",
+      "title_zh": "AMD 提交 Linux 7.5 内核驱动补丁，持续推进 RDNA5 / GFX13 架构支持",
+      "title_original": "AMD Readies More GFX13/RDNA5 Enablement For Linux 7.5, Other Display Updates",
+      "summary_zh": "AMD 在 Linux 7.5 合并窗口开启前，提交了面向 AMDGPU 图形驱动和 AMDKFD 计算驱动的最后一批功能补丁。其中 RDNA5 / GFX13 架构的启用与使能是本次更新的核心主题，同时包含多项显示改进与修复。",
       "key_points": [
-        "英特尔Nova Lake芯片需要搭配新主板使用。",
-        "现有LGA 1851接口的CPU散热器保持向下兼容。"
+        "AMD 提交了面向 Linux 7.5 的 AMDPGU 和 AMDKFD 驱动补丁。",
+        "RDNA5 / GFX13 硬件启用是本次更新的主要方向。",
+        "包含针对显示性能的各种优化与错误修复。"
       ],
-      "ai_insight": "保持散热器兼容性有助于降低消费者在平台迭代时的硬件升级阻力与隐形成本。",
-      "source_name": "Tom's Hardware",
-      "source_url": "https://tomshardware.com/pc-components/cooling/intels-nova-lake-processors-will-not-require-new-cpu-cooler-chips-require-new-motherboard-but-existing-lga-1851-hardware-gets-compatibility-support",
-      "published_at": "2026-12-04T21:30:00Z",
-      "importance": 3,
-      "tags": [
-        "Intel",
-        "CPU硬件",
-        "主板散热"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "9f298ff5a44c7d1a",
-      "category": "computing",
-      "related_categories": [
-        "science"
-      ],
-      "title_zh": "GitHub探索支持后量子密码学SSH连接",
-      "title_original": "Post-Quantum GitHub SSH",
-      "summary_zh": "技术社区讨论显示，围绕GitHub平台引入后量子密码学（Post-Quantum）支持的SSH连接方案正在推进，旨在应对未来量子计算对传统非对称加密带来的安全威胁。",
-      "key_points": [
-        "GitHub等代码托管平台开始关注并测试后量子SSH连接。",
-        "旨在防范未来量子计算机对现有密码体系的破解风险。"
-      ],
-      "ai_insight": "随着量子计算威胁的临近，软件基础设施向后量子密码学的过渡已从理论研究转向工程落地阶段。",
-      "source_name": "Hacker News",
-      "source_url": "https://bauer.codes/post/2026/12/post-quantum-github-ssh",
-      "published_at": "2026-12-04T21:29:43Z",
-      "importance": 3,
-      "tags": [
-        "后量子密码",
-        "SSH",
-        "网络安全"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "1eae96f45336a909",
-      "category": "science",
-      "related_categories": [],
-      "title_zh": "科学家开发可提前四天预测高速太阳风暴的新模型",
-      "title_original": "Solar gusts can disrupt GPS and power grids. A new model estimates their likely speeds four days ahead",
-      "summary_zh": "研究人员开发出一种新模型，能够提前四天预测速度高达每秒800公里的高速太阳风流（solar gusts）。该模型有助于提前评估高能带电粒子对全球电网、GPS卫星及无线电通信等关键基础设施的潜在威胁。",
-      "key_points": [
-        "新模型能够提前四天预测高速太阳风流的到达和速度。",
-        "有助于防范太阳活动对全球电网和卫星导航系统的干扰。"
-      ],
-      "ai_insight": "空间天气预报能力的提升对于保护现代高科技空间基础设施及地面输电网的安全运行具有重要防范价值。",
-      "source_name": "Phys.org",
-      "source_url": "https://phys.org/news/2026-12-solar-gusts-disrupt-gps-power.html",
-      "published_at": "2026-12-04T21:20:01Z",
-      "importance": 3,
-      "tags": [
-        "空间物理",
-        "太阳风",
-        "基础设施安全"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "6e796f3832992e21",
-      "category": "science",
-      "related_categories": [],
-      "title_zh": "香港科大团队利用纳米晶体振动实现近红外光转可见光的高效突破",
-      "title_original": "Nanocrystal vibrations help turn near-infrared light into visible light at record efficiency",
-      "summary_zh": "香港科技大学化学系副教授卢海鹏领导的研究团队开发了一种无铅系统，利用纳米晶体内部的振动帮助实现近红外光（NIR）向可见光的高效转换，成功突破了长期阻碍该转换的能量势垒。",
-      "key_points": [
-        "开发了无铅纳米晶体系统用于光转换技术。",
-        "利用晶体内部振动克服能量势垒，实现高效近红外转可见光。"
-      ],
-      "ai_insight": "该项光学转换技术的突破在太阳能利用、红外探测及生物成像等领域展示了优异的应用前景。",
-      "source_name": "Phys.org",
-      "source_url": "https://phys.org/news/2026-12-nanocrystal-vibrations-infrared-visible-efficiency.html",
-      "published_at": "2026-12-04T20:40:04Z",
-      "importance": 3,
-      "tags": [
-        "纳米材料",
-        "光电转换",
-        "物理前沿"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "ba04b21d92e02397",
-      "category": "ai",
-      "related_categories": [
-        "finance"
-      ],
-      "title_zh": "人形机器人初创公司Foundation Future Industries陷入内讧与财务危机",
-      "title_original": "Robo-soldier startup imploding after co-founder firing, missed payrolls",
-      "summary_zh": "受到埃里克·特朗普支持的人形机器人初创公司Foundation Future Industries陷入严重危机。公司联合创始人Mike LeBlanc因薪资拖欠及对CEO Sankaet Pathak涉嫌挪用公司贷款购买豪宅的质疑被解雇，随后向洛杉矶高等法院提起诉讼指控其欺诈。",
-      "key_points": [
-        "人形机器人初创公司Foundation Future Industries深陷财务及领导层纠纷。",
-        "被解雇的联合创始人起诉CEO涉嫌财务欺诈与违规贷款。"
-      ],
-      "ai_insight": "人形机器人赛道资本热潮背后，初创公司的内部治理和资金链健康状况正面临严峻的信任考验。",
-      "source_name": "Ars Technica AI",
-      "source_url": "https://arstechnica.com/ai/2026/12/robo-soldier-startup-imploding-after-co-founder-firing-missed-payrolls",
-      "published_at": "2026-12-04T20:37:49Z",
-      "importance": 3,
-      "tags": [
-        "人形机器人",
-        "创业公司",
-        "行业动态"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "bdc154c0fbe93f39",
-      "category": "semiconductor",
-      "related_categories": [
-        "computing"
-      ],
-      "title_zh": "新型开源链接器Bald宣称成为“世界最快链接器”",
-      "title_original": "Bald: A New Linker With A New Claim To \"The World's Fastest Linker\"",
-      "summary_zh": "继Mold和Wild等现代高性能开源链接器之后，开发人员推出了名为Bald的新开源链接器。该项目声称具有极快的链接速度，旨在打破传统GNU LD或LLVM LLD链接器带来的编译性能瓶颈。",
-      "key_points": [
-        "开源社区推出名为Bald的新型链接器项目。",
-        "宣称提供比传统GNU LD或LLVM LLD更快的编译链接速度。"
-      ],
-      "ai_insight": "构建工具链的性能优化对大型C/C++及底层软件项目的日常开发效率有着直接的工程加速价值。",
+      "ai_insight": "持续推进新一代 GPU 架构在开源内核中的驱动合入，是保障 AMD 硬件在 Linux 异构计算和 AI 领域生态性能的关键基石。",
       "source_name": "Phoronix",
-      "source_url": "https://phoronix.com/news/Bald-Linker",
-      "published_at": "2026-12-04T16:09:00Z",
-      "importance": 3,
-      "tags": [
-        "开源工具",
-        "链接器",
-        "编译优化"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "7dd96501f27b5a89",
-      "category": "ai",
-      "related_categories": [
-        "finance"
-      ],
-      "title_zh": "OpenAI为加州公共机构扩大AI访问权限并提供费用优惠",
-      "title_original": "Expanding AI access for California’s public servants",
-      "summary_zh": "OpenAI宣布为加州符合条件的州及地方政府机构提供ChatGPT Enterprise服务，具体政策包括免除每用户每月平台费，且使用费用享受50%的折扣优惠。",
-      "key_points": [
-        "加州合格的州及地方政府机构可申请优惠版ChatGPT Enterprise。",
-        "免除每用户月平台费，且使用成本享受半价优惠。"
-      ],
-      "ai_insight": "通过向公共服务部门提供定制化的大规模商业降价补贴，头部AI厂商正加速推动政务系统的智能化普及。",
-      "source_name": "OpenAI News",
-      "source_url": "https://openai.com/index/expanding-ai-access-california-government",
-      "published_at": "2026-12-04T16:00:00Z",
-      "importance": 3,
-      "tags": [
-        "OpenAI",
-        "政务AI",
-        "大模型商业化"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "c9acbca6f3780dfb",
-      "category": "semiconductor",
-      "related_categories": [
-        "computing"
-      ],
-      "title_zh": "AMD提交Linux内核AMDGPU PF SR-IOV主机驱动补丁",
-      "title_original": "AMD Posts Big Linux Patch Series For AMDGPU PF SR-IOV Host Driver",
-      "summary_zh": "AMD发布了一系列包含34个补丁的意见征集（RFC）补丁集，正式向Linux内核的AMDGPU驱动引入PF SR-IOV主机驱动支持。该功能允许主机控制和配置具备SR-IOV能力的显卡物理函数（PF），并为虚拟机及容器创建和管理虚拟函数（VF）。",
-      "key_points": [
-        "AMD提交34个补丁引入AMDGPU PF SR-IOV主机驱动支持。",
-        "用于在虚拟化和容器环境中管理SR-IOV显卡的物理与虚拟函数。"
-      ],
-      "ai_insight": "完善的SR-IOV虚拟化支持对于提升AMD GPU在多租户云环境及AI/虚拟化服务器中的资源利用率和隔离性具有重要意义。",
-      "source_name": "Phoronix",
-      "source_url": "https://phoronix.com/news/AMDGPU-PF-SR-IOV-Host-Driver",
-      "published_at": "2026-12-04T14:49:01Z",
+      "source_url": "https://phoronix.com/news/Linux-7.5-Last-AMDGPU",
+      "published_at": "2026-12-05T13:05:21Z",
       "importance": 3,
       "tags": [
         "AMD",
         "Linux内核",
-        "虚拟化"
+        "半导体"
       ],
       "extensions": {}
     },
     {
-      "id": "886a55b8d436e56b",
-      "category": "semiconductor",
-      "related_categories": [
-        "computing"
-      ],
-      "title_zh": "Linux 7.5内核将默认启用Intel Nova Lake P的Xe3P图形支持",
-      "title_original": "Intel Nova Lake P's Xe3P Graphics Enabled-By-Default For Linux 7.5",
-      "summary_zh": "继Linux 7.3将Nova Lake S、U、H及HX变体图形支持设为稳定并默认启用后，即将到来的Linux 7.5内核将为Intel Nova Lake P硬件提供同等待遇，默认启用Xe3P图形驱动，不再隐藏在force_probe模块参数之后。",
+      "id": "4fa0b6c908ea735e",
+      "category": "science",
+      "related_categories": [],
+      "title_zh": "科学家成功工程化改造厌氧真菌群落：高效将植物生物质转化为平台化学品",
+      "title_original": "Microbial community successfully engineered to convert biomass into platform chemicals",
+      "summary_zh": "针对转化坚硬植物纤维需要严苛化学处理与高昂酶解成本的痛点，研究人员成功利用草食动物肠道中的厌氧真菌构建了工程微生物群落。该群落无需氧气即可高效分解富含纤维的植物细胞壁，实现绿色化工原料的转化。",
       "key_points": [
-        "Linux 7.5内核将默认启用Nova Lake P的Xe3P图形支持。",
-        "延续了Intel新一代处理器图形驱动在主流内核中的快速适配策略。"
+        "利用草食动物肠道厌氧真菌降解坚硬植物细胞壁。",
+        "无需额外添加昂贵化学药剂或特异性酶即可运行。",
+        "为植物生物质向平台化学品的绿色转化提供了新途径。"
       ],
-      "ai_insight": "开源显卡驱动在硬件发布前后的迅速合入，确保了新一代计算平台在Linux生态中的即插即用体验。",
-      "source_name": "Phoronix",
-      "source_url": "https://phoronix.com/news/Nova-Lake-P-Xe3P-Stable-7.5",
-      "published_at": "2026-12-04T13:26:26Z",
+      "ai_insight": "利用自然界高效微生物群落进行生物质转化，有助于降低生物炼制工业的门槛，对实现绿色化工具有生态价值。",
+      "source_name": "Phys.org",
+      "source_url": "https://phys.org/news/2026-12-microbial-community-successfully-biomass-platform.html",
+      "published_at": "2026-12-05T13:00:01Z",
       "importance": 3,
       "tags": [
-        "Intel",
-        "Linux内核",
-        "GPU驱动"
+        "合成生物学",
+        "生物质转化",
+        "科学前沿"
       ],
       "extensions": {}
     },
     {
-      "id": "552fc74d33b98ed7",
+      "id": "ee5bfb864e0d9421",
+      "category": "ai",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "车主利用 Claude AI 音频光谱分析与 NVH 技术成功诊断汽车故障",
+      "title_original": "Car owner uses Claude AI to correctly diagnose car problem from 2-minute audio recording",
+      "summary_zh": "有车主通过上传一段 2-分钟的汽车运行音频录音，利用 Claude AI 的音频光谱分析与噪声、振动与声振粗糙度（NVH）分析能力，成功准确诊断出了车辆的故障所在，展示了大模型多模态分析在现实物理场景的应用。",
+      "key_points": [
+        "车主使用 2 分钟音频录音配合 Claude AI 进行汽车故障排查。",
+        "AI 利用了音频光谱学和 NVH 分析定位问题。",
+        "凸显了大模型多模态音频理解在垂直领域的潜力。"
+      ],
+      "ai_insight": "大模型的多模态音频分析正在从实验室走向日常生活，通过结合物理领域知识展现出跨界故障排查的实用价值。",
+      "source_name": "Tom's Hardware",
+      "source_url": "https://tomshardware.com/tech-industry/artificial-intelligence/car-owner-uses-claude-to-diagnose-car-problem-from-2-minute-audio-recording-ai-identifies-odd-throbbing-sound-qualified-mechanic-confirms-claudes-spectrogram-analysis-diagnosis",
+      "published_at": "2026-12-05T12:42:33Z",
+      "importance": 3,
+      "tags": [
+        "多模态",
+        "Claude",
+        "AI 应用"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "052e1ce39efef688",
+      "category": "computing",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "Mozilla 发布 Llamafile 0.10.7，时隔三个月更新开源大模型单文件运行工具",
+      "title_original": "Mozilla Releases Updated Llamafile After Three Month Hiatus",
+      "summary_zh": "Mozilla 推出了 Llamafile 0.10.7 版本，这是其开源 AI 软件项目历经三个月停滞后的首次重大更新。Llamafile 允许用户将大语言模型打包为单一文件，跨硬件和软件平台便捷运行，降低了新用户的使用门槛。",
+      "key_points": [
+        "Mozilla 发布 Llamafile 0.10.7 版本。",
+        "旨在将 LLM 打包为可在多平台直接执行的单个文件。",
+        "大幅简化了开发者和终端用户的本地大模型部署流程。"
+      ],
+      "ai_insight": "单文件大模型分发方案降低了本地运行大语言模型的摩擦力，对边缘端和离线环境的 AI 应用普及具有积极意义。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/Llamafile-0.10.7",
+      "published_at": "2026-12-05T11:29:42Z",
+      "importance": 3,
+      "tags": [
+        "开源",
+        "Mozilla",
+        "大模型部署"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "a7b283c2a0c89d13",
+      "category": "computing",
+      "related_categories": [
+        "semiconductor"
+      ],
+      "title_zh": "开源模拟器 FEX 2612 发布，带来更多 ARM64 Linux 运行 x86_64 应用的 JIT 优化",
+      "title_original": "FEX 2612 Brings More JIT Improvements For Running x86_64 Games/Apps On ARM64 Linux",
+      "summary_zh": "开源模拟器软件 FEX 发布了 2612 月度版本，该软件常被 Steam Frame 及其他平台用于在 AArch64 (ARM64) Linux 环境下运行 x86_64 游戏与应用程序，本次更新带来了多项 JIT 编译器的性能提升。",
+      "key_points": [
+        "FEX 2612 是用于 ARM64 Linux 运行 x86_64 应用的开源模拟器。",
+        "新版本重点改进了即时编译（JIT）性能。",
+        "广泛应用于 Steam Frame 等跨架构运行场景。"
+      ],
+      "ai_insight": "随着 ARM 架构在桌面和嵌入式计算领域的渗透，高效的二进制翻译与 JIT 优化技术对打破指令集壁垒至关重要。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/FEX-2612-Released",
+      "published_at": "2026-12-05T11:09:11Z",
+      "importance": 3,
+      "tags": [
+        "ARM64",
+        "模拟器",
+        "开源"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "0e93ecf5a0c41630",
+      "category": "geopolitics",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "希腊税务官方网站因网络攻击临时下线，当局正调查攻击来源",
+      "title_original": "Greece tax site temporarily taken offline over cyber-attack",
+      "summary_zh": "希腊税务政府官方网站近日遭受网络攻击，导致系统被迫临时离线。希腊相关网络安全与执法当局目前正在全面调查此次攻击事件的波及范围以及具体的幕后来源。",
+      "key_points": [
+        "希腊国家税务网站因遭受网络攻击被迫临时关闭。",
+        "攻击直接导致政府核心在线服务中断。",
+        "当局正在对事件规模和攻击来源展开深入调查。"
+      ],
+      "ai_insight": "国家级关键政务系统的网络安全事件频发，凸显了公共部门在数字化转型过程中加强基础设施韧性的必要性。",
+      "source_name": "BBC World News",
+      "source_url": "https://bbc.co.uk/news/articles/c615ex72kw9ko?at_campaign=rss&at_medium=RSS",
+      "published_at": "2026-12-05T20:16:36Z",
+      "importance": 2,
+      "tags": [
+        "网络安全",
+        "政务系统",
+        "地缘突发"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "a42b596ddb84f7ed",
       "category": "semiconductor",
       "related_categories": [
         "computing"
       ],
-      "title_zh": "亚马逊正扩展Linux核心调度以防范更多CPU侧信道攻击",
-      "title_original": "Amazon Looks To Expand Linux's Core Scheduling To Fend Off More Side Channel Attacks",
-      "summary_zh": "AWS/亚马逊正在推进扩展Linux内核的核心调度（Core Scheduling）机制，旨在为多任务处理提供更好的隔离性，以应对持续存在的CPU侧信道安全漏洞，此前核心调度主要用于确保仅受信任的任务共享SMT核心。",
+      "title_zh": "英伟达发布 Linux 621.73.03 测试版驱动，支持最新 Vulkan API 能力",
+      "title_original": "NVIDIA 621.73.03 Linux Driver Released For Testing Latest Vulkan Capabilities",
+      "summary_zh": "英伟达在 Linux Vulkan 测试通道中推出了 621.73.03 驱动版本。尽管当前的稳定版驱动分支为 620 系列，该测试版本主要用于协助开发者和测试人员验证最新的 Vulkan 图形与计算 API 特性。",
       "key_points": [
-        "AWS正扩展Linux内核核心调度机制以增强任务隔离。",
-        "旨在缓解因SMT/超线程引发的持续CPU侧信道安全隐患。"
+        "英伟达推出 Linux 621.73.03 Vulkan 测试版驱动。",
+        "独立于当前的 620 稳定驱动分支。",
+        "主要用于前沿 Vulkan API 能力的测试与适配。"
       ],
-      "ai_insight": "云厂商在操作系统底层持续加固安全机制，对保障多租户云服务器的抗攻击能力和数据安全至关重要。",
+      "ai_insight": "通过独立测试分支快速迭代图形与计算 API 支持，有助于显卡厂商在 Linux 平台上保持对底层图形标准的高效兼容。",
       "source_name": "Phoronix",
-      "source_url": "https://phoronix.com/news/AWS-Core-Scheduling-Beyond-SMT",
-      "published_at": "2026-12-04T01:29:14Z",
-      "importance": 3,
+      "source_url": "https://phoronix.com/news/NVIDIA-621.73.03-Linux-Driver",
+      "published_at": "2026-12-05T01:38:50Z",
+      "importance": 2,
       "tags": [
-        "Linux内核",
-        "云安全",
-        "侧信道攻击"
+        "NVIDIA",
+        "Vulkan",
+        "显卡驱动"
       ],
       "extensions": {}
     }
