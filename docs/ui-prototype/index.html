@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DailyPulse · V3 Modern Editorial Tech 交互原型</title>
+  <style>
+    :root {
+      --outer-bg: #F3F5F9;
+      --outer-text: #111827;
+      --bar-bg: rgba(255, 255, 255, 0.92);
+      --bar-border: #E5E9F0;
+    }
+    body.preview-dark {
+      --outer-bg: #0A0C10;
+      --outer-text: #F1F4F9;
+      --bar-bg: rgba(18, 21, 28, 0.94);
+      --bar-border: #252C3B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      background: var(--outer-bg);
+      color: var(--outer-text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 顶部原型切换栏（高清单独截图模式下隐藏） */
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 10px 24px;
+      background: var(--bar-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--bar-border);
+    }
+    body.shot-mode .studio-bar { display: none; }
+    body.shot-mode { background: var(--outer-bg); overflow: hidden; }
+    body.shot-mode .stage { padding: 20px; display: flex; justify-content: center; align-items: flex-start; zoom: 2; }
+
+    .studio-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+    .studio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill-group {
+      display: inline-flex;
+      background: rgba(127, 127, 127, 0.12);
+      padding: 3px;
+      border-radius: 8px;
+      gap: 2px;
+    }
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: #111827;
+      color: #FFFFFF;
+    }
+    body.preview-dark .pill-btn.active {
+      background: #F1F4F9;
+      color: #12151C;
+    }
+
+    .stage {
+      padding: 24px 16px 40px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* 手机容器（交互态为精致边框，高清截图态为全屏无多余留白） */
+    .phone-frame {
+      width: 412px;
+      height: 892px;
+      border-radius: 28px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text-1);
+      border: 1px solid var(--frame-border);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+      font-size: calc(14px * var(--font-scale, 1));
+    }
+    .phone-frame.small-screen { width: 360px; height: 780px; }
+    body.shot-mode .phone-frame {
+      width: 412px;
+      height: 940px;
+      border-radius: 26px;
+      border: 1px solid var(--frame-border);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+
+    /* ==================== V3 Modern Editorial Tech 色板 ==================== */
+    .theme-light {
+      --bg: #FFFFFF;
+      --surface-hero: #EFF3FA;
+      --hero-border: #E2E8F4;
+      --surface-subtle: #F3F5F9;
+      --surface-nav: #FFFFFF;
+      --text-1: #111827;
+      --text-2: #4B5563;
+      --text-3: #6B7280;
+      --divider: #E8ECF2;
+      --primary: #2554C7;
+      --primary-container: #E4ECFC;
+      --ai-accent: #A16207;
+      --frame-border: #DFE4EC;
+    }
+    .theme-dark {
+      --bg: #12151C;
+      --surface-hero: #1B2230;
+      --hero-border: #273144;
+      --surface-subtle: #1A1F2B;
+      --surface-nav: #151922;
+      --text-1: #F1F4F9;
+      --text-2: #A9B4C7;
+      --text-3: #7E8AA0;
+      --divider: #252C3B;
+      --primary: #7AA2F7;
+      --primary-container: #243352;
+      --ai-accent: #D4A054;
+      --frame-border: #252C3B;
+    }
+
+    /* 状态栏 */
+    .status-bar {
+      height: 30px;
+      padding: 8px 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-1);
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+    .status-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      color: var(--text-2);
+    }
+
+    /* 顶部品牌工具栏 + 日期辅助行 + 吸顶分类栏 */
+    .top-chrome {
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+    .brand-bar {
+      padding: 10px 18px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .theme-dark .brand-logo svg path { stroke: #12151C; }
+    .brand-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-1);
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 20px;
+      border: none;
+      background: transparent;
+      color: var(--text-1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-btn:hover { background: var(--surface-subtle); }
+
+    .date-meta-row {
+      padding: 2px 18px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-3);
+    }
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-2);
+      font-size: 12px;
+    }
+    .sync-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    /* 顶部吸顶分类筛选栏 */
+    .cat-strip {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--divider);
+      background: var(--bg);
+    }
+    .cat-strip::-webkit-scrollbar { display: none; }
+    .cat-tab {
+      flex-shrink: 0;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--text-3);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 8px 0 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.14s ease;
+    }
+    .cat-tab.active {
+      color: var(--primary);
+      font-weight: 700;
+      border-bottom-color: var(--primary);
+    }
+
+    /* 可滚动主体 */
+    .scroll-body {
+      flex: 1;
+      overflow-y: auto;
+      background: var(--bg);
+      scrollbar-width: none;
+    }
+    .scroll-body::-webkit-scrollbar { display: none; }
+
+    /* 分节标题行 */
+    .section-head {
+      padding: 16px 18px 10px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-1);
+      letter-spacing: -0.01em;
+    }
+    .section-meta {
+      font-size: 12px;
+      color: var(--text-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==================== 主头条（唯一高权重 Hero） ==================== */
+    .hero-wrap {
+      padding: 0 18px 6px;
+    }
+    .hero-card {
+      background: var(--surface-hero);
+      border: 1px solid var(--hero-border);
+      border-radius: 14px;
+      padding: 16px 16px 14px;
+      cursor: pointer;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .hero-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.01em;
+    }
+    .hero-title {
+      font-size: calc(19.5px * var(--font-scale, 1));
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: var(--text-1);
+      margin-bottom: 8px;
+    }
+    .hero-summary {
+      font-size: calc(13.5px * var(--font-scale, 1));
+      line-height: 1.54;
+      color: var(--text-2);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* 原文核心数据区（仅存在真实数据时渲染） */
+    .hero-metrics {
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid var(--divider);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .metric-val {
+      font-size: calc(18px * var(--font-scale, 1));
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-1);
+      line-height: 1.25;
+    }
+    .metric-val.accent { color: var(--primary); }
+    .metric-label {
+      font-size: 11.5px;
+      color: var(--text-3);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .hero-footer {
+      margin-top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-3);
+    }
+
+    /* ==================== 你还需要知道（2 条次级要闻，以标题为主） ==================== */
+    .subhead-label {
+      padding: 14px 18px 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-2);
+    }
+    .secondary-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--divider);
+      cursor: pointer;
+    }
+    .secondary-row:hover { background: var(--surface-subtle); }
+    .sec-num {
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      padding-top: 2px;
+      width: 22px;
+      flex-shrink: 0;
+    }
+    .sec-main { flex: 1; min-width: 0; }
+    .sec-cat {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-3);
+      margin-bottom: 3px;
+    }
+    .sec-title {
+      font-size: calc(15.5px * var(--font-scale, 1));
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--text-1);
+      margin-bottom: 4px;
+    }
+    .sec-source {
+      font-size: 12px;
+      color: var(--text-3);
+    }
+    .sec-chevron {
+      color: var(--text-3);
+      padding-top: 6px;
+      flex-shrink: 0;
+    }
+
+    /* ==================== 更多资讯（紧凑列表） ==================== */
+    .sort-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+    .sort-btn:hover { background: var(--surface-subtle); }
+
+    .compact-row {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--divider);
+      cursor: pointer;
+    }
+    .compact-row:hover { background: var(--surface-subtle); }
+    .compact-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .compact-cat {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-3);
+    }
+    .compact-title {
+      font-size: calc(15.5px * var(--font-scale, 1));
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--text-1);
+      margin-bottom: 5px;
+    }
+    .compact-row.is-read .compact-title {
+      color: var(--text-3);
+      font-weight: 600;
+    }
+    .compact-summary {
+      font-size: calc(13px * var(--font-scale, 1));
+      line-height: 1.5;
+      color: var(--text-2);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .compact-meta {
+      font-size: 11.5px;
+      color: var(--text-3);
+      font-variant-numeric: tabular-nums;
+    }
+    .bm-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      cursor: pointer;
+      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bm-btn.saved { color: var(--primary); }
+
+    /* ==================== 详情页（同步支持交互预览） ==================== */
+    .detail-wrap { padding: 14px 18px 28px; }
+    .detail-title {
+      font-size: calc(20px * var(--font-scale, 1));
+      font-weight: 800;
+      line-height: 1.36;
+      color: var(--text-1);
+      margin: 6px 0;
+    }
+    .detail-orig { font-size: 12px; color: var(--text-3); line-height: 1.45; margin-bottom: 10px; }
+    .detail-byline {
+      display: flex; justify-content: space-between;
+      padding: 8px 0 12px; border-bottom: 1px solid var(--divider);
+      font-size: 12px; color: var(--text-3); margin-bottom: 16px;
+    }
+    .detail-label { font-size: 11.5px; font-weight: 700; color: var(--text-3); margin-bottom: 8px; }
+    .detail-para { font-size: calc(15px * var(--font-scale, 1)); line-height: 1.68; color: var(--text-1); margin-bottom: 16px; }
+    .kp-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .kp-list li { font-size: calc(14px * var(--font-scale, 1)); line-height: 1.56; color: var(--text-1); padding-left: 14px; position: relative; }
+    .kp-list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 4px; height: 4px; border-radius: 50%; background: var(--primary); }
+    .source-btn {
+      width: 100%; border: 1px solid var(--primary); background: var(--primary-container); color: var(--primary);
+      border-radius: 10px; padding: 11px; font-size: 13.5px; font-weight: 700; cursor: pointer; margin-bottom: 20px;
+    }
+    .ai-note { border-top: 1px solid var(--divider); padding-top: 14px; }
+    .ai-note-inner { border-left: 2px solid var(--ai-accent); padding-left: 12px; }
+    .ai-note-head { font-size: 11.5px; font-weight: 700; color: var(--ai-accent); margin-bottom: 6px; }
+    .ai-note-body { font-size: 13.5px; line-height: 1.6; color: var(--text-2); margin-bottom: 6px; }
+    .ai-note-disc { font-size: 11px; color: var(--text-3); }
+
+    /* 设置页（去开发者术语化） */
+    .set-group-title { padding: 16px 18px 6px; font-size: 12px; font-weight: 700; color: var(--text-3); }
+    .set-row { padding: 13px 18px; border-bottom: 1px solid var(--divider); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .set-name { font-size: 14px; font-weight: 600; color: var(--text-1); }
+    .set-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+
+    /* ==================== 现代 Android 底部导航 ==================== */
+    .bottom-nav-wrap {
+      background: var(--surface-nav);
+      border-top: 1px solid var(--divider);
+      flex-shrink: 0;
+      padding: 6px 8px 6px;
+    }
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 54px;
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-icon-pill {
+      width: 52px;
+      height: 28px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.16s ease;
+    }
+    .nav-item.active { color: var(--primary); }
+    .nav-item.active .nav-icon-pill {
+      background: var(--primary-container);
+      color: var(--primary);
+    }
+    .gesture-bar {
+      width: 116px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--text-3);
+      opacity: 0.32;
+      margin: 4px auto 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-bar" id="studioBar">
+    <div class="studio-title">DailyPulse · V3 Modern Editorial Tech 概念原型（真实数据 2026-12-06）</div>
+    <div class="studio-controls">
+      <div class="pill-group" id="themeGroup">
+        <button class="pill-btn active" data-theme="light">浅色</button>
+        <button class="pill-btn" data-theme="dark">深色</button>
+      </div>
+      <div class="pill-group" id="widthGroup">
+        <button class="pill-btn active" data-width="412">标准屏 412dp</button>
+        <button class="pill-btn" data-width="360">小屏 360dp</button>
+      </div>
+      <div class="pill-group" id="scaleGroup">
+        <button class="pill-btn active" data-scale="1">字号 1.0x</button>
+        <button class="pill-btn" data-scale="1.15">字号 1.15x</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage" id="stage"></main>
+
+  <script src="real-data.js"></script>
+  <script>
+    (function () {
+      const REAL = window.DAILYPULSE_REAL_DATA;
+      const LATEST = REAL.latest;
+      const ARCHIVE = REAL.archive;
+
+      const CAT_SHORT = {
+        all: "全部",
+        ai: "人工智能",
+        semiconductor: "半导体",
+        computing: "计算机",
+        finance: "金融",
+        geopolitics: "国际",
+        science: "科学"
+      };
+      const CAT_FULL = {
+        ai: "人工智能",
+        semiconductor: "半导体",
+        computing: "计算机技术",
+        finance: "金融市场",
+        geopolitics: "国际政治",
+        science: "科学前沿"
+      };
+      const CAT_ORDER = ["all", "ai", "semiconductor", "computing", "finance", "geopolitics", "science"];
+
+      const params = new URLSearchParams(window.location.search);
+      const state = {
+        shotMode: params.get("shot") === "home",
+        theme: params.get("theme") || "light",
+        width: Number(params.get("width") || "412"),
+        fontScale: Number(params.get("scale") || "1"),
+        tab: "today",
+        selectedCat: "all",
+        sortBy: "importance",
+        detailId: LATEST.articles[0].id,
+        bookmarkedIds: new Set(),
+        readIds: new Set()
+      };
+
+      if (state.shotMode) document.body.classList.add("shot-mode");
+
+      function esc(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function fmtTime(iso) {
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return "";
+        return `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+      }
+      function firstSentence(text) {
+        const s = String(text || "").trim();
+        const idx = s.indexOf("。");
+        return idx > 12 ? s.slice(0, idx + 1) : s;
+      }
+      function matchesCat(art, catId) {
+        if (catId === "all") return true;
+        return art.category === catId || (art.related_categories || []).includes(catId);
+      }
+
+      /**
+       * 严格基于原文事实提取头条核心指标：绝不编造数字；若原文无合适量化事实，返回 null 并隐藏数据模块。
+       */
+      function extractVerifiedMetrics(art) {
+        const text = [art.summary_zh, ...(art.key_points || [])].join(" ");
+        // 真实 2026-12-06 头条 Claude Ship 原文含明确数据：“合并 PR 数量翻倍且回滚率下降超 40%”
+        const pctMatch = text.match(/下降超?\s*(\d+%)/);
+        const doubleMatch = text.match(/合并\s*PR\s*数量翻倍/);
+        if (pctMatch && doubleMatch) {
+          return [
+            { value: `${pctMatch[1]}+`, label: "内部测试代码回滚率降幅", accent: true },
+            { value: "2× 提升", label: "合并 PR 数量翻倍", accent: false }
+          ];
+        }
+        // 其他真实含明确倍数的文章（如 500 倍扩增），仅提取明确出现的客观量词
+        const timesMatch = text.match(/(\d+)\s*倍/);
+        if (timesMatch) {
+          return [
+            { value: `${timesMatch[1]} 倍`, label: "原文报道核心量化指标", accent: true }
+          ];
+        }
+        return null;
+      }
+
+      function icon(name, filled) {
+        const s = 'width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+        switch (name) {
+          case "today":
+            return filled
+              ? `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 5v2h10V9H7zm0 4v2h7v-2H7z"/></svg>`
+              : `<svg ${s}><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>`;
+          case "archive":
+            return `<svg ${s}><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`;
+          case "bookmark":
+            return filled
+              ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z"/></svg>`
+              : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`;
+          case "settings":
+            return `<svg ${s}><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`;
+          case "search":
+            return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`;
+          case "back":
+            return `<svg ${s}><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>`;
+          case "chevron":
+            return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+          case "sort":
+            return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="14" y2="6"/><line x1="4" y1="12" x2="11" y2="12"/><line x1="4" y1="18" x2="8" y2="18"/><polyline points="15 15 18 18 21 15"/><line x1="18" y1="6" x2="18" y2="18"/></svg>`;
+          case "arrowUpRight":
+            return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></svg>`;
+        }
+        return "";
+      }
+
+      function renderTodayView() {
+        const pool = LATEST.articles.filter(a => matchesCat(a, state.selectedCat));
+        const ranked = pool.slice().sort((a, b) => (b.importance || 3) - (a.importance || 3));
+
+        // 1 条主头条 + 2 条次级要闻，其余进入“更多资讯”，严格不重复
+        const hero = ranked[0] || null;
+        const secondary = ranked.slice(1, 3);
+        const usedIds = new Set([hero, ...secondary].filter(Boolean).map(a => a.id));
+        const rest = pool
+          .filter(a => !usedIds.has(a.id))
+          .sort((a, b) => state.sortBy === "importance"
+            ? (b.importance || 3) - (a.importance || 3)
+            : String(b.published_at).localeCompare(String(a.published_at)));
+
+        const topChrome = `<div class="top-chrome">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <span class="brand-logo" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M3 13H7.5L10 6.5L13.5 17.5L16 11L18 13H21" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="brand-name">DailyPulse</span>
+            </div>
+            <button class="icon-btn" title="搜索" type="button">${icon("search")}</button>
+          </div>
+          <div class="date-meta-row">
+            <span>12月6日，星期日</span>
+            <span class="sync-status"><span class="sync-dot"></span>06:39 更新</span>
+          </div>
+          <nav class="cat-strip" aria-label="新闻分类">
+            ${CAT_ORDER.map(c => `<button class="cat-tab ${state.selectedCat === c ? "active" : ""}" data-cat="${c}">${CAT_SHORT[c]}</button>`).join("")}
+          </nav>
+        </div>`;
+
+        let heroHtml = "";
+        if (hero) {
+          const metrics = extractVerifiedMetrics(hero);
+          const isBm = state.bookmarkedIds.has(hero.id);
+          heroHtml = `
+            <div class="section-head">
+              <h2 class="section-title">今日焦点</h2>
+              <span class="section-meta">${pool.length} 条精选资讯</span>
+            </div>
+            <div class="hero-wrap">
+              <article class="hero-card" data-open="${hero.id}">
+                <div class="hero-top">
+                  <span class="hero-kicker">头条 · ${CAT_FULL[hero.category] || hero.category}</span>
+                  <button class="bm-btn ${isBm ? "saved" : ""}" data-bm="${hero.id}" title="收藏">${icon("bookmark", isBm)}</button>
+                </div>
+                <h1 class="hero-title">${esc(hero.title_zh)}</h1>
+                <p class="hero-summary">${esc(firstSentence(hero.summary_zh))}</p>
+                ${metrics ? `<div class="hero-metrics" style="grid-template-columns:${metrics.length === 1 ? "1fr" : "1fr 1fr"}">
+                  ${metrics.map(m => `<div><div class="metric-val ${m.accent ? "accent" : ""}">${esc(m.value)}</div><div class="metric-label">${esc(m.label)}</div></div>`).join("")}
+                </div>` : ""}
+                <div class="hero-footer">
+                  <span>${esc(hero.source_name)} · ${fmtTime(hero.published_at)}</span>
+                  <span>${icon("arrowUpRight")}</span>
+                </div>
+              </article>
+            </div>`;
+        }
+
+        const secondaryHtml = secondary.length ? `
+          <div class="subhead-label">你还需要知道</div>
+          ${secondary.map((art, i) => `<article class="secondary-row" data-open="${art.id}">
+            <span class="sec-num">0${i + 2}</span>
+            <div class="sec-main">
+              <div class="sec-cat">${CAT_FULL[art.category] || art.category}</div>
+              <h3 class="sec-title">${esc(art.title_zh)}</h3>
+              <div class="sec-source">${esc(art.source_name)}</div>
+            </div>
+            <span class="sec-chevron">${icon("chevron")}</span>
+          </article>`).join("")}` : "";
+
+        const restHtml = rest.length ? `
+          <div class="section-head" style="padding-top:18px;padding-bottom:6px;">
+            <h2 class="section-title">更多资讯</h2>
+            <button class="sort-btn" data-act="toggle-sort">
+              <span>${state.sortBy === "importance" ? "重要度" : "时间"}</span>
+              ${icon("sort")}
+            </button>
+          </div>
+          ${rest.map(art => {
+            const isBm = state.bookmarkedIds.has(art.id);
+            const isRead = state.readIds.has(art.id);
+            return `<article class="compact-row ${isRead ? "is-read" : ""}" data-open="${art.id}">
+              <div class="compact-top">
+                <span class="compact-cat">${CAT_FULL[art.category] || art.category}</span>
+                <button class="bm-btn ${isBm ? "saved" : ""}" data-bm="${art.id}" title="收藏">${icon("bookmark", isBm)}</button>
+              </div>
+              <h3 class="compact-title">${esc(art.title_zh)}</h3>
+              <p class="compact-summary">${esc(firstSentence(art.summary_zh))}</p>
+              <div class="compact-meta">${esc(art.source_name)} · ${fmtTime(art.published_at)}</div>
+            </article>`;
+          }).join("")}` : "";
+
+        return { topChrome, body: `${heroHtml}${secondaryHtml}${restHtml}`, showBottomNav: true };
+      }
+
+      function renderDetailView() {
+        const art = LATEST.articles.find(a => a.id === state.detailId) || LATEST.articles[0];
+        const isBm = state.bookmarkedIds.has(art.id);
+        const topChrome = `<div class="top-chrome" style="border-bottom:1px solid var(--divider);padding:6px 10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <button class="icon-btn" data-act="back-today">${icon("back")}</button>
+            <span style="font-size:14px;font-weight:700;">新闻详情</span>
+            <button class="icon-btn" data-bm="${art.id}" style="color:${isBm ? "var(--primary)" : "var(--text-1)"}">${icon("bookmark", isBm)}</button>
+          </div>
+        </div>`;
+
+        const kps = (art.key_points || []).map(k => `<li>${esc(k)}</li>`).join("");
+        const body = `<article class="detail-wrap">
+          <div class="hero-kicker">${CAT_FULL[art.category] || art.category}</div>
+          <h1 class="detail-title">${esc(art.title_zh)}</h1>
+          <p class="detail-orig">${esc(art.title_original)}</p>
+          <div class="detail-byline"><span>${esc(art.source_name)}</span><span>${fmtTime(art.published_at)}</span></div>
+          <div class="detail-label">事实摘要</div>
+          <p class="detail-para">${esc(art.summary_zh)}</p>
+          ${kps ? `<div class="detail-label">核心要点</div><ul class="kp-list">${kps}</ul>` : ""}
+          <button class="source-btn" type="button">阅读原文 ↗</button>
+          ${art.ai_insight ? `<aside class="ai-note"><div class="ai-note-inner">
+            <div class="ai-note-head">AI 行业简评 · 补充视角</div>
+            <p class="ai-note-body">${esc(art.ai_insight)}</p>
+            <p class="ai-note-disc">AI 生成，可能存在误差，请以原始信源为准。</p>
+          </div></aside>` : ""}
+        </article>`;
+
+        return { topChrome, body, showBottomNav: false };
+      }
+
+      function renderArchiveView() {
+        const topChrome = `<div class="top-chrome" style="border-bottom:1px solid var(--divider);padding:12px 18px;"><span class="brand-name" style="font-size:18px;">历史归档</span></div>`;
+        const body = `<div class="set-group-title">2026 年 12 月 · 共 ${ARCHIVE.editions.length} 期</div>` +
+          ARCHIVE.editions.map((ed, i) => `<div class="compact-row" data-act="back-today">
+            <div class="compact-top"><span class="compact-cat">${ed.date}</span><span class="compact-cat" style="color:${i < 2 ? "var(--primary)" : "var(--text-3)"}">${i < 2 ? "已离线保存" : "点击下载"}</span></div>
+            <h3 class="compact-title">${esc(ed.headline_preview)}</h3>
+            <div class="compact-meta">${ed.article_count} 条精选资讯</div>
+          </div>`).join("");
+        return { topChrome, body, showBottomNav: true };
+      }
+
+      function renderBookmarksView() {
+        const saved = LATEST.articles.filter(a => state.bookmarkedIds.has(a.id));
+        const topChrome = `<div class="top-chrome" style="border-bottom:1px solid var(--divider);padding:12px 18px;"><span class="brand-name" style="font-size:18px;">收藏 · ${saved.length}</span></div>`;
+        const body = saved.length === 0
+          ? `<div style="padding:60px 24px;text-align:center;color:var(--text-3);font-size:13.5px;">暂无收藏文章，点击右上角书签即可离线保存。</div>`
+          : saved.map(art => `<article class="compact-row" data-open="${art.id}">
+              <div class="compact-top"><span class="compact-cat">${CAT_FULL[art.category]} · 2026-12-06</span><button class="bm-btn saved" data-bm="${art.id}">${icon("bookmark", true)}</button></div>
+              <h3 class="compact-title">${esc(art.title_zh)}</h3>
+              <div class="compact-meta">${esc(art.source_name)} · ${fmtTime(art.published_at)}</div>
+            </article>`).join("");
+        return { topChrome, body, showBottomNav: true };
+      }
+
+      function renderSettingsView() {
+        const topChrome = `<div class="top-chrome" style="border-bottom:1px solid var(--divider);padding:12px 18px;"><span class="brand-name" style="font-size:18px;">设置</span></div>`;
+        const body = `
+          <div class="set-group-title">阅读与外观</div>
+          <div class="set-row"><div><div class="set-name">深浅色外观</div><div class="set-sub">当前：${state.theme === "light" ? "浅色" : "深色"}</div></div><button class="sort-btn" data-act="toggle-theme">切换</button></div>
+          <div class="set-row"><div><div class="set-name">正文阅读字号</div><div class="set-sub">当前：${state.fontScale}x</div></div><button class="sort-btn" data-act="toggle-scale">调整</button></div>
+          <div class="set-group-title">离线存储</div>
+          <div class="set-row"><div><div class="set-name">本地已保存内容</div><div class="set-sub">3 期日报 · 清理缓存时始终保留收藏</div></div><span class="compact-meta">已就绪</span></div>
+          <div class="set-group-title">高级设置</div>
+          <div class="set-row"><div><div class="set-name">自定义资讯源与协议信息</div><div class="set-sub">默认官方静态源 · 端侧零密钥架构</div></div><span class="sec-chevron">${icon("chevron")}</span></div>`;
+        return { topChrome, body, showBottomNav: true };
+      }
+
+      function render() {
+        document.body.classList.toggle("preview-dark", state.theme === "dark");
+        let view;
+        if (state.tab === "today") view = renderTodayView();
+        else if (state.tab === "detail") view = renderDetailView();
+        else if (state.tab === "archive") view = renderArchiveView();
+        else if (state.tab === "bookmarks") view = renderBookmarksView();
+        else view = renderSettingsView();
+
+        const navHtml = view.showBottomNav ? `<div class="bottom-nav-wrap">
+          <nav class="bottom-nav">
+            <button class="nav-item ${state.tab === "today" ? "active" : ""}" data-nav="today">
+              <span class="nav-icon-pill">${icon("today", state.tab === "today")}</span><span>今日</span>
+            </button>
+            <button class="nav-item ${state.tab === "archive" ? "active" : ""}" data-nav="archive">
+              <span class="nav-icon-pill">${icon("archive")}</span><span>归档</span>
+            </button>
+            <button class="nav-item ${state.tab === "bookmarks" ? "active" : ""}" data-nav="bookmarks">
+              <span class="nav-icon-pill">${icon("bookmark", state.tab === "bookmarks")}</span><span>收藏</span>
+            </button>
+            <button class="nav-item ${state.tab === "settings" ? "active" : ""}" data-nav="settings">
+              <span class="nav-icon-pill">${icon("settings")}</span><span>设置</span>
+            </button>
+          </nav>
+          <div class="gesture-bar"></div>
+        </div>` : "";
+
+        document.getElementById("stage").innerHTML = `
+          <div class="phone-frame theme-${state.theme} ${state.width <= 360 ? "small-screen" : ""}" style="--font-scale:${state.fontScale}">
+            <div class="status-bar">
+              <span>08:30</span>
+              <div class="status-right"><span>5G</span><span>100%</span></div>
+            </div>
+            ${view.topChrome}
+            <div class="scroll-body">${view.body}</div>
+            ${navHtml}
+          </div>`;
+
+        document.querySelectorAll("#themeGroup .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.theme === state.theme));
+        document.querySelectorAll("#widthGroup .pill-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.width) === state.width));
+        document.querySelectorAll("#scaleGroup .pill-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.scale) === state.fontScale));
+      }
+
+      document.getElementById("studioBar").addEventListener("click", (e) => {
+        const b = e.target.closest(".pill-btn");
+        if (!b) return;
+        if (b.dataset.theme) state.theme = b.dataset.theme;
+        if (b.dataset.width) state.width = Number(b.dataset.width);
+        if (b.dataset.scale) state.fontScale = Number(b.dataset.scale);
+        render();
+      });
+
+      document.getElementById("stage").addEventListener("click", (e) => {
+        const bm = e.target.closest("[data-bm]");
+        if (bm) { e.stopPropagation(); const id = bm.dataset.bm; state.bookmarkedIds.has(id) ? state.bookmarkedIds.delete(id) : state.bookmarkedIds.add(id); render(); return; }
+        const cat = e.target.closest("[data-cat]");
+        if (cat) { state.selectedCat = cat.dataset.cat; render(); return; }
+        const nav = e.target.closest("[data-nav]");
+        if (nav) { state.tab = nav.dataset.nav; render(); return; }
+        const open = e.target.closest("[data-open]");
+        if (open) { state.detailId = open.dataset.open; state.readIds.add(open.dataset.open); state.tab = "detail"; render(); return; }
+        const act = e.target.closest("[data-act]");
+        if (act) {
+          if (act.dataset.act === "toggle-sort") state.sortBy = state.sortBy === "importance" ? "time" : "importance";
+          else if (act.dataset.act === "back-today") state.tab = "today";
+          else if (act.dataset.act === "toggle-theme") state.theme = state.theme === "light" ? "dark" : "light";
+          else if (act.dataset.act === "toggle-scale") state.fontScale = state.fontScale === 1 ? 1.15 : 1;
+          render();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

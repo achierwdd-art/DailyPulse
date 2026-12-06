@@ -1,103 +1,85 @@
 # DailyPulse 项目交接日志（HANDOFF.md）
 
-本文档记录项目当前阶段状态、实测环境版本、数据库与缓存架构、真实测试结果及下一阶段待办，供不同 AI Agent 与开发者无缝接手。
+本文档记录项目当前阶段状态、实测环境与构建命令、数据库与缓存架构、V3 视觉定稿，以及下一阶段（3C.2）详细实施与验收标准，供新会话 / 新 Agent 无缝接手。
 
 ---
 
 ## 1. 当前项目状态
 
 - **已完成阶段**：
-  - **阶段 0**：Git 仓库初始化、Schema v1 数据契约、项目文档与交接体系
-  - **阶段 1**：Python 云端流水线、`gemini-3.5-flash-lite` 默认模型、503/429/超时有限重试、跨媒体同事件去重、结构化运行统计及 12 条原文事实核验
-  - **阶段 2**：原生轻量网页阅读器（`web/`）、GitHub Actions 官方 Pages Artifact 双 Job 部署工作流、CI 检查工作流及线上 `schedule` 定时多日归档共存验收通过
-  - **阶段 3A**（已推送远端 `c80a863`，`DailyPulse CI` 通过）：`android/` 工程与完整 Gradle 8.11.1 Wrapper 初始化、Schema v1 基础 DTO、OkHttp、最简 MVVM 及 Material 3 深浅色阅读器
-  - **阶段 3B（全部验收完成）**：Room 数据库（4 张核心表 + 显式 Schema JSON 导出、禁用默认破坏性迁移）、Offline-First SSOT 架构（Room `Flow` + `StateFlow`）、按数据源与完整资源 URL 隔离的 ETag / `If-None-Match` / HTTP 304 条件请求与无缓存回退、`manifest.content_sha256` 比对与数据完整性校验、Room 事务原子写入、独立用户状态表（收藏/已读持久化）、`months.json` + 月度归档按需下载与历史日期切换、离线提示，以及单元测试 + Room 仪器测试 + 模拟器断网强杀重启验收通过
-- **当前暂停点**：**阶段 3B 全部结项停止**，等待用户指令启动阶段 3C（四栏底部导航、6 大主/关联分类筛选、实时搜索、新闻详情、AI 简评独立展示与可配置数据源）。
-- **远端仓库与代码基线**：
-  - GitHub 仓库：`https://github.com/achierwdd-art/DailyPulse`
-  - 分支结构：`main`（源码与工作流）+ `gh-pages`（每日历史归档持久化存储）
-- **已上线默认数据源 Base URL**：
-  - 静态 JSON 根目录：`https://achierwdd-art.github.io/DailyPulse/v1/`
+  - **阶段 0 / 1 / 2**：Python 云端流水线、Schema v1 静态 JSON 契约、原生网页版阅读器、GitHub Actions 官方 Pages 部署与定时多日归档均已上线稳定运行（线上现已自动累积 `2026-12-06`、`2026-12-05`、`2026-12-04` 多期归档）。
+  - **阶段 3A**（已推送 `c80a863`，`DailyPulse CI` 通过）：`android/` 工程、Gradle `8.11.1` Wrapper、Version Catalog、Schema v1 基础 DTO、OkHttp 与最简 MVVM 阅读器。
+  - **阶段 3B**（已推送 `d766f8e`，`DailyPulse CI` run `47640015695` 通过）：Room 四表（`editions`、`articles`、`user_article_states`、`http_cache_meta`）与 Schema 导出（`android/app/schemas/.../1.json`，禁用默认破坏性迁移）、Offline-First SSOT（Room `Flow` + `StateFlow`）、按数据源与完整资源 URL 隔离的 ETag / `If-None-Match` / HTTP 304 条件请求与无缓存回退、`manifest.content_sha256` 比对与原始字节 SHA-256 校验、Room 事务原子写入、独立收藏/已读状态持久化、历史归档按需加载，并通过 JVM 单测 10/10 + Room SQLite 仪器测试 3/3 + 模拟器飞行模式强杀进程重启验收。
+  - **阶段 3C.1（设计迭代完成定稿）**：完成 UI/UX 三轮迭代并最终确立 **V3 Modern Editorial Tech** 视觉方向，输出完整设计规范 [`docs/UI_DESIGN.md`](UI_DESIGN.md)、基于真实 `2026-12-06` 数据的可交互原型 [`docs/ui-prototype/index.html`](ui-prototype/index.html) 及 2x 高分辨率独立首页浅/深色预览图 [`docs/ui-prototype/previews/`](ui-prototype/previews/)，并完成 `user_article_states` 跨数据源共享语义审计。
+- **当前暂停点**：**阶段 3C.1 全部结项并已推送至 `origin/main`**，准备在新会话中启动 **阶段 3C.2（Jetpack Compose 正式界面实现及功能完善）**。
+- **已上线默认数据源 Base URL**：`https://achierwdd-art.github.io/DailyPulse/v1/`
 
 ---
 
-## 2. 已核实的运行环境与依赖版本（实测记录）
+## 2. Android 构建环境、Gradle Wrapper 与模拟器操作手册
 
-| 组件 | 实测版本 / 配置 | 核实方式 |
-| :--- | :--- | :--- |
-| Python | `3.12.0` (Windows) | `python --version` |
-| `google-genai` / `feedparser` / `pydantic` / `httpx` | `3.6.1` / `6.0.14` / `2.14.4` / `0.28.1` | 虚拟环境核实 |
-| Android 构建 JDK（会话隔离） | Temurin OpenJDK `21.0.13.1+2` LTS（系统全局 JDK 24 未修改） | 隔离目录调用，Git 仓库零硬编码路径 |
-| Gradle Wrapper / AGP | Gradle `8.11.1` / AGP `8.7.3`（`compileSdk 35`, `minSdk 26`, `targetSdk 35`） | `gradlew` 构建验证 |
-| Kotlin / KSP / Compose BOM | Kotlin `2.0.21` / KSP `2.0.21-1.0.28` / Compose BOM `2024.12.01` | 官方稳定兼容矩阵 |
-| Room / OkHttp / Serialization | Room `2.6.1` / OkHttp `4.12.0` / `kotlinx-serialization-json` `1.7.3` | 单测 + 模拟器仪器测试通过 |
+> **严禁污染规则**：不修改系统全局 JDK 24；严禁在任何受 Git 跟踪的文件中硬编码本机 JDK 或 Android SDK 绝对路径。
 
----
+| 组件 | 已验证版本 / 配置方式 |
+| :--- | :--- |
+| Gradle Wrapper | `8.11.1`（已提交完整 `android/gradlew`、`android/gradlew.bat`、`android/gradle/wrapper/gradle-wrapper.jar`） |
+| AGP / Kotlin / KSP | AGP `8.7.3` / Kotlin `2.0.21` / KSP `2.0.21-1.0.28`（`compileSdk 35`, `minSdk 26`, `targetSdk 35`） |
+| Compose BOM / Room / OkHttp | Compose BOM `2024.12.01` / Room `2.6.1` / OkHttp `4.12.0` / `kotlinx-serialization-json` `1.7.3` |
+| 构建用 JDK 21（会话隔离） | 使用用户缓存目录下的便携版 Temurin OpenJDK 21 LTS（`$env:USERPROFILE\.gradle\jdks\<jdk-21目录>`），仅在构建终端临时设置 `$env:JAVA_HOME`，不改动系统全局 JDK 24 |
+| Android SDK | 本地通过已被 `.gitignore` 忽略的 `android/local.properties`（`sdk.dir=...`）或 `ANDROID_HOME` 指定，已安装 `platforms;android-35`、`build-tools;35.0.0`、`platform-tools`、`cmdline-tools;latest`、`emulator` 与 `system-images;android-35;default;x86_64` |
+| 虚拟设备（AVD） | `dailypulse_api35`（Pixel 7 配置，Android 15 x86_64，本机 WHPX 硬件加速可用） |
 
-## 3. 阶段 3B 数据库结构与缓存策略
+### 常用构建与模拟器命令（Windows PowerShell）
+```powershell
+# 1. 在当前会话指定便携 JDK 21 并执行单测与打包
+$env:JAVA_HOME = (Get-ChildItem "$env:USERPROFILE\.gradle\jdks" -Directory | Select-Object -First 1 -ExpandProperty FullName)
+Set-Location android
+.\gradlew.bat testDebugUnitTest assembleDebug
 
-### 3.1 Room 数据库表结构（Schema v1，导出路径 `android/app/schemas/.../1.json`）
-- **`editions` (`EditionEntity`)**：复合主键 `(source_key, edition_id)`，索引 `(source_key, date)` 与 `(source_key, cached_at_epoch_ms)`；通过 `is_full_content_loaded` 区分“月度归档占位记录”与“完整下载期刊”，月度索引同步绝不降级已完整缓存的期刊。
-- **`articles` (`ArticleEntity`)**：复合主键 `(source_key, edition_id, article_id)`，外键关联 `editions(source_key, edition_id)`（`ON DELETE CASCADE`），索引 `(source_key, edition_id, position)` 与 `(article_id)`。
-- **`user_article_states` (`UserArticleStateEntity`)**：独立主键 `article_id`，索引 `(is_bookmarked, bookmarked_at_epoch_ms)`，**不与 `articles` 建立级联删除外键**；云端内容刷新、重建文章表或跨期同步绝不覆盖用户的 `is_read`、`read_at_epoch_ms`、`is_bookmarked` 与 `bookmarked_at_epoch_ms`。
-- **`http_cache_meta` (`HttpCacheMetaEntity`)**：复合主键 `(source_key, resource_url)`，严格按数据源和完整资源 URL 双重隔离保存 `etag`、`last_modified`、`content_sha256`、`edition_id`。
-- **升级策略**：`DailyPulseDatabase.create()` 禁用 `fallbackToDestructiveMigration()`，后续变更必须显式编写 `Migration` 并配合导出 Schema 校验。
+# 2. 启动模拟器（在 Windows 代理环境中须以守护进程/独立窗口模式运行，避免命令退出时回收进程树）
+# 若本机同时连接了个人真机与模拟器，务必用 ANDROID_SERIAL / -s 精确锁定模拟器！
+emulator -avd dailypulse_api35 -no-boot-anim -no-audio
+$env:ANDROID_SERIAL = "emulator-5554"
+.\gradlew.bat connectedDebugAndroidTest
 
-### 3.2 条件请求、完整性校验与 Offline-First 策略
-1. **SSOT**：Room 为客户端唯一可信数据源，UI 通过 `Flow` -> `StateFlow` 实时响应数据变更；冷启动优先展示本地缓存，无需等待网络。
-2. **安全 304 条件请求**：仅当对应 `editionId` 在 Room 中真实存在且 `is_full_content_loaded = 1` 且文章数 > 0 时才携带 `If-None-Match` / `If-Modified-Since`；若本地缓存缺失或无效，或收到 304 后校验缓存无效，强制降级发起无条件请求拉取完整 HTTP 200 正文。
-3. **SHA-256 与完整性门禁**：先比对 `manifest.content_sha256`（一致且本地有效时短路跳过正文下载）；下载正文后对原始 UTF-8 字节流计算 SHA-256 校验（与云端 `publisher.py` 逐字节对齐）并检查 `schema_version`、非空文章与必填字段，任何校验失败、网络异常或事务异常均拒绝覆盖且保留旧缓存。
-4. **原子写入**：通过 `database.withTransaction` 原子写入 `editions`、`articles` 与 `http_cache_meta`，中途失败自动回滚。
-
----
-
-## 4. 真实测试执行记录
-
-### 4.1 Python 流水线与云端 CI 回归验证（已执行，全部通过）
-- 阶段 3A 推送 `c80a863` 后，GitHub Actions `DailyPulse CI`（run `47534181115`）状态 `completed / success`，线上 GitHub Pages `manifest.json` 与 `latest.json` 均返回 `HTTP 200`。
-- 本地 `pipeline\.venv\Scripts\python.exe -m pytest -v pipeline/tests`：**22 passed**。
-
-### 4.2 阶段 3B Android JVM 单元测试（已执行，10/10 全部通过）
-- **命令**：`Set-Location android; .\gradlew.bat testDebugUnitTest assembleDebug --console=plain`
-- **结果**：`Phase3AUnitTests`（6/6）+ `Phase3BUnitTests`（4/4）= **10/10 passed**，覆盖：
-  - Schema v1 真实 `sample-data/v1/` 反序列化与未知字段容错；
-  - HTTP 200/304 条件请求、无本地缓存时拒绝采信 304 自动回退无条件请求；
-  - `sourceKey` + `resourceUrl` 双重隔离缓存元数据；
-  - `manifest.content_sha256` 不匹配、损坏 JSON、数据库事务失败时保留旧缓存；
-  - 重复同步保留收藏与已读状态、`months.json` + 月度归档按需拉取与历史日期切换。
-
-### 4.3 Room SQLite 仪器测试（已执行，3/3 全部通过）
-- **命令**：`$env:ANDROID_SERIAL = "emulator-5554"; Set-Location android; .\gradlew.bat connectedDebugAndroidTest --console=plain`
-- **目标设备**：`dailypulse_api35(AVD) - Android 15`
-- **结果**：`DailyPulseDatabaseTest` **3/3 passed**：
-  - `transactionRollbackPreservesExistingEditionAndArticles`（验证真实 SQLite 事务中途异常回滚后旧缓存完好）；
-  - `repeatedSyncPreservesUserBookmarkAndReadStateInRealSqlite`（验证多次覆盖入库完整保留 `user_article_states` 收藏/已读与时间戳）；
-  - `multiEditionCoexistenceAndArchiveStubDoesNotDowngradeFullEdition`（验证多期共存、归档占位不降级完整缓存及跨期收藏去重）。
-
-### 4.4 模拟器端到端离线与杀进程验收（已执行，全部通过）
-- **APK 产物**：`android/app/build/outputs/apk/debug/app-debug.apk`（`10,689,816` 字节，约 `10.19 MB`）。
-- **实机步骤与结果**：
-  1. 在 `emulator-5554` 上干净安装启动，联网拉取公网 `2026-12-05` 日报（24 条）及 `archive/months.json`、`archive/2026-12.json`；
-  2. 收藏 `2026-12-05` 首篇文章（顶部实时更新为 `收藏 (1)`），并点击 `2026-12-04` 芯片按需下载并切换展示 `2026-12-04` 历史日报（25 条，芯片更新为 `2026-12-04 · 已缓存`）；
-  3. 开启模拟器飞行模式并关闭 Wi-Fi/移动数据，执行 `adb shell am force-stop io.github.achierwdd.dailypulse` 强杀进程后冷启动重启；
-  4. 实机截图证实：断网冷启动秒开已缓存的 `2026-12-05` 日报（顶部显示 `离线缓存`），`2026-12-05` 与 `2026-12-04` 均标记 `已缓存`，已收藏文章实心书签完好保留，点击 `收藏 (1)` 成功离线展示收藏夹并给出温和离线提示横幅。
+# 3. 覆盖安装与启动
+adb -s emulator-5554 install -r app\build\outputs\apk\debug\app-debug.apk
+adb -s emulator-5554 shell am start -n io.github.achierwdd.dailypulse/.MainActivity
+```
 
 ---
 
-## 5. 功能验证状态矩阵
+## 3. 阶段 3B 已稳定运行的数据库与缓存架构（3C.2 严禁破坏）
 
-| 模块 / 功能点 | 状态 | 验证证据或待验证说明 |
-| :--- | :---: | :--- |
-| 云端 Python 流水线、GitHub Pages 部署与定时多日归档 | **已实际验证** | `pytest` 22/22 + 云端 `DailyPulse CI` 通过 + 线上双期归档共存 |
-| 阶段 3A：Android 工程骨架、Gradle Wrapper 与最小阅读器 | **已实际验证** | 已推送 `c80a863`，单测与模拟器验证通过 |
-| 阶段 3B：Room 四表、Schema 导出、ETag/304、SHA-256、历史归档与离线收藏持久化 | **已实际验证** | JVM 单测 10/10 + Room 仪器测试 3/3 + 模拟器飞行模式强杀重启截图验证通过 |
-| 阶段 3C：四栏底部导航（今日/归档/收藏/设置）、主/关联分类筛选、实时搜索、详情页、AI 简评独立区与数据源配置 | **待开发验证** | 下一阶段（3C）实施目标 |
-| 阶段 4：WorkManager 后台同步、自动更新与系统通知 | **待开发验证** | 阶段 3C 验收通过后进入阶段 4 |
+- **Room 数据库（Schema v1，导出文件 `android/app/schemas/.../1.json`）**：
+  - `editions`：复合主键 `(source_key, edition_id)`，含 `is_full_content_loaded`；
+  - `articles`：复合主键 `(source_key, edition_id, article_id)` + `CASCADE` 外键关联 `editions`；
+  - `user_article_states`：独立主键 `article_id`（跨数据源共享，无级联删除外键，云端刷新绝不覆盖收藏/已读）；
+  - `http_cache_meta`：复合主键 `(source_key, resource_url)`（按数据源和完整 URL 双重隔离 ETag/Last-Modified）。
+- **已验证测试基线**：
+  - Python 流水线：`pytest` **22/22 passed**；
+  - Android JVM 单元测试：`Phase3AUnitTests`（6）+ `Phase3BUnitTests`（4）= **10/10 passed**；
+  - Android Room 仪器测试（`emulator-5554`）：`DailyPulseDatabaseTest` **3/3 passed**；
+  - 模拟器端到端：联网加载 → 收藏 → 历史切换 → 飞行模式断网 + `am force-stop` 强杀重启离线阅读与收藏持久化均已实测通过。
 
 ---
 
-## 6. 已知遗留问题与阶段 3C 交接要点
+## 4. 阶段 3C.2 详细实施要求与验收标准（下一会话执行）
 
-1. **阶段 3B 刻意保留的极简 UI 范围**：当前在单页顶部以横向芯片条提供历史日期切换与收藏筛选，未引入底部导航、6 大分类筛选、关键词搜索、独立详情页与 `ai_insight` 视觉独立区块，以及 DataStore 自定义数据源设置页——这些均按计划留待 **阶段 3C** 实施。
-2. **多月归档懒加载扩展**：当前 `syncArchiveIndex(maxMonths = 3)` 默认自动同步最近 3 个月的归档索引；阶段 3C 构建独立“归档”页面时，可基于同一套 `months.json` 与 `archive/{YYYY-MM}.json` 机制扩展按月点击懒加载更早月份。
-3. **本机既有 SDK 目录提示**：若本地 SDK 目录包含带后缀的历史平台目录，Gradle 会打印无害的 `inconsistent location` 警告，不影响构建与运行。
+### 4.1 实施要求（严格遵循 `docs/UI_DESIGN.md` V3 最终采用版）
+1. **依赖增量**：按需引入稳定版 `androidx.navigation:navigation-compose` 与 `androidx.datastore:datastore-preferences`（继续严禁引入 Hilt/Dagger 或多余依赖）。
+2. **视觉与主题系统**：完整落地 V3 Modern Editorial Tech 浅色（纯白 `#FFFFFF` + 低饱和蓝灰 `#EFF3FA` + 品牌蓝 `#2554C7`）与深色（柔和石墨 `#12151C` + 蓝灰层次 `#1B2230` + 雾蓝 `#7AA2F7`）色板、唯一 AI 注释辅色（暖琥珀 `#A16207` / `#D4A054`）、现代无衬线字阶及 `0.9x ~ 1.3x` 阅读字号持久化（DataStore）。
+3. **四栏底部导航与六大页面**：
+   - **今日首页（Today）**：V3 脉冲品牌 Logo + 搜索按钮、日期与同步时间辅助行、吸顶精简分类栏（支持主分类 + `related_categories` 联合匹配）、**1 条高权重头条（仅在原文存在真实量化数据时显示核心数据模块，严禁编造）+ 2 条简洁次级要闻（「你还需要知道」）+ 去重紧凑「更多资讯」列表（支持 `ArticleRanker` 重要度/时间排序）**；
+   - **新闻详情页（Detail）**：标题 → 来源时间 → 原始新闻事实摘要 → 核心要点（精炼不堆叠）→ 原文链接（Custom Tabs）→ **降权注释型 AI 行业简评（左侧 `2dp` 琥珀细线，无大色块）+ 明确免责声明“AI 生成，可能存在误差，请以原始信源为准”**；进入详情自动标记已读；
+   - **历史归档页（Archive）**：按月展示 `months.json` / `archive/{YYYY-MM}.json`，支持懒加载与离线缓存状态标识；
+   - **收藏页（Bookmarks）**：跨期离线收藏列表，并在 DAO 查询层将收藏角标计数对齐当前 `sourceKey`（零数据库 Schema 变更）；
+   - **全屏本地搜索（Search）**：基于 `SearchProvider` 接口离线检索标题、原文标题、摘要、要点、简评、来源与标签，支持关键词高亮与范围切换；
+   - **设置页（Settings）**：去开发者术语化分组（阅读与外观、离线存储、高级设置——自定义数据源 `base_url` 校验/切换/恢复默认与隐私说明放入高级设置，清理缓存绝不清除已收藏文章）。
+4. **全状态体验**：落地骨架加载、空数据、断网离线条、刷新失败提示与缓存超 24 小时提醒。
+5. **不越界**：不修改 Schema v1、Room 表结构与云端 Python 流水线；不提前开发阶段 4 的 WorkManager 后台同步与系统通知。
+
+### 4.2 阶段 3C.2 / 3C.3 验收标准
+1. `./gradlew testDebugUnitTest`（覆盖新增 `SearchProvider`、`ArticleRanker`、主/关联分类筛选、DataStore 设置与头条去重逻辑）、`./gradlew connectedDebugAndroidTest` 与 `./gradlew assembleDebug` 100% 通过；
+2. 模拟器与真机视觉验收（3C.3）：验证浅/深色首页、详情页（事实/AI 分区）、归档、收藏、搜索、设置与 360dp 小屏 / 大字号 / 断网强杀重启全链路，输出完整实机截图；
+3. 复跑 Python 流水线 `pytest` 确保 22/22 零回归。

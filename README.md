@@ -33,7 +33,9 @@ NewsPaper/
 │   └── ci.yml                      # 提交/PR 时的 Ubuntu Linux CI 检查
 ├── docs/
 │   ├── SCHEMA.md                   # 静态 JSON 与运行统计协议规范（Schema v1）
-│   └── HANDOFF.md                  # 阶段进度、真实测试记录、12 条事实核验与交接日志
+│   ├── UI_DESIGN.md                # 阶段 3C.1 最终确认版（V3 Modern Editorial Tech）UI/UX 设计规范
+│   ├── ui-prototype/               # V3 最终交互原型与高分辨率首页浅/深色预览图
+│   └── HANDOFF.md                  # 阶段进度、实测记录、构建环境与交接日志
 ├── web/                            # 原生 HTML/CSS/JS 轻量网页版阅读器（零框架）
 │   ├── .nojekyll
 │   ├── index.html
@@ -60,7 +62,9 @@ NewsPaper/
 - [x] **阶段 2**：原生轻量网页版阅读器、GitHub Actions 定时/手动部署（`gh-pages` 持久化 + 密钥门禁）与 CI 工作流
 - [x] **阶段 3A**：Android 工程初始化与最小可用阅读器（Gradle Wrapper、Schema v1 DTO、OkHttp、Material 3 深浅色阅读流与公网数据源实机验证）
 - [x] **阶段 3B**：Room 离线缓存、按数据源与资源 URL 隔离的 ETag 条件请求、SHA-256 校验、历史归档及收藏/已读状态持久化
-- [ ] **阶段 3C**：底部四栏导航（今日/归档/收藏/设置）、分类筛选、实时搜索、新闻详情、AI 简评独立展示与可配置数据源
+- [x] **阶段 3C.1**：UI/UX 设计规范（V3 Modern Editorial Tech 定稿）、基于真实日报的高保真原型与首页浅/深色预览图
+- [ ] **阶段 3C.2**：Jetpack Compose 正式界面实现（四栏底部导航、V3 首页、详情/归档/收藏/搜索/设置与 DataStore 配置）
+- [ ] **阶段 3C.3**：真机视觉验收、交互优化与完整回归测试
 - [ ] **阶段 4**：WorkManager 非精确窗口同步、后台条件更新与系统本地通知
 
 ---
