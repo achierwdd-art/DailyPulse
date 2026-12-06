@@ -1,8 +1,17 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "updated_at": "2026-12-05T22:39:40Z",
+  "updated_at": "2026-12-06T22:39:45Z",
   "editions": [
+    {
+      "edition_id": "2026-12-07",
+      "date": "2026-12-07",
+      "generated_at": "2026-12-06T22:39:45Z",
+      "article_count": 25,
+      "headline_preview": "OpenAI与Anthropic联合警告密码学底层数学隐患；美股交易所正式启动23/5交易模式",
+      "edition_path": "editions/2026-12/2026-12-07.json",
+      "content_sha256": "b4156d3dc9b587120d6478fabf1058037eff8c0f4d0da73d0604478714a54e04"
+    },
     {
       "edition_id": "2026-12-06",
       "date": "2026-12-06",

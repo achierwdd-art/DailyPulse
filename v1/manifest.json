@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T22:39:40Z",
+  "updated_at": "2026-12-06T22:39:45Z",
   "timezone": "Asia/Shanghai",
-  "latest_edition_id": "2026-12-06",
-  "latest_date": "2026-12-06",
+  "latest_edition_id": "2026-12-07",
+  "latest_date": "2026-12-07",
   "latest_path": "latest.json",
-  "latest_edition_path": "editions/2026-12/2026-12-06.json",
+  "latest_edition_path": "editions/2026-12/2026-12-07.json",
   "latest_archive_month": "2026-12",
   "months_index_path": "archive/months.json",
   "status_path": "status/latest_run.json",
-  "article_count": 24,
-  "headline_preview": "全球科技与宏观动态：英伟达CEO国会听证引发关注，AI Agent验证与开源大模型进展显著",
-  "content_sha256": "47210745b1e064e8678ea4765613869ce886665d64531277f25a79db82106022"
+  "article_count": 25,
+  "headline_preview": "OpenAI与Anthropic联合警告密码学底层数学隐患；美股交易所正式启动23/5交易模式",
+  "content_sha256": "b4156d3dc9b587120d6478fabf1058037eff8c0f4d0da73d0604478714a54e04"
 }
