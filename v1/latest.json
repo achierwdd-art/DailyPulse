@@ -1,725 +1,693 @@
 {
   "schema_version": 1,
-  "edition_id": "2026-12-07",
-  "date": "2026-12-07",
+  "edition_id": "2026-12-08",
+  "date": "2026-12-08",
   "timezone": "Asia/Shanghai",
-  "generated_at": "2026-12-06T22:39:45Z",
-  "headline_preview": "OpenAI与Anthropic联合警告密码学底层数学隐患；美股交易所正式启动23/5交易模式",
-  "daily_overview": "当日全球科技焦点集中在人工智能安全性、开源软硬件进展及宏观金融市场的结构性变革上。OpenAI与Anthropic联合发布安全声明，披露在测试未发布大模型时发现互联网底层密码学的数学隐患，并呼吁加速向后量子密码学过渡；在金融与交易领域，美国主要股票交易所正式启动23/5全天候延伸交易时段，加剧市场流动性竞争。此外，多项Linux内核更新与开源项目动态持续推进底层基础设施创新。",
+  "generated_at": "2026-12-07T22:54:20Z",
+  "headline_preview": "全球科技要闻速览：GitHub推出Copilot Fusion，英伟达面临财务与监管双重压力",
+  "daily_overview": "今日全球科技与宏观领域动态频繁。AI与计算领域，GitHub推出代码代理工具Copilot Fusion，Cohere发布全新Transcribe 2语音模型系列；半导体与硬件方面，Intel的PISA架构获得LLVM合并，多款新芯片架构规划披露；同时，英伟达因财务披露延迟及高管变动面临投资者诉讼与监管审查。",
   "stats": {
     "sources_attempted": 26,
     "sources_succeeded": 26,
-    "raw_fetched_count": 144,
-    "deduplicated_count": 128,
+    "raw_fetched_count": 169,
+    "deduplicated_count": 158,
     "candidates_sent_count": 65,
     "selected_count": 25,
     "llm_provider": "gemini",
     "llm_model": "gemini-3.5-flash-lite",
     "usage": {
-      "input_tokens": 9979,
-      "output_tokens": 7875,
+      "input_tokens": 11819,
+      "output_tokens": 6429,
       "thought_tokens": 0,
       "cached_tokens": 0,
-      "total_tokens": 17854
+      "total_tokens": 18248
     },
-    "estimated_cost_usd": 0.022681,
-    "duration_seconds": 27.16
+    "estimated_cost_usd": 0.019618,
+    "duration_seconds": 20.9
   },
   "categories": [
     {
       "id": "ai",
       "name": "人工智能",
-      "count": 5
+      "count": 3
     },
     {
       "id": "semiconductor",
       "name": "半导体",
-      "count": 7
+      "count": 11
     },
     {
       "id": "computing",
       "name": "计算机技术",
-      "count": 3
+      "count": 5
     },
     {
       "id": "finance",
       "name": "金融市场",
-      "count": 2
+      "count": 3
     },
     {
       "id": "geopolitics",
       "name": "国际政治",
-      "count": 4
+      "count": 3
     },
     {
       "id": "science",
       "name": "科学前沿",
-      "count": 4
+      "count": 0
     }
   ],
   "articles": [
     {
-      "id": "ef9424ed817adb68",
-      "category": "ai",
-      "related_categories": [
-        "science"
-      ],
-      "title_zh": "OpenAI与Anthropic联合发声：大模型测试意外发现互联网底层密码学数学弱点",
-      "title_original": "Quoting Joint statement from OpenAI and Anthropic",
-      "summary_zh": "OpenAI与Anthropic研究人员在测试未发布的大模型期间，各自独立发现了保护互联网的底层密码学数学弱点。声明指出，这些漏洞源于底层数学原理且长期存在，并非由NIST后量子标准引起，对公众亦无即刻威胁。两家机构强烈呼吁政府与行业加快向基于不同数学原理的后量子密码学过渡。该发现与Anthropic近期关于格密码学的论文无关。",
-      "key_points": [
-        "OpenAI与Anthropic在测试未发布模型时发现底层密码学数学弱点。",
-        "漏洞不涉及NIST后量子标准，对公众暂无即刻威胁。",
-        "两家机构呼吁加速向后量子密码学过渡。"
-      ],
-      "ai_insight": "大模型在深度研发与前沿测试中展现出意料之外的跨领域漏洞挖掘能力，从侧面反映出其在数学推演与底层安全分析上的深层探索价值，同时也敲响了密码学体系向后量子时代演进的警钟。",
-      "source_name": "Simon Willison's Weblog",
-      "source_url": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic",
-      "published_at": "2026-12-05T18:13:53Z",
-      "importance": 5,
-      "tags": [
-        "AI安全",
-        "后量子密码",
-        "大模型",
-        "OpenAI"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "b55d1f06c47ab697",
-      "category": "geopolitics",
-      "related_categories": [],
-      "title_zh": "以色列反对派领导人加迪·艾森科特获得足够支持，正筹建联合政府准备出任总理",
-      "title_original": "Gadi Eisenkot set to become Israel's next prime minister: Here's what to know",
-      "summary_zh": "以色列反对派领导人加迪·艾森科特（Gadi Eisenkot）已成功获得组建联合政府所需的足够政治支持，这为其在接下来的Knesset（议会）投票中胜出并成为以色列第15任总理铺平了道路。",
-      "key_points": [
-        "以色列反对派领袖加迪·艾森科特已获得组阁所需支持。",
-        "下一步将面临议会Knesset的正式信任投票。",
-        "有望出任以色列第15任总理并调整内阁格局。"
-      ],
-      "ai_insight": "中东核心政坛的权力更迭直接牵动地区地缘政治格局与安全走向，对全球宏观经济及能源市场具有显著溢出效应。",
-      "source_name": "NPR World",
-      "source_url": "https://npr.org/2026/12/06/nx-s1-6064107/israel-new-prime-minister-eisenkot",
-      "published_at": "2026-12-06T20:46:57Z",
-      "importance": 4,
-      "tags": [
-        "国际政治",
-        "以色列",
-        "中东局势",
-        "政府组阁"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "f4d25028a531e0d2",
-      "category": "science",
-      "related_categories": [
-        "semiconductor"
-      ],
-      "title_zh": "马克斯·普朗克研究所实现镍基水裂解电极活性表层形成的实时原位观测",
-      "title_original": "How nickel water‑splitting electrodes work: Active layers seen in real time",
-      "summary_zh": "马克斯·普朗克学会弗里茨·哈伯研究所界面科学部的研究人员，近期在镍基电极进行电解水析氧反应的过程中进行了实时观测。研究团队成功识别出在电极激活阶段形成、并在氧气生成过程中稳定存在的具体表面活性层结构。",
-      "key_points": [
-        "研究人员实时观测了镍基水裂解电极在运行中的状态。",
-        "明确了激活及产氧阶段具体表面活性层的微观形成机制。",
-        "深化了对电催化材料表面演变过程的科学认知。"
-      ],
-      "ai_insight": "通过原位表征手段实时揭示催化剂表面的动态演化规律，为设计高效低成本制氢催化材料提供了关键的原子级实验依据。",
-      "source_name": "Phys.org",
-      "source_url": "https://phys.org/news/2026-12-nickel-watersplitting-electrodes-layers-real.html",
-      "published_at": "2026-12-06T20:00:02Z",
-      "importance": 4,
-      "tags": [
-        "科学前沿",
-        "催化材料",
-        "新能源",
-        "物理化学"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "94041eb407390ee5",
-      "category": "geopolitics",
-      "related_categories": [],
-      "title_zh": "沙特阿拉伯首都利雅得高层建筑遭胡塞武装无人机/导弹袭击，中东冲突持续外溢",
-      "title_original": "A skyscraper in Saudi Arabia's capital is hit in attack claimed by Iran-backed Houthis",
-      "summary_zh": "沙特阿拉伯首都利雅得的一座标志性摩天大楼周日遭到来自邻国也门、受伊朗支持的胡塞武装发起的袭击并被击中。这是该地区近期新一轮冲突爆发以来，胡塞武装针对沙特腹地发动的又一次高调军事打击。",
-      "key_points": [
-        "沙特首都利雅得的一座摩天大楼周日遭袭击受损。",
-        "袭击由基地位于也门的伊朗支持胡塞武装认领。",
-        "标志着地区武装冲突向海湾腹地进一步外溢扩散。"
-      ],
-      "ai_insight": "海湾核心国家的关键基础设施遭受直接军事袭击，加剧了全球能源供应链的安全焦虑及地缘政治溢价。",
-      "source_name": "NPR World",
-      "source_url": "https://npr.org/2026/12/06/g-s1-157736/skyscraper-saudi-arabia-capital-iran-backed-houthis",
-      "published_at": "2026-12-06T17:13:38Z",
-      "importance": 4,
-      "tags": [
-        "国际政治",
-        "中东冲突",
-        "沙特阿拉伯",
-        "能源安全"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "d41c1bffcfa1219b",
-      "category": "ai",
-      "related_categories": [
-        "computing"
-      ],
-      "title_zh": "超轻量多模态模型Mirage发布：集成VLM、OCR与检测分割功能，体积仅22 MB",
-      "title_original": "Mirage: VLM and OCR and Detection and Segment and Decide in 22 MB",
-      "summary_zh": "开源社区近期推出了名为Mirage的超轻量级视觉多模态模型，该模型在仅有22 MB的极小体积内，集成了视觉语言模型（VLM）、光学字符识别（OCR）、目标检测与图像分割等多项核心AI感知决策能力。",
-      "key_points": [
-        "Mirage模型将VLM、OCR、检测与分割功能高度集成。",
-        "模型体积经过极致压缩，仅为22 MB大小。",
-        "适应边缘设备和极端轻量化多模态AI应用场景。"
-      ],
-      "ai_insight": "端侧多模态模型向数十兆级别压缩的突破，为微型物联网设备和资源受限环境下的本地视觉理解提供了强有力的架构基础。",
-      "source_name": "Hacker News",
-      "source_url": "https://cactuscompute.com/blog/mirage",
-      "published_at": "2026-12-06T16:35:19Z",
-      "importance": 4,
-      "tags": [
-        "多模态模型",
-        "VLM",
-        "边缘AI",
-        "轻量化模型"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "9fbe247fc508a278",
-      "category": "semiconductor",
-      "related_categories": [
-        "geopolitics"
-      ],
-      "title_zh": "调查显示：尽管存在出口制裁，仍有超300家公司向俄罗斯转运价值1.08亿美元英伟达GPU",
-      "title_original": "At least 300 companies routed $108 million in Nvidia GPUs to Russia despite sanctions",
-      "summary_zh": "最新调查表明，尽管受到相关国际制裁，已有超过300家公司将英伟达芯片出口转运至俄罗斯境内。不过报道指出，绝大多数涉事企业仅进行过单次出口行为，反映出高端AI芯片供应链合规监管在多地转口贸易中依然面临漏洞。",
-      "key_points": [
-        "超过300家公司向俄罗斯转运价值1.08亿美元的英伟达GPU。",
-        "多数涉事企业仅发生过单次出口行为。",
-        "暴露了当前高端半导体供应链合规审查的监管难点。"
-      ],
-      "ai_insight": "高端AI芯片的全球流向依然受到地缘政治复杂博弈的深刻影响，转口贸易和供应链合规管理将持续成为各国立法及执法机构的监管焦点。",
-      "source_name": "Tom's Hardware",
-      "source_url": "https://tomshardware.com/tech-industry/policy/at-least-300-companies-routed-usd108-million-in-nvidia-gpus-to-russia-despite-sanctions-chips-later-found-in-ai-drones-and-cruise-missiles-jetson-chips-discovered-in-wreckage",
-      "published_at": "2026-12-06T16:06:54Z",
-      "importance": 4,
-      "tags": [
-        "半导体供应链",
-        "英伟达",
-        "芯片出口管制",
-        "地缘政治"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "a76d8a453f50d388",
-      "category": "ai",
-      "related_categories": [
-        "computing"
-      ],
-      "title_zh": "Databricks AI团队引入“Try Again”评估机制：强化编码Agent的自我检查与迭代能力",
-      "title_original": "Try again, please: Why coding agents should go back and check their work.",
-      "summary_zh": "Databricks AI研究团队指出，开发人员在实际应用中经常要求大模型代理修订其工作，因此评估代理如何整合反馈并修复自身错误至关重要。为此，该公司引入了“Try Again”编码基准评估方法，旨在专项测量代码编写类AI代理的自我纠错、反思与迭代性能。",
-      "key_points": [
-        "Databricks引入“Try Again”评估方法以测试编码Agent的表现。",
-        "重点考察AI代理整合反馈、重新审视方法及修复自身错误的能力。",
-        "反映出大模型从单次生成向多步迭代纠错演进的趋势。"
-      ],
-      "ai_insight": "代码生成类Agent正从单轮次输出向多轮次带有反思和自我测试的自主循环转变，“Try Again”等评估维度的确立有助于衡量AI工程化落地的鲁棒性。",
-      "source_name": "The New Stack",
-      "source_url": "https://thenewstack.io/coding-agents-try-again",
-      "published_at": "2026-12-06T16:00:00Z",
-      "importance": 4,
-      "tags": [
-        "AI Agent",
-        "大模型评估",
-        "代码生成",
-        "AI Infra"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "a79beb8639621da7",
-      "category": "finance",
-      "related_categories": [
-        "computing"
-      ],
-      "title_zh": "美国主要股票交易所正式启动23/5交易模式，夜间盘交易常态化加剧流动性竞争",
-      "title_original": "U.S. stock exchanges begin 23/5 trading, moving ever closer to continuous equity market",
-      "summary_zh": "纳斯达克与纽交所ARCA于周日美东时间晚上9点正式启动23/5交易模式，通过新增夜间交易所时段来回应不断加剧的市场流动性争夺。此举标志着美国股票市场朝着连续交易模式迈出了实质性的一步，吸引机构与散户参与全球化夜间时段的高频互动。",
-      "key_points": [
-        "纳斯达克与纽交所ARCA于周日美东时间晚9点启动23/5交易。",
-        "新增夜间交易所时段以争夺市场流动性。",
-        "美国股市向连续交易演进迈出关键一步。"
-      ],
-      "ai_insight": "交易所延长交易时间的系统性变革对底层交易基础设施、清算结算系统以及低延迟计算架构提出了更高的可用性与吞吐量挑战。",
-      "source_name": "CNBC Technology",
-      "source_url": "https://cnbc.com/2026/12/06/nasdaq-nyse-arca-23-5-trading.html",
-      "published_at": "2026-12-06T14:19:33Z",
-      "importance": 4,
-      "tags": [
-        "金融市场",
-        "美股交易",
-        "流动性",
-        "金融科技"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "4592ff3c1de6f1f3",
-      "category": "geopolitics",
-      "related_categories": [],
-      "title_zh": "卡塔尔首相强调中东安全必须立足本地区，恢复巴勒斯坦人权利是实现正常化的关键",
-      "title_original": "Qatar PM says Middle East security must come from within the region",
-      "summary_zh": "卡塔尔首相谢赫·穆罕默德表示，中东地区的安全保障必须主要依靠本地区力量来实现。他同时重申，彻底恢复巴勒斯坦人民的合法权利，是实现地区长久稳定以及与以色列开展正常化外交的核心前提。",
-      "key_points": [
-        "卡塔尔首相指出中东安全应由本地区自主构建。",
-        "强调恢复巴勒斯坦人权利是地区稳定的决定性因素。",
-        "将人权解决与外交正常化进程紧密挂钩。"
-      ],
-      "ai_insight": "中东关键调解国的高层表态为地缘和平进程确立了核心关切点，对平抑区域能源供应风险具有重要宏观信号意义。",
-      "source_name": "Al Jazeera",
-      "source_url": "https://aljazeera.com/news/2026/12/6/qatar-pm-says-middle-east-security-must-come-from-within-the-region?traffic_source=rss",
-      "published_at": "2026-12-06T22:19:56Z",
-      "importance": 3,
-      "tags": [
-        "国际政治",
-        "中东局势",
-        "卡塔尔",
-        "地区安全"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "d8cf1355e6c22039",
+      "id": "f58d010746dbdb64",
       "category": "computing",
-      "related_categories": [
-        "semiconductor"
-      ],
-      "title_zh": "谷歌云在SC26大会展示托管型Lustre 10TB/s C4NX计算节点架构",
-      "title_original": "Google Cloud Managed Lustre 10TBps C4NX Node on Display at SC26",
-      "summary_zh": "在SC26超级计算大会上，谷歌云公开展示了支撑其托管型Lustre并行文件系统服务的底层节点硬件及C4NX计算实例。该系统致力于为大规模高性能计算（HPC）与AI训练集群提供高达10TB/s的极高吞吐量支撑。",
-      "key_points": [
-        "谷歌云在SC26大会展示10TB/s托管型Lustre节点。",
-        "推出高性能C4NX计算实例以匹配极端I/O需求。",
-        "服务于超大规模AI与HPC集群的数据吞吐挑战。"
-      ],
-      "ai_insight": "在万卡AI集群训练中，存储I/O瓶颈往往成为制约整体算力利用率的关键短语，超高速分布式文件系统的硬件优化至关重要。",
-      "source_name": "ServeTheHome",
-      "source_url": "https://servethehome.com/google-cloud-managed-lustre-10tbps-c4nx-node-on-display-at-sc26",
-      "published_at": "2026-12-06T22:09:03Z",
-      "importance": 3,
-      "tags": [
-        "谷歌云",
-        "HPC",
-        "分布式存储",
-        "AI Infra"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "177ed53fa6f1dda4",
-      "category": "computing",
-      "related_categories": [
-        "semiconductor"
-      ],
-      "title_zh": "Linux 7.5内核将引入USB4STREAM新耦合特性，优化多机互联高带宽传输",
-      "title_original": "Intel Further Enhancing USB4STREAM PC-To-PC Transfers With New Coupling Feature",
-      "summary_zh": "英特尔此前为Linux引入了通过USB4/Thunderbolt在主机间传输原始数据包的USB4STREAM技术。为进一步拓展应用场景，开发团队正为Linux 7.5内核准备全新的耦合特性，以优化通过USB4连接两个以上系统时的复杂拓扑与高速数据传输配置。",
-      "key_points": [
-        "Linux 7.5将引入USB4STREAM的新耦合特性。",
-        "支持多于两台系统通过USB4进行高速原生数据包互联。",
-        "扩展了Thunderbolt在集群或多机协同中的应用潜力。"
-      ],
-      "ai_insight": "通过USB4/Thunderbolt实现低延迟的多机高速互联，为分布式轻量级本地计算集群与外设直连提供了创新的硬件拓扑支持。",
-      "source_name": "Phoronix",
-      "source_url": "https://phoronix.com/news/USB4STREAM-Coupling",
-      "published_at": "2026-12-06T20:32:27Z",
-      "importance": 3,
-      "tags": [
-        "USB4",
-        "Linux内核",
-        "高带宽传输",
-        "硬件互联"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "2665fcb501f4f077",
-      "category": "finance",
-      "related_categories": [
-        "geopolitics"
-      ],
-      "title_zh": "美司法官员表示暂无证据表明黄仁勋及英伟达涉嫌犯罪，但相关调查仍在继续",
-      "title_original": "No evidence Huang, Nvidia committed a crime but investigation continues, Attorney General Todd Blanche says",
-      "summary_zh": "总检察长托德·布兰奇（Todd Blanche）表示，尽管检察官目前正在对英伟达进行相关审查与调查，但到目前为止，没有发现黄仁勋或英伟达公司存在违法犯罪行为的证据，并称赞该公司迄今表现出良好的企业公民责任。",
-      "key_points": [
-        "总检察长Todd Blanche称目前尚无证据表明黄仁勋或英伟达犯罪。",
-        "针对英伟达的各项法律与合规调查仍在持续推进中。",
-        "检方同时肯定了该芯片制造商目前的合规配合态度。"
-      ],
-      "ai_insight": "监管机构对科技巨头的反垄断与市场行为审查呈现出高度审慎的态度，任何涉及市场支配地位的调查都伴随长期的合规博弈。",
-      "source_name": "CNBC Technology",
-      "source_url": "https://cnbc.com/2026/12/06/no-evidence-huang-nvidia-committed-crime-but-probe-continues-blanche.html",
-      "published_at": "2026-12-06T20:23:06Z",
-      "importance": 3,
-      "tags": [
-        "金融市场",
-        "英伟达",
-        "反垄断",
-        "法律监管"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "c94783e421636ff3",
-      "category": "geopolitics",
-      "related_categories": [
-        "finance"
-      ],
-      "title_zh": "美国民主党参议院领袖查克·舒默宣布2028年将不再寻求连任参议员",
-      "title_original": "Democratic Senate leader Chuck Schumer will not seek re-election in 2028",
-      "summary_zh": "自1974年首次赢得公职的美国资深参议员、即将上任的参议院多数党领袖查克·舒默公开宣布，他将不会在2028年的选举中寻求连任。舒默在声明中表示，当前正是他将政治接力棒交出的时候。",
-      "key_points": [
-        "美国民主党参议员查克·舒默宣布不参加2028年连任竞选。",
-        "舒默自1974年起步入政坛，历任关键国会领导职务。",
-        "标志着美国国会参议院高层即将迎来罕见的权力交接。"
-      ],
-      "ai_insight": "美国国会核心领袖的世代交替将深刻重塑未来数年内科技立法、财政预算及宏观经济政策的走向。",
-      "source_name": "BBC World News",
-      "source_url": "https://bbc.co.uk/news/articles/c804w3w6el56o?at_campaign=rss&at_medium=RSS",
-      "published_at": "2026-12-06T18:02:44Z",
-      "importance": 3,
-      "tags": [
-        "国际政治",
-        "美国政坛",
-        "国会变动",
-        "宏观政策"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "4c0c35643bf3e0f3",
-      "category": "science",
-      "related_categories": [],
-      "title_zh": "美地质调查局与MBARI联合研究揭示卡斯卡底古陆巨型地震对海底地形的长期重塑",
-      "title_original": "How mega-earthquakes alter the seafloor in the Pacific Northwest",
-      "summary_zh": "美国地质调查局（USGS）与MBARI的研究人员合作，将基于船只的高分辨率地震成像技术与自主水下机器人的海底精细测绘相结合，揭示了北加州至不列颠哥伦比亚省卡斯卡底古陆俯冲带近期地震引起的物理变形地质迹象，对监测沿海海啸等未来地质灾害具有重要意义。",
-      "key_points": [
-        "联合研究运用船载地震成像与AUV海底测绘探测卡斯卡底俯冲带。",
-        "揭示了该地震活跃带在海底留下的近期地质形变证据。",
-        "研究成果对评估西北海岸沿线海啸等未来地质灾害至关重要。"
-      ],
-      "ai_insight": "高精度水下机器人与声学测绘技术的结合，极大地扩展了人类在深海俯冲带与地震活动历史研究中的观测分辨率。",
-      "source_name": "Phys.org",
-      "source_url": "https://phys.org/news/2026-12-mega-earthquakes-seafloor-pacific-northwest.html",
-      "published_at": "2026-12-06T18:00:02Z",
-      "importance": 3,
-      "tags": [
-        "地球科学",
-        "地震监测",
-        "海洋探测",
-        "地质灾害"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "2bafb7c5b61f4306",
-      "category": "science",
       "related_categories": [
         "ai"
       ],
-      "title_zh": "虚拟现实研究表明：人类在与鸟群进行群体运动协调时高度依赖周边视觉",
-      "title_original": "Peripheral vision allows people to coordinate with bird flocks in VR",
-      "summary_zh": "当人类与动物群体共同运动时，需要持续调整自身轨迹以实现动作同步。为了探索中心视觉与周边视觉在其中的具体贡献，研究人员借助虚拟现实（VR）实验发现，周边视觉在人类协调并融入鸟群集体运动的过程中发挥了不可或缺的作用。",
+      "title_zh": "GitHub推出Copilot Fusion：高性价比与高性能的代码代理方案",
+      "title_original": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+      "summary_zh": "GitHub推出了Copilot Fusion，这是一种能够为每轮代理编码任务自动选择最佳模型、工作流和推理强度的系统。在独立的Artificial Analysis编码代理指数中，Copilot Fusion Max排名第一，其每个任务的成本约为Claude Code配合Claude Opus 5.5（max）的三分之一。",
       "key_points": [
-        "利用虚拟现实实验探究群体运动中的人类视觉协调机制。",
-        "证实了周边视觉在同步鸟群动态运动时的核心贡献。",
-        "为跨物种群体运动行为了解提供了新的实验心理学路径。"
+        "Copilot Fusion在Artificial Analysis Coding Agent Index上排名第一。",
+        "其任务执行成本约为Claude Code配合Claude Opus 5.5的三分之一。"
       ],
-      "ai_insight": "结合VR技术的行为学实验为理解复杂生物集群的多Agent协同感知提供了定量数据，对仿生群体机器人的视觉算法设计亦有启发。",
-      "source_name": "Phys.org",
-      "source_url": "https://phys.org/news/2026-12-peripheral-vision-people-bird-flocks.html",
-      "published_at": "2026-12-06T16:40:02Z",
-      "importance": 3,
+      "ai_insight": "Copilot Fusion通过动态路由机制在 routine 任务和高难度任务间分配不同模型，有效平衡了性能与API调用成本，是工程化落地的典型创新。",
+      "source_name": "GitHub Blog",
+      "source_url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost",
+      "published_at": "2026-12-07T16:54:29Z",
+      "importance": 5,
       "tags": [
-        "认知科学",
-        "虚拟现实",
-        "行为研究",
-        "视觉感知"
+        "AI Agent",
+        "大模型",
+        "GitHub",
+        "代码生成"
       ],
       "extensions": {}
     },
     {
-      "id": "c977ac93a70863d8",
+      "id": "6a8fb3d375a1a502",
+      "category": "ai",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Cohere发布Transcribe 2语音识别模型家族，全面开源",
+      "title_original": "A web app for running live transcription through Cohere Transcribe 2",
+      "summary_zh": "Cohere发布了全新的Transcribe 2语音转文本模型家族，包含完整版与nano变体，均采用Apache 2.0开源协议。完整版模型大小为4.32GB，nano版本为933MB，两款模型在Hugging Face OpenASR排行榜上均取得了优异成绩。",
+      "key_points": [
+        "包含全尺寸与nano两个版本，均遵循Apache 2.0协议开源。",
+        "完整版容量为4.32GB，nano版为933MB。"
+      ],
+      "ai_insight": "Cohere推出高性能且开源的语音识别模型，进一步丰富了端侧与云端语音AI应用的开源生态选择。",
+      "source_name": "Simon Willison's Weblog",
+      "source_url": "https://simonwillison.net/2026/Dec/7/transcribe-2",
+      "published_at": "2026-12-07T21:46:56Z",
+      "importance": 4,
+      "tags": [
+        "开源模型",
+        "语音识别",
+        "大模型"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "9981fe14b486a071",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "LLVM开始合并英特尔GPU便携式ISA：PISA对标英伟达PTX",
+      "title_original": "LLVM Begins Merging Intel's GPU Portable ISA - PISA Is Their Answer To NVIDIA's PTX",
+      "summary_zh": "英特尔GPU软件开发者正在推进PISA（Portable ISA），作为其全新的GPU便携式指令集架构和编程模型。PISA旨在提供接近硬件底层的性能，同时保持跨不同GPU模型和系列的便携性，其定位类似于英伟达的PTX中间表示与ISA。",
+      "key_points": [
+        "PISA是英特尔推出的通用并行编程模型和便携式ISA。",
+        "LLVM编译器已开始合并相关支持，对标英伟达PTX。"
+      ],
+      "ai_insight": "英特尔通过推行PISA试图统一其异构GPU软件栈，降低开发者在不同架构间的移植成本，是其在GPU生态追赶英伟达的关键软件基础设施建设。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/LLVM-Begins-Landing-Intel-PISA",
+      "published_at": "2026-12-07T21:35:04Z",
+      "importance": 4,
+      "tags": [
+        "半导体",
+        "LLVM",
+        "GPU",
+        "指令集"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "11e42db2f9fb155f",
+      "category": "ai",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Cognition推出Devin Red Teaming，利用自治智能体群进行安全渗透测试",
+      "title_original": "Devin is no longer just a coding agent — now it hacks software, too",
+      "summary_zh": "Cognition推出了Devin Red Teaming，这是一项托管的渗透测试服务，利用自主编码智能体群在实时应用程序中查找和修复安全漏洞。该服务结合了Anthropic的Claude Mythos、Cognition的专有网络安全模型及其他前沿模型，由安全研究人员监督并生成代码修复补丁。",
+      "key_points": [
+        "使用自主智能体群进行生产环境的渗透测试与漏洞修复。",
+        "结合了Claude Mythos和Cognition专有网络安全模型。"
+      ],
+      "ai_insight": "AI代码代理从单纯的辅助开发正式迈向高风险的安全攻防与红蓝对抗领域，标志着Agent应用场景的深化。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/cognition-devin-red-teaming",
+      "published_at": "2026-12-07T21:27:59Z",
+      "importance": 4,
+      "tags": [
+        "AI Agent",
+        "网络安全",
+        "大模型"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "455fd4757d9c9e91",
+      "category": "geopolitics",
+      "related_categories": [
+        "finance"
+      ],
+      "title_zh": "英伟达因内部财务控制缺陷及财务报告延迟导致股价下跌",
+      "title_original": "Nvidia shares fall further as Huang's affair delays financial filing",
+      "summary_zh": "英伟达表示，在发现与其CEO黄仁勋个人事务相关的内部财务报告控制方面存在“重大缺陷”后，导致财务文件提交延迟。受此消息影响，公司股价进一步下跌。",
+      "key_points": [
+        "英伟达发现内部财务报告控制存在重大缺陷。",
+        "财务文件提交延迟叠加高管事务引发股价下挫。"
+      ],
+      "ai_insight": "作为AI基础设施核心供应商的治理结构风波，给资本市场对半导体巨头的估值带来了短期不确定性。",
+      "source_name": "BBC World News",
+      "source_url": "https://bbc.co.uk/news/articles/cmvg2ljp9lrdo?at_campaign=rss&at_medium=RSS",
+      "published_at": "2026-12-07T21:16:30Z",
+      "importance": 4,
+      "tags": [
+        "金融市场",
+        "半导体",
+        "公司治理"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "9591f7c1ef06f3e2",
+      "category": "geopolitics",
+      "related_categories": [
+        "finance",
+        "semiconductor"
+      ],
+      "title_zh": "美国参议员万斯表示听证会表明国会应收紧芯片出口管制",
+      "title_original": "Vance says Jensen Huang hearing shows Congress should strengthen export controls",
+      "summary_zh": "美国副总统万斯表示，针对英伟达及黄仁勋的听证会凸显出特朗普政府在半导体出口管制方面的处理方式需要引起重视，并认为国会应当进一步收紧相关出口管制政策，扩大对相关芯片企业的调查。",
+      "key_points": [
+        "万斯称国会应加强对半导体出口管制的立法控制。",
+        "相关调查正持续扩大至英伟达及高管供应链网络。"
+      ],
+      "ai_insight": "地缘政治对半导体产业的干预进一步加码，政策不确定性仍将是全球芯片巨头未来业务布局的主要制约因素。",
+      "source_name": "CNBC Technology",
+      "source_url": "https://cnbc.com/2026/12/07/vance-huang-nvidia-congress-export-controls.html",
+      "published_at": "2026-12-07T19:41:33Z",
+      "importance": 4,
+      "tags": [
+        "地缘政治",
+        "半导体",
+        "出口管制"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "755cd31530aeb7f5",
+      "category": "computing",
+      "related_categories": [
+        "geopolitics"
+      ],
+      "title_zh": "Anthropic CEO Dario Amodei承认未阅读泄漏AI法案草案并支持AI速度限制",
+      "title_original": "Anthropic’s CEO admits he never read leaked AI bill — and backs AI speed limits",
+      "summary_zh": "Anthropic首席执行官Dario Amodei在X平台上发文，承认其公司此前泄漏的联邦AI立法草案存在越权覆盖州法律的问题，并坦言自己并未亲自阅读该草案文本。同时，他确认Anthropic将支持对其提出的递归自我改进（RSI）等限制进行立法框架约束。",
+      "key_points": [
+        "Amodei承认未亲自阅读泄漏的联邦AI立法草案文本。",
+        "Anthropic支持在未来立法中对递归自我改进等风险实施监管限制。"
+      ],
+      "ai_insight": "头部AI实验室在监管政策制定上的公开表态与内部管理漏洞，反映出行业在高速扩张与合规治理之间的微妙博弈。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/amodei-frontier-ai-legislation",
+      "published_at": "2026-12-07T18:59:44Z",
+      "importance": 4,
+      "tags": [
+        "AI安全",
+        "大模型治理",
+        "政策法规"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "1d5c5e82e24766fb",
+      "category": "semiconductor",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "MiniMax称其M4模型在华为昇腾950DT上实现与英伟达GB300相当的吞吐性能",
+      "title_original": "MiniMax says its M4 model on Huawei’s Ascend 950DT matches rivals on Nvidia’s GB300 in tokens per chip",
+      "summary_zh": "MiniMax表示，其M4大模型在华为昇腾950DT芯片上运行时的每秒每芯片输出token数，达到了与运行在英伟达GB300上的竞争对手模型相当的水平，即每秒每芯片1,589个token。",
+      "key_points": [
+        "MiniMax M4模型在华为昇腾950DT上实现1,589 tokens/sec/chip。",
+        "性能表现对标英伟达GB300平台上的同类模型。"
+      ],
+      "ai_insight": "国产AI算力芯片在实际大模型推理吞吐指标上持续逼近国际先进水平，对多元化供应链建设具有重要实践意义。",
+      "source_name": "Tom's Hardware",
+      "source_url": "https://tomshardware.com/tech-industry/artificial-intelligence/huaweis-ascend-950dt-reportedly-matches-nvidia-gb300-decode-speeds-on-minimax-m4-new-chinese-ai-model-offloads-kv-cache-to-ssds-to-overcome-hbm-limits",
+      "published_at": "2026-12-07T15:00:00Z",
+      "importance": 4,
+      "tags": [
+        "半导体",
+        "国产芯片",
+        "大模型",
+        "昇腾"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "1ec3e68da7199fcc",
+      "category": "semiconductor",
+      "related_categories": [
+        "geopolitics"
+      ],
+      "title_zh": "台积电魏哲家直言不讳指出全球工具链巨头对算力短缺负有责任",
+      "title_original": "'Remember his face': TSMC leader puts CEOs of ASML, Lam Research, and Applied Materials on the spot for global compute shortage",
+      "summary_zh": "台积电领导层C.C. Wei在面对客户与关键设备制造商高管时公开表示，晶圆厂已无额外晶圆产能分配，并半开玩笑地指出在场的ASML、Lam Research和Applied Materials等工具设备商应当为全球计算能力短缺共同承担责任。",
+      "key_points": [
+        "台积电表示目前没有额外的晶圆产能来缓解短缺。",
+        "点名ASML、Lam Research和AMAT等设备商应对供应链瓶颈负责。"
+      ],
+      "ai_insight": "半导体上游设备交期与产能瓶颈依然是制约全球AI算力爆发的核心供应链隐忧。",
+      "source_name": "Tom's Hardware",
+      "source_url": "https://tomshardware.com/tech-industry/semiconductors/remember-his-face-tsmc-leader-puts-ceos-of-asml-lam-research-and-applied-materials-on-the-spot-for-global-compute-shortage-points-out-that-fab-chipmaking-tool-shortages-are-root-cause-of-maxed-out-wafer-supply",
+      "published_at": "2026-12-07T12:03:08Z",
+      "importance": 4,
+      "tags": [
+        "半导体",
+        "台积电",
+        "ASML",
+        "供应链"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "52d5d1cb2f7248df",
+      "category": "geopolitics",
+      "related_categories": [
+        "finance"
+      ],
+      "title_zh": "英伟达投资者起诉董事会，指控其重新聘用黄仁勋造成公司损失",
+      "title_original": "Nvidia investor sues board for damage caused by rehiring Huang",
+      "summary_zh": "英伟达的一名投资者已对公司董事会提起诉讼，指控董事会在压力下重新聘用黄仁勋的行为给公司造成了损害，诉讼同时指控黄仁勋隐瞒了相关关系并违反了信托责任。",
+      "key_points": [
+        "投资者就重新聘用黄仁勋一事对英伟达董事会提起诉讼。",
+        "诉讼指控相关决策及信息隐瞒违反了信托责任。"
+      ],
+      "ai_insight": "治理层面的法律诉讼正在放大英伟达的合规风险，可能对公司长期的战略走向产生潜在影响。",
+      "source_name": "Al Jazeera",
+      "source_url": "https://aljazeera.com/economy/2026/12/7/nvidia-investor-sues-board-for-damage-caused-by-rehiring-huang?traffic_source=rss",
+      "published_at": "2026-12-07T21:56:22Z",
+      "importance": 3,
+      "tags": [
+        "金融市场",
+        "公司治理",
+        "法律诉讼"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "7dd3c7309abe2280",
+      "category": "semiconductor",
+      "related_categories": [],
+      "title_zh": "英特尔Core 2000“Raptor Lake Next”桌面及移动端SKU规格遭泄露",
+      "title_original": "Intel Core 2000 'Raptor Lake Next' desktop and mobile SKU leak reveals almost identical specs to older Raptor Lake CPUs — chips said to offer affordable DDR4-compatible alternatives to Nova Lake chips",
+      "summary_zh": "曝光的英特尔Core 2000系列产品线信息显示，该系列芯片在规格上与之前的13代和14代Raptor Lake处理器高度相似，主要作为轻微升级和重新命名版本，旨在为Nova Lake芯片推出之前提供价格实惠的、兼容DDR4的替代方案。",
+      "key_points": [
+        "Intel Core 2000系列规格被指与13/14代Raptor Lake高度相似。",
+        "定位为过渡期兼容DDR4的经济型替代芯片方案。"
+      ],
+      "ai_insight": "在过渡周期内通过架构微调与旧平台兼容来维持中低端市场份额，是英特尔应对市场竞争的常规策略。",
+      "source_name": "Tom's Hardware",
+      "source_url": "https://tomshardware.com/pc-components/cpus/intel-core-2000-raptor-lake-next-desktop-and-mobile-sku-leak-reveals-almost-identical-specs-to-older-raptor-lake-cpus-chips-said-to-offer-affordable-ddr4-compatible-alternatives-to-nova-lake-chips",
+      "published_at": "2026-12-07T21:30:00Z",
+      "importance": 3,
+      "tags": [
+        "半导体",
+        "英特尔",
+        "CPU",
+        "硬件"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "d6f0d6af4abaf77d",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "MSI发布基于NVIDIA GB10的EdgeXpert MS-C931小型AI工作站",
+      "title_original": "MSI EdgeXpert MS-C931 Review: MSI’s Expert Take on GB10",
+      "summary_zh": "微星（MSI）推出了EdgeXpert MS-C931工作站评测机型。该设备基于NVIDIA GB10构建，搭载128GB内存、高性能Arm CPU、Blackwell架构GPU以及200G网络支持，定位边缘端高性能AI小型工作站。",
+      "key_points": [
+        "搭载NVIDIA GB10芯片与Blackwell架构GPU。",
+        "集成Arm CPU、128GB内存及200G网络接口。"
+      ],
+      "ai_insight": "基于Blackwell架构的边缘AI硬件正加速向小型工作站形态演进，满足本地高强度推理与数据处理需求。",
+      "source_name": "ServeTheHome",
+      "source_url": "https://servethehome.com/msi-edgexpert-ms-c931-review-msis-expert-take-on-gb10",
+      "published_at": "2026-12-07T20:33:52Z",
+      "importance": 3,
+      "tags": [
+        "半导体",
+        "硬件",
+        "Blackwell",
+        "工作站"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "9e6d194b79fd17b3",
+      "category": "finance",
+      "related_categories": [
+        "semiconductor"
+      ],
+      "title_zh": "美光科技成为华尔街多空博弈焦点，AI内存繁荣持续性受关注",
+      "title_original": "Micron has become a battleground stock. Here's what's dividing bulls and bears",
+      "summary_zh": "华尔街分析师近期发布的对立评级报告凸显了市场对美光科技（Micron）的分歧，核心争议在于由人工智能驱动的高带宽内存（HBM）及存储超级周期的持续强劲程度究竟能维持多久。",
+      "key_points": [
+        "美光科技近期面临华尔街多空观点的大幅对立。",
+        "市场焦点集中于AI驱动的存储繁荣周期可持续性。"
+      ],
+      "ai_insight": "作为AI硬件生态中不可或缺的内存供应商，美光的股价表现和业绩预期是观察全球AI资本开支景气度的风向标。",
+      "source_name": "CNBC Technology",
+      "source_url": "https://cnbc.com/investingclub/2026/12/07/micron-has-become-a-battleground-stock-whats-dividing-bulls-and-bears.html",
+      "published_at": "2026-12-07T20:05:24Z",
+      "importance": 3,
+      "tags": [
+        "金融市场",
+        "半导体",
+        "存储芯片",
+        "HBM"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "6eb3581742ab587c",
       "category": "computing",
       "related_categories": [
         "finance"
       ],
-      "title_zh": "数据平台迁移新模式：通过架构设计将回滚成本由灾难演练转化为配置变更",
-      "title_original": "The migration pattern that turns rollback into a config change, not a fire drill",
-      "summary_zh": "在大型数据平台迁移中，回滚失败的隐藏成本通常直接决定了项目的推进节奏与验证开销。行业专家指出，根本的解决之道并非盲目增加测试环节，而是重构迁移底层组件的流向，使得系统配置错误时仅需通过一次配置变更即可恢复，彻底免除高昂的周末应急和并行运行开销。",
+      "title_zh": "Elastic探讨企业AI搜索从试点走向生产时的真实运行成本",
+      "title_original": "Your AI search pilot worked. Elastic asks what it will cost to keep it running.",
+      "summary_zh": "企业在将AI搜索从测试试点推向生产环境时，除了检索质量外，必须评估底层向量数据库在扩展到数百万或数十亿向量时的基础设施成本与高并发响应性能，确保大规模商用时的经济可行性。",
       "key_points": [
-        "数据平台迁移的核心痛点在于错误回滚的高昂成本与时间代价。",
-        "过多的传统并行运行与严格验证是对高错误成本的理性但低效补偿。",
-        "应通过架构重塑让回滚操作降级为常规配置变更。"
+        "企业AI搜索落地面临从几千向量扩展到数亿向量的成本挑战。",
+        "向量数据库的生产级运行开销成为IT主管的核心决策因素。"
       ],
-      "ai_insight": "大型基础设施迁移工程的复杂性管理核心在于容错设计，降低回滚动作的熵值能成倍提升工程团队迭代与发布的敏捷度。",
+      "ai_insight": "AI Infra正在从追求功能验证转向精细化的成本效益核算，向量数据库的TCO（总体拥有成本）将成为市场竞争分水岭。",
       "source_name": "The New Stack",
-      "source_url": "https://thenewstack.io/compute-pointer-migration-rollback",
-      "published_at": "2026-12-06T16:30:00Z",
+      "source_url": "https://thenewstack.io/ai-search-production-costs",
+      "published_at": "2026-12-07T19:54:17Z",
       "importance": 3,
       "tags": [
-        "系统架构",
-        "平台工程",
-        "数据迁移",
-        "DevOps"
+        "AI Infra",
+        "向量数据库",
+        "企业软件"
       ],
       "extensions": {}
     },
     {
-      "id": "d9f74019c1b5ffd3",
-      "category": "semiconductor",
+      "id": "79cdb511bf74ba13",
+      "category": "finance",
       "related_categories": [
-        "computing"
+        "geopolitics",
+        "semiconductor"
       ],
-      "title_zh": "英特尔“Wildcat Lake R”首个Linux内核补丁曝光，瞄准2017/2027年18A-P工艺发布",
-      "title_original": "First Linux Patch Appears For Intel Wildcat Lake R",
-      "summary_zh": "Linux内核邮件列表本周出现了针对“Wildcat Lake R”的首个代码补丁。市场此前有传闻称，Wildcat Lake Refresh有望于2027年推出，搭载英特尔18A-P工艺以提供更高性能，而面向三防和严苛环境的“Panther Lake R”也在近几个月现身Linux内核。",
+      "title_zh": "分析称AMD中国区营收受审视，但其供应链风险不同于英伟达",
+      "title_original": "AMD is under scrutiny over China, but analysts say it’s not another Nvidia",
+      "summary_zh": "随着英伟达CEO黄仁勋的国会听证会使复杂的芯片供应链受到关注，AMD也面临关于其中国市场收入的质询。不过分析人士指出，AMD的整体地缘政治与供应链定位与英伟达存在显著差异。",
       "key_points": [
-        "Linux内核邮件列表释出“Wildcat Lake R”首个补丁。",
-        "Wildcat Lake Refresh传闻于2027年推出，采用Intel 18A-P工艺。",
-        "Panther Lake R等加固版型号近期也陆续进入内核支持序列。"
+        "AMD因中国市场收入及供应链受到市场审视。",
+        "分析认为其与英伟达在供应链和合规风险上面临不同环境。"
       ],
-      "ai_insight": "内核驱动代码的提前布局印证了英特尔在先进制程节点（如18A-P）上的产品线规划已进入实质性软件适配阶段。",
-      "source_name": "Phoronix",
-      "source_url": "https://phoronix.com/news/Intel-Wildcat-Lake-R-Linux",
-      "published_at": "2026-12-06T16:15:16Z",
+      "ai_insight": "美国对华半导体出口管制与供应链审查正由英伟达外溢至更广泛的芯片厂商，行业格局面临调整。",
+      "source_name": "CNBC Technology",
+      "source_url": "https://cnbc.com/2026/12/07/amd-china-export-controls-nvidia.html",
+      "published_at": "2026-12-07T19:34:51Z",
       "importance": 3,
       "tags": [
-        "Intel",
-        "半导体工艺",
-        "Linux内核",
-        "芯片研发"
+        "半导体",
+        "金融市场",
+        "芯片管制"
       ],
       "extensions": {}
     },
     {
-      "id": "25bba057b53f4908",
-      "category": "semiconductor",
+      "id": "a92c6a9221d11de9",
+      "category": "computing",
       "related_categories": [
-        "computing"
+        "semiconductor"
       ],
-      "title_zh": "Linux 7.5内核将升级沿用近30年的Zlib DEFLATE代码，同步上游最新版本",
-      "title_original": "Linux 7.5 Finally Updating Zlib DEFLATE Code From The Late 1990s",
-      "summary_zh": "Linux内核中被Btrfs、F2FS文件系统、加密API及崩溃诊断等广泛使用的in-tree Zlib DEFLATE压缩代码，长期基于1998年7月发布的Zlib 1.1.3版本。在即将到来的Linux 7.5中，该内核内部代码终于着手针对最新上游Zlib代码进行全面更新。",
+      "title_zh": "Linux 7.5内核将为IP隧道引入BIG TCP数据包支持以提升吞吐量",
+      "title_original": "BIG TCP Packets Coming To IP Tunnels In Linux 7.5 For Higher Throughput",
+      "summary_zh": "继Linux引入允许更大TSO.GRO数据包大小的BIG TCP支持并带来显著性能提升后，Linux 7.5内核将进一步把BIG TCP功能扩展到IP隧道（IP Tunnels）功能中，以提供更高的网络吞吐量。",
       "key_points": [
-        "Linux内核Zlib DEFLATE代码长期基于1998年的1.1.3版本。",
-        "Linux 7.5正式推进与上游最新Zlib代码的同步更新。",
-        "影响范围涵盖Btrfs、F2FS文件系统及系统诊断压缩。"
+        "Linux 7.5内核将为IP隧道功能引入BIG TCP支持。",
+        "旨在通过更大的数据包尺寸显著提升网络吞吐性能。"
       ],
-      "ai_insight": "基础库的长期不更新往往带来隐蔽的性能或维护瓶颈，Linux内核对基础压缩组件的现代化升级有助于进一步释放现代多核CPU的数据吞吐潜能。",
+      "ai_insight": "底层网络协议栈的持续优化对于支撑高密度、高吞吐的AI数据中心与分布式集群网络至关重要。",
       "source_name": "Phoronix",
-      "source_url": "https://phoronix.com/news/Linux-7.5-Zlib-Update",
-      "published_at": "2026-12-06T12:37:16Z",
+      "source_url": "https://phoronix.com/news/IP-Tunnels-BIG-TCP-Packets",
+      "published_at": "2026-12-07T18:52:00Z",
       "importance": 3,
       "tags": [
         "Linux内核",
-        "文件系统",
-        "Zlib",
-        "系统底层"
+        "网络协议",
+        "高吞吐量"
       ],
       "extensions": {}
     },
     {
-      "id": "896c097b9244c1c1",
-      "category": "science",
+      "id": "0e13abae1539ae50",
+      "category": "finance",
       "related_categories": [],
-      "title_zh": "古生物学家通过微型胸板化石成功鉴定出巴西石灰岩中鞭蛛家族首个已知化石",
-      "title_original": "Tiny chest plates identify a whip spider family's first known fossils",
-      "summary_zh": "保存在巴西石灰岩中的两只鞭蛛化石其抓握肢布满棘刺，但现生物种具有的钳状结构在化石中并未显现。古生物学家通过其腿部之间的一组微型胸板化石作为关键线索，成功将这些古老标本与该鞭蛛家族建立了分类学联系。",
+      "title_zh": "贝佐斯旗下蓝色起源完成首次外部融资，估值达约1400亿美元",
+      "title_original": "Bezos' Blue Origin valued at roughly $140 billion after closing first outside funding round",
+      "summary_zh": "杰夫·贝佐斯于2000年创立的太空探索公司蓝色起源（Blue Origin）在完成了其历史上首次外部融资后，估值达到了约1400亿美元。此前该公司主要依靠贝佐斯出售亚马逊股票提供资金支持。",
       "key_points": [
-        "古生物学家在巴西石灰岩中发掘并鉴定了鞭蛛化石。",
-        "化石肢体缺乏现生种的钳状棘刺结构。",
-        "通过腿部之间的微型胸板完成了关键种属分类鉴定。"
+        "蓝色起源完成公司成立以来的首次外部融资。",
+        "公司估值达到约1400亿美元。"
       ],
-      "ai_insight": "化石解剖结构细节的微观发现不断修正演化生物学树状图，突显了古生物形态学在探究节肢动物门演化史上的核心价值。",
-      "source_name": "Phys.org",
-      "source_url": "https://phys.org/news/2026-12-tiny-chest-plates-spider-family.html",
-      "published_at": "2026-12-06T12:00:01Z",
+      "ai_insight": "商业航天巨头从创始人个人输血走向市场化独立融资，标志着太空经济正逐步进入自我造血与资本成熟期。",
+      "source_name": "CNBC Technology",
+      "source_url": "https://cnbc.com/2026/12/07/blue-origin-funding-round-valuation.html",
+      "published_at": "2026-12-07T17:25:28Z",
       "importance": 3,
       "tags": [
-        "古生物学",
-        "化石发现",
-        "生物演化",
-        "科学前沿"
+        "金融市场",
+        "商业航天",
+        "蓝色起源"
       ],
       "extensions": {}
     },
     {
-      "id": "e1c424f85592d989",
+      "id": "53a5c444c0095133",
       "category": "semiconductor",
       "related_categories": [
         "computing"
       ],
-      "title_zh": "Windows迎来开源Nvidia GPU驱动移植版本，大幅解锁Linux生态下性能与锁定特性",
-      "title_original": "Windows is getting the open-source Nvidia GPU driver that unlocks huge performance gains and locked features in Linux",
-      "summary_zh": "在Linux生态下带来显著性能提升与锁定特性解锁的开源Nvidia GPU驱动，近期推出了一款专门面向桌面和游戏场景的Windows移植版本。该开源驱动的引入有望为Windows平台用户提供更多底层硬件掌控能力与自由度。",
+      "title_zh": "Linus Torvalds修复困扰多年的Ath10k无线网卡驱动Bug",
+      "title_original": "Linus Torvalds Uncovers One-Line Ath10k Linux Driver Fix After Years Of Unreliable WiFi",
+      "summary_zh": "Linux创始人Linus Torvalds在排查多年后，通过对Ath10k无线网卡驱动程序进行一行代码的修改，解决了其笔记本长期存在的WiFi连接不可靠问题。该修复已合并至Linux 7.4内核，并有望使其他采用Qualcomm Atheros QCA988x等802.11ac芯片的无线网卡受益。",
       "key_points": [
-        "Linux开源Nvidia GPU驱动推出针对桌面的Windows移植版。",
-        "旨在解锁Linux端曾实现的性能提升和硬件特性。",
-        "为桌面端和游戏用户提供开源显卡驱动新选择。"
+        "Linus Torvalds通过一行代码修复了Ath10k驱动多年不稳定的WiFi问题。",
+        "该修复已合入Linux 7.4内核，惠及多款高通无线网卡设备。"
       ],
-      "ai_insight": "开源驱动向Windows桌面的延伸反映了社区对打破GPU厂商闭源生态、优化底层图形管线性能的长期持续探索。",
-      "source_name": "Tom's Hardware",
-      "source_url": "https://tomshardware.com/pc-components/gpu-drivers/windows-is-getting-the-open-source-nvidia-gpu-driver-that-unlocks-huge-performance-gains-and-locked-features-in-linux-targets-desktop-and-gaming-use-while-unlocking-software-limitations",
-      "published_at": "2026-12-06T12:00:00Z",
+      "ai_insight": "即使在先进的内核开发中，长期的硬件兼容性顽疾往往也依赖于核心维护者的直接介入与极简的代码优化来解决。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/Ath10k-One-Line-Torvalds-Fix",
+      "published_at": "2026-12-07T16:27:25Z",
       "importance": 3,
       "tags": [
-        "GPU驱动",
+        "Linux内核",
+        "驱动程序",
+        "硬件兼容"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "8617db8dae0690ab",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "AMD发布AOCC 6.0优化编译器，针对Zen架构性能进行升级",
+      "title_original": "AMD AOCC 6.0 Compiler Performance On Ryzen AI Max vs. GCC & Clang",
+      "summary_zh": "AMD发布了AOCC 6.0作为其基于LLVM/Clang衍生的最新版本编译器，针对Zen系列CPU进行了深度优化。评测显示其在Ryzen AI Max+“Strix Halo”等Zen 5处理器平台上相比上游LLVM Clang和GCC编译器展现出差异化的性能表现。",
+      "key_points": [
+        "AMD推出针对Zen架构优化的AOCC 6.0编译器版本。",
+        "在Zen 5处理器平台上对标GCC及上游LLVM Clang编译器性能。"
+      ],
+      "ai_insight": "芯片厂商通过自研优化编译器挖掘异构硬件的极限算力，软硬协同已成为处理器性能差异化的核心支柱。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/review/amd-aocc-6-halo",
+      "published_at": "2026-12-07T14:40:53Z",
+      "importance": 3,
+      "tags": [
+        "半导体",
+        "编译器",
+        "AMD",
+        "Zen架构"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "f39f160e0a7e374c",
+      "category": "ai",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Tidal将移除平台上约2900万首疑似100%由AI生成的歌曲",
+      "title_original": "Tidal is getting rid of 29 million AI songs nobody asked for",
+      "summary_zh": "音乐流媒体平台Tidal宣布，将于12月9日起开始清除平台上所有被认为100%由AI生成的歌曲，预计将有约2900万首曲目被下架。据统计，该平台每日有约85,000首AI歌曲涌入，但其中96%从未获得过单次播放。",
+      "key_points": [
+        "Tidal将于12月9日起着手清理约2900万首AI生成歌曲。",
+        "平台数据显示日均新增85,000首AI歌曲中96%无人问津。"
+      ],
+      "ai_insight": "流媒体平台对无序泛滥的AI垃圾内容采取强力清洗措施，标志着内容分发平台开始注重构建基于质量的过滤机制。",
+      "source_name": "Ars Technica AI",
+      "source_url": "https://arstechnica.com/gadgets/2026/12/tidal-is-kicking-ai-music-off-its-streaming-service",
+      "published_at": "2026-12-07T14:27:44Z",
+      "importance": 3,
+      "tags": [
+        "生成式AI",
+        "数字版权",
+        "内容治理"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "1d24abde79bcd884",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "LLVM将Intel Arrow Lake和Panther Lake目标代码调整为Lunar Lake调度模型",
+      "title_original": "LLVM Changes Arrow Lake & Panther Lake To Using Lunar Lake Scheduling Model",
+      "summary_zh": "在LLVM编译器堆栈中，针对英特尔Arrow Lake、Panther Lake以及Wildcat Lake处理器的目标代码调度模型进行了更改，由原先的Alder Lake模型统一调整为较新的Lunar Lake调度模型。",
+      "key_points": [
+        "LLVM编译器更新了英特尔新一代处理器的代码调度模型。",
+        "Arrow Lake和Panther Lake等芯片转向Lunar Lake调度方案。"
+      ],
+      "ai_insight": "编译器调度模型的统一更新反映了英特尔在多代消费级处理器微架构演进中对核心调度逻辑的延续与优化。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/LLVM-Model-Arrow-Panther-Lake",
+      "published_at": "2026-12-07T14:00:44Z",
+      "importance": 3,
+      "tags": [
+        "LLVM",
+        "编译器",
+        "英特尔",
+        "CPU架构"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "cee4872e60770206",
+      "category": "computing",
+      "related_categories": [
+        "semiconductor"
+      ],
+      "title_zh": "QEMU开源虚拟化栈调整政策，正式允许使用AI进行代码贡献",
+      "title_original": "QEMU Now Allowing AI Contributions, Restricting Scope Of Security Disclosures",
+      "summary_zh": "作为Linux开源虚拟化技术栈核心组件的QEMU，鉴于AI/LLM技术的发展，正式修改政策允许合理的AI辅助代码贡献。同时，由于近期收到的漏洞报告激增，QEMU决定收窄安全漏洞披露的范围。",
+      "key_points": [
+        "QEMU调整政策，开始允许合理的AI辅助代码贡献。",
+        "由于漏洞报告数量过多，决定限制安全漏洞披露范围。"
+      ],
+      "ai_insight": "主流开源项目对AI生成代码的态度从全面禁令转向规范化接纳，标志着AI辅助编程工具在底层系统开发中逐渐获得官方正名。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/QEMU-AI-Changes",
+      "published_at": "2026-12-07T12:56:49Z",
+      "importance": 3,
+      "tags": [
         "开源",
-        "Nvidia",
-        "Windows"
+        "虚拟化",
+        "Linux",
+        "AI编程"
       ],
       "extensions": {}
     },
     {
-      "id": "1aa3aa1be2329ff7",
+      "id": "b17f3ad0ad5c5c1c",
+      "category": "semiconductor",
+      "related_categories": [],
+      "title_zh": "英特尔将12、13和14代Core CPU的超线程Bug标记为“无修复”",
+      "title_original": "Intel lists Hyper-Threading bug as 'No Fix' for 12th, 13th, and 14th Gen Core CPUs",
+      "summary_zh": "英特尔在其官方文档中，将影响第12代、第13代、第14代酷睿（Core）以及部分酷睿Ultra处理器的超线程（Hyper-Threading）相关erratum错误正式标记为“无修复（No Fix）”。",
+      "key_points": [
+        "英特尔对多代酷睿处理器的超线程Bug标记为“No Fix”。",
+        "受影响产品涵盖第12至14代Core及部分Core Ultra处理器。"
+      ],
+      "ai_insight": "硬件级底层设计缺陷由于架构限制无法通过微代码修复，对长期稳定运行的高性能工作站和服务器用户带来潜在考量。",
+      "source_name": "Tom's Hardware",
+      "source_url": "https://tomshardware.com/pc-components/cpus/intel-lists-hyper-threading-bug-as-no-fix-for-12th-13th-and-14th-gen-core-cpus-an-abnormal-thread-delay-can-cause-unexpected-behavior-but-a-bios-update-may-mitigate-it",
+      "published_at": "2026-12-07T12:50:00Z",
+      "importance": 3,
+      "tags": [
+        "半导体",
+        "英特尔",
+        "CPU漏洞",
+        "硬件设计"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "a848c7bf9ca51605",
       "category": "semiconductor",
       "related_categories": [
         "computing"
       ],
-      "title_zh": "Android NDK即将迎来r31版本，长期延期后终于原生支持ARM64 Linux宿主机",
-      "title_original": "Android NDK Finally Supporting ARM64 Linux Hosts",
-      "summary_zh": "Android原生开发工具包（NDK）在即将发布的r31版本中迎来了长期被延误的重要更新——在传统的x86_64宿主机基础之上，正式原生支持ARM64 Linux架构作为开发宿主机环境。",
+      "title_zh": "Linux 7.5内核将引入对AMD增强型SMT保护（ESMTP）的客机支持",
+      "title_original": "Linux 7.5 Ready With The Guest Support For AMD's Enhanced SMT Protection",
+      "summary_zh": "针对配备SEV-SNP的新一代AMD EPYC（Zen 5及以上）服务器处理器，Linux 7.5内核准备好提供对增强型SMT保护（ESMTP）的客机支持。该功能可确保CPU核心的同胞线程保持在空闲状态或执行来自同一VM的vCPU，以提升多租户安全性。",
       "key_points": [
-        "Android NDK r31版本将增加对ARM64 Linux宿主机的支持。",
-        "改变了以往长期依赖x86_64主机交叉编译的格局。",
-        "契合ARM架构工作站在开发者生态中的日益普及。"
+        "Linux 7.5将支持AMD EPYC Zen 5及以上处理器的ESMTP功能。",
+        "通过增强多租户环境下的线程隔离来提升虚拟化安全性。"
       ],
-      "ai_insight": "随着高性能ARM架构开发机和服务器的普及，开发工具链向原生ARM64全面迁移是提升本地编译效率的必然趋势。",
+      "ai_insight": "随着云端密集计算与机密计算的发展，处理器架构和操作系统在底层安全隔离上的优化成为服务器芯片竞争的重要指标。",
       "source_name": "Phoronix",
-      "source_url": "https://phoronix.com/news/Android-NDK-ARM64-Linux-Host",
-      "published_at": "2026-12-06T11:44:41Z",
+      "source_url": "https://phoronix.com/news/Linux-7.5-AMD-Guest-ESMT",
+      "published_at": "2026-12-07T11:23:23Z",
       "importance": 3,
       "tags": [
-        "Android NDK",
-        "ARM64",
-        "开发工具链",
-        "跨平台编译"
+        "Linux内核",
+        "AMD",
+        "服务器芯片",
+        "信息安全"
       ],
       "extensions": {}
     },
     {
-      "id": "947a3385bd0aac71",
-      "category": "ai",
-      "related_categories": [
-        "computing"
-      ],
-      "title_zh": "GNOME本地AI应用Moose发布1.0版本：基于GTK/libadwaita并深度集成Ollama",
-      "title_original": "GNOME-Focused Moose Local AI App Reaches v1.0",
-      "summary_zh": "作为致力于实现GNOME桌面本地AI集成的主流第三方项目之一，Moose正式发布了1.0版本。该应用采用GTK/libadwaita原生界面栈开发，并通过底层集成Ollama来承载本地大语言模型的推理与重度计算任务。",
-      "key_points": [
-        "GNOME本地AI应用Moose正式达到v1.0版本。",
-        "采用GTK/libadwaita技术栈构建现代化桌面界面。",
-        "底层依托Ollama完成本地大模型的推理调度。"
-      ],
-      "ai_insight": "随着端侧模型轻量化发展，桌面端原生UI与本地大模型运行时（如Ollama）的紧密结合正加速推动AI功能向开箱即用的操作系统标配演进。",
-      "source_name": "Phoronix",
-      "source_url": "https://phoronix.com/news/GNOME-Moose-1.0",
-      "published_at": "2026-12-06T11:05:53Z",
-      "importance": 3,
-      "tags": [
-        "本地AI",
-        "Ollama",
-        "GNOME",
-        "开源应用"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "bca1cbf98923deb0",
-      "category": "ai",
-      "related_categories": [
-        "computing"
-      ],
-      "title_zh": "Datasette发布Datasette Agent：集成SQLite图表与批注功能的AI数据分析助手",
-      "title_original": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)",
-      "summary_zh": "Datasette项目推出AI数据分析助手Datasette Agent，专注于帮助用户直接分析与探索存放在SQLite数据库中的结构化数据。该助手深度集成了Datasette Charts图表功能，支持用户通过自然语言指令生成可视化图表，并要求AI为图表间隙添加详细的文本批注以解释数据异常。",
-      "key_points": [
-        "Datasette Agent为SQLite数据库提供AI自然语言分析支持。",
-        "实现与Datasette Charts联动，支持图表生成与异常批注。",
-        "提供在线预览实例供开发者测试与交互。"
-      ],
-      "ai_insight": "将大模型Agent能力直接嵌入轻量级数据库管理工具中，极大地降低了非技术人员查询结构化数据并进行深度可视化的门槛。",
-      "source_name": "Simon Willison's Weblog",
-      "source_url": "https://simonwillison.net/2026/Dec/5/datasette-agent",
-      "published_at": "2026-12-05T23:57:34Z",
-      "importance": 3,
-      "tags": [
-        "AI Agent",
-        "SQLite",
-        "数据分析",
-        "开源工具"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "26008c0eea6063b9",
+      "id": "0cd717b44f283ff1",
       "category": "semiconductor",
       "related_categories": [
         "computing"
       ],
-      "title_zh": "开源Rust DisplayLink驱动开发者无惧法律威胁，在部分代码重构后重新上线",
-      "title_original": "Open-Source Developer Stands Up Against Synaptics Legal Threats For DisplayLink Driver",
-      "summary_zh": "今年早些时候，社区曾推出一款面向现代DisplayLink硬件、由AI辅助开发的开源逆向工程Rust驱动“Vino”，旨在为USB扩展坞提供主线内核支持。面对Synaptics发出的专利侵权法律威胁，该开源驱动在经历部分代码重构与修订后重新上线，继续挑战相关专利主张。",
+      "title_zh": "Linux将为x86_64系统引入更快的MD RAID6汇编代码优化",
+      "title_original": "Faster MD RAID6 Is On The Way For Linux x86_64 Systems",
+      "summary_zh": "一组针对Linux MD RAID6代码的小型补丁即将合入，通过重构部分手写汇编代码，为Linux x86_64平台的RAID6存储设置带来适度的性能提升。",
       "key_points": [
-        "AI辅助开发的Rust编写Vino驱动曾遭Synaptics法律威胁。",
-        "开发者在对部分代码进行红黑重构后使该驱动重新开源上线。",
-        "引发开源社区对硬件逆向工程与外设兼容性的持续探讨。"
+        "Linux MD RAID6代码将迎来一组优化补丁。",
+        "通过重构手写汇编代码提升x86_64系统的存储阵列性能。"
       ],
-      "ai_insight": "硬件厂商的封闭专利策略与开源社区通过逆向工程和Rust语言构建通用驱动的诉求之间依然存在激烈张力。",
+      "ai_insight": "底层存储模块的汇编级微调展现了开源社区对传统高性能计算与存储底座永无止境的极致优化追求。",
       "source_name": "Phoronix",
-      "source_url": "https://phoronix.com/news/Vino-Driver-Redacted-Back",
-      "published_at": "2026-12-05T20:36:28Z",
-      "importance": 3,
-      "tags": [
-        "Rust",
-        "开源驱动",
-        "硬件逆向",
-        "DisplayLink"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "3961301b20f14b44",
-      "category": "semiconductor",
-      "related_categories": [
-        "computing"
-      ],
-      "title_zh": "开源Vulkan转译层项目D7VK v2.5发布，新增Glide兼容模式模拟古董3dfx显卡",
-      "title_original": "D7VK 2.5 Adds Glide Compatibility Mode To Fake A \"3dfx Voodoo 4 4500\" For Old Games",
-      "summary_zh": "基于DXVK衍生出的开源Direct3D 7/6/5/3至Vulkan图形API转译项目D7VK发布了v2.5版本。该版本在保持对老旧图形API成熟支持的基础上，新增了Glide兼容模式，可在Linux下完美模拟古董级“3dfx Voodoo 4 4500”显卡，以提升复古游戏运行表现。",
-      "key_points": [
-        "D7VK v2.5版本正式发布，专注于Vulkan后端的早期Direct3D转译。",
-        "新增Glide兼容模式以虚拟仿真3dfx Voodoo 4 4500硬件环境。",
-        "持续优化Linux平台运行复古经典游戏的兼容性。"
-      ],
-      "ai_insight": "通过现代Vulkan图形后端对历史遗留图形API及专属硬件（如Glide/3dfx）进行高保真转译，展现了图形学社区对计算历史兼容性的极致追求。",
-      "source_name": "Phoronix",
-      "source_url": "https://phoronix.com/news/D7VK-2.5-Released",
-      "published_at": "2026-12-06T01:36:18Z",
+      "source_url": "https://phoronix.com/news/Linux-MD-RAID6-Faster-x86_64",
+      "published_at": "2026-12-07T13:20:00Z",
       "importance": 2,
       "tags": [
-        "Vulkan",
-        "图形转译",
-        "Linux游戏",
-        "开源"
+        "Linux内核",
+        "存储技术",
+        "汇编优化"
       ],
       "extensions": {}
     }

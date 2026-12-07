@@ -1,8 +1,17 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "updated_at": "2026-12-06T22:39:45Z",
+  "updated_at": "2026-12-07T22:54:20Z",
   "editions": [
+    {
+      "edition_id": "2026-12-08",
+      "date": "2026-12-08",
+      "generated_at": "2026-12-07T22:54:20Z",
+      "article_count": 25,
+      "headline_preview": "全球科技要闻速览：GitHub推出Copilot Fusion，英伟达面临财务与监管双重压力",
+      "edition_path": "editions/2026-12/2026-12-08.json",
+      "content_sha256": "f32ec6b4599a630c7bb15d47ac1c927efaa6f10ed65dbc04640e5ecfdfaea6b0"
+    },
     {
       "edition_id": "2026-12-07",
       "date": "2026-12-07",
