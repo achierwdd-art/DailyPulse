@@ -1,8 +1,17 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "updated_at": "2026-12-07T22:54:20Z",
+  "updated_at": "2026-12-08T22:51:19Z",
   "editions": [
+    {
+      "edition_id": "2026-12-09",
+      "date": "2026-12-09",
+      "generated_at": "2026-12-08T22:51:19Z",
+      "article_count": 25,
+      "headline_preview": "今日焦点：司法部起诉走私英伟达芯片案，Anthropic与微软警示AI安全风险",
+      "edition_path": "editions/2026-12/2026-12-09.json",
+      "content_sha256": "10a40653daccca3a088766d7e18007be5ca21330a444b4b2998ef483ef25295f"
+    },
     {
       "edition_id": "2026-12-08",
       "date": "2026-12-08",
