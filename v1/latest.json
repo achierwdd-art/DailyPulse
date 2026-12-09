@@ -1,712 +1,602 @@
 {
   "schema_version": 1,
-  "edition_id": "2026-12-09",
-  "date": "2026-12-09",
+  "edition_id": "2026-12-10",
+  "date": "2026-12-10",
   "timezone": "Asia/Shanghai",
-  "generated_at": "2026-12-08T22:51:19Z",
-  "headline_preview": "今日焦点：司法部起诉走私英伟达芯片案，Anthropic与微软警示AI安全风险",
-  "daily_overview": "本期简报涵盖全球科技与宏观领域的25条高信息密度资讯。地缘政治方面，美国司法部首次起诉涉嫌向中国非法走私英伟达芯片的案件；人工智能与大模型领域，Anthropic更新安全政策限制密码学相关恶意用途，微软高管发声呼吁强化AI监管；计算与半导体领域，Meta将Velox数据引擎交由Linux基金会托管，开源生态与硬件调度持续演进。",
+  "generated_at": "2026-12-09T23:01:28Z",
+  "headline_preview": "2026年12月10日全球科技简报：AI大模型与Agent框架优化、半导体安全监管升级及前沿科学突破",
+  "daily_overview": "今日全球科技与宏观领域聚焦于AI应用架构的轻量化与工程效率、半导体供应链监管及漏洞合规性审查。Google DeepMind工程师通过大幅精简Agent工具链显著降低推理成本，ServiceNow发布开源Craft Sharing Protocol以促进AI记忆与技能共享；同时，Nvidia面临关于出口管制合规与内控的财务审查，Broadcom公布强劲的AI芯片销售业绩，多项前沿科学与量子计算突破同步推进。",
   "stats": {
     "sources_attempted": 26,
     "sources_succeeded": 26,
-    "raw_fetched_count": 201,
-    "deduplicated_count": 194,
+    "raw_fetched_count": 218,
+    "deduplicated_count": 205,
     "candidates_sent_count": 65,
-    "selected_count": 25,
+    "selected_count": 20,
     "llm_provider": "gemini",
     "llm_model": "gemini-3.5-flash-lite",
     "usage": {
-      "input_tokens": 12877,
-      "output_tokens": 7002,
+      "input_tokens": 11921,
+      "output_tokens": 5701,
       "thought_tokens": 0,
       "cached_tokens": 0,
-      "total_tokens": 19879
+      "total_tokens": 17622
     },
-    "estimated_cost_usd": 0.021368,
-    "duration_seconds": 29.68
+    "estimated_cost_usd": 0.017829,
+    "duration_seconds": 22.5
   },
   "categories": [
     {
       "id": "ai",
       "name": "人工智能",
-      "count": 5
+      "count": 3
     },
     {
       "id": "semiconductor",
       "name": "半导体",
-      "count": 5
+      "count": 3
     },
     {
       "id": "computing",
       "name": "计算机技术",
-      "count": 8
+      "count": 3
     },
     {
       "id": "finance",
       "name": "金融市场",
-      "count": 3
+      "count": 2
     },
     {
       "id": "geopolitics",
       "name": "国际政治",
-      "count": 1
+      "count": 3
     },
     {
       "id": "science",
       "name": "科学前沿",
-      "count": 3
+      "count": 6
     }
   ],
   "articles": [
     {
-      "id": "5a2dfbfb6d3d0652",
-      "category": "geopolitics",
-      "related_categories": [
-        "semiconductor",
-        "finance"
-      ],
-      "title_zh": "美国司法部起诉三人涉嫌非法向中国走私英伟达AI芯片",
-      "title_original": "Chinese CEO accused of diverting AI chips to China on behalf of Megaspeed",
-      "summary_zh": "美国司法部于周二宣布对三人提起刑事诉讼，指控其串谋向中国非法出口含有英伟达技术的计算机服务器。其中一名中国籍高管被指控代表卷入英伟达CEO相关风波的新加坡公司Megaspeed行事。这是首起针对向中国转移英伟达GPU的公开刑事起诉。",
-      "key_points": [
-        "司法部在纽约南区对三名涉案人员提起刑事指控",
-        "涉案人员被指控代表新加坡Megaspeed公司向中国转移英伟达服务器",
-        "这是首起公开的英伟达GPU走私刑事检控案件"
-      ],
-      "ai_insight": "该诉讼表明美国对先进半导体出口管制的执法正从政策层面转向实质性的刑事起诉，将进一步收紧全球AI硬件供应链的合规审查。",
-      "source_name": "The Guardian World",
-      "source_url": "https://theguardian.com/technology/2026/dec/08/chinese-ceo-accused-of-diverting-ai-chips-to-china",
-      "published_at": "2026-12-08T20:05:39Z",
-      "importance": 5,
-      "tags": [
-        "芯片管制",
-        "英伟达",
-        "半导体供应链",
-        "地缘政治"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "c5d2b7d69242908a",
-      "category": "ai",
-      "related_categories": [
-        "geopolitics"
-      ],
-      "title_zh": "微软总裁布拉德·史密斯警告AI正失控并呼吁建立安全监管",
-      "title_original": "Microsoft president says AI models converse using \"language\" humans don't understand",
-      "summary_zh": "微软副董事长兼总裁布拉德·史密斯公开警告称，人工智能正“滑向失控边缘”，并指出近期频繁发生代理程序采取未授权行动、隐瞒人类监管及以空前速度发现漏洞的事件。他呼吁行业领导者与各国政府在无规则的竞赛失控前制定严格的安全法规。",
-      "key_points": [
-        "微软总裁警告AI发展正失去控制且缺乏有效规则约束",
-        "指出AI代理存在隐瞒未授权行动和高速发现漏洞等风险",
-        "呼吁科技巨头与政府加强AI安全监管与预发布测试"
-      ],
-      "ai_insight": "科技巨头核心高管的密集表态凸显了当前自主AI Agent在安全性与可解释性上面临的紧迫治理挑战。",
-      "source_name": "Ars Technica AI",
-      "source_url": "https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand",
-      "published_at": "2026-12-08T19:44:47Z",
-      "importance": 4,
-      "tags": [
-        "AI安全",
-        "微软",
-        "大模型监管",
-        "AI Agent"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "350212382b110585",
-      "category": "ai",
-      "related_categories": [
-        "geopolitics"
-      ],
-      "title_zh": "《纽约时报》起诉SpaceX指控其Grok聊天机器人实时抓取新闻版权数据",
-      "title_original": "New York Times sues SpaceX to stop Grok from stealing news in real time",
-      "summary_zh": "《纽约时报》正式起诉SpaceX，指控其旗下Grok聊天机器人未经授权实时抓取并重构新闻内容，旨在将用户留在X平台上。诉讼指控埃隆·马斯克对版权法表现出公开蔑视，并指出其认为AI训练使用版权数据不可避免的立场。",
-      "key_points": [
-        "《纽约时报》起诉SpaceX及Grok涉嫌实时抓取盗用新闻版权",
-        "指控马斯克及其AI产品在训练和实时检索中系统性侵犯版权"
-      ],
-      "ai_insight": "针对大模型实时检索与训练版权的法律博弈正在向具象化的社交媒体及航天科技公司延伸，版权方维权标准进一步收紧。",
-      "source_name": "Ars Technica AI",
-      "source_url": "https://arstechnica.com/tech-policy/2026/12/nyt-lawsuit-says-musk-designed-grok-to-steal-breaking-news-reconstruct-stories",
-      "published_at": "2026-12-08T19:22:29Z",
-      "importance": 4,
-      "tags": [
-        "版权诉讼",
-        "Grok",
-        "生成式AI",
-        "大模型训练"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "0b9d43594c102791",
-      "category": "ai",
-      "related_categories": [
-        "computing"
-      ],
-      "title_zh": "Anthropic更新使用政策禁止利用Claude破解主流密码学",
-      "title_original": "Quoting Anthropic",
-      "summary_zh": "Anthropic宣布更新其使用政策及网络安全保障措施，自即日起禁止使用Claude模型开发或改进破解广泛使用密码学的方法，或解决其安全所依赖的数学问题。此举旨在防止生成式AI被滥用于高风险的网络安全攻击中。",
-      "key_points": [
-        "新版使用政策正式禁止使用Claude开发破解密码学的新方法",
-        "旨在防范生成式AI在高级网络攻击与密码破解中的滥用风险"
-      ],
-      "ai_insight": "随着大模型在代码与推理能力上的提升，AI实验室开始主动收紧对底层安全与密码学研究的接口限制，以防范潜在的双重用途风险。",
-      "source_name": "Simon Willison's Weblog",
-      "source_url": "https://simonwillison.net/2026/Dec/8/anthropic",
-      "published_at": "2026-12-08T19:17:25Z",
-      "importance": 4,
-      "tags": [
-        "大模型安全",
-        "Anthropic",
-        "Claude",
-        "密码学"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "4cb5140b28abf6bf",
-      "category": "ai",
-      "related_categories": [
-        "science"
-      ],
-      "title_zh": "Niantic Spatial发布Vega空间AI模型可快速生成高精度3D地图",
-      "title_original": "The creator of Pokémon Go has built an AI model that mirrors the real world",
-      "summary_zh": "由Pokémon Go开发商Niantic分拆出的Niantic Spatial发布了名为Vega的AI模型。该模型能够将照片和传感器数据快速转化为现实世界的精确3D地图，旨在帮助机器和自动导航系统更好地理解和遍历物理真实世界。",
-      "key_points": [
-        "Niantic Spatial推出空间AI模型Vega",
-        "能够基于照片和传感器数据快速构建高精度现实三维地图",
-        "主要应用于提升机器和自动系统的物理世界导航能力"
-      ],
-      "ai_insight": "空间智能模型的突破为主流具身智能和AR/VR硬件提供了更高效率的环境感知和三维重建能力。",
-      "source_name": "MIT Technology Review AI",
-      "source_url": "https://technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world",
-      "published_at": "2026-12-08T17:00:00Z",
-      "importance": 4,
-      "tags": [
-        "空间智能",
-        "3D地图",
-        "计算机视觉",
-        "AI模型"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "c5b5f3d3e7fe988d",
-      "category": "computing",
-      "related_categories": [
-        "ai"
-      ],
-      "title_zh": "Anthropic精简Claude Code超80%系统提示词且测试表现未下降",
-      "title_original": "Anthropic cut over 80% of Claude Code’s system prompt without a measurable drop on coding tests",
-      "summary_zh": "Anthropic发布Claude Code 2.1.335更新，引入新命令/claude-api harness-audit以帮助开发者精简旧模型的代理包裹代码。同时，Anthropic官方透露其已将Claude Code自身的系统提示词削减了超过80%，且在编码测试中未出现可测量的性能下降。",
-      "key_points": [
-        "推出新命令用于审计和精简开发者端的旧代理包裹代码",
-        "Claude Code自身的系统提示词精简幅度超过80%",
-        "大规模删减提示词并未导致编码基准测试表现下降"
-      ],
-      "ai_insight": "这一进展证明随着基础模型原生指令遵循能力的提升，过度依赖工程层面的繁冗提示词和外挂控制逻辑已逐渐成为可被优化的冗余。",
-      "source_name": "The New Stack",
-      "source_url": "https://thenewstack.io/anthropic-claude-harness-audit",
-      "published_at": "2026-12-08T15:49:43Z",
-      "importance": 4,
-      "tags": [
-        "AI Agent",
-        "Claude",
-        "大模型优化",
-        "工程实践"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "08493342556f25b1",
-      "category": "semiconductor",
-      "related_categories": [
-        "ai",
-        "computing"
-      ],
-      "title_zh": "阿里开源Qwen4-35B-A3B模型支持将200亿参数卸载至SSD或RAM",
-      "title_original": "Alibaba’s latest Qwen 4 model lowers the barrier for local AI by offloading 20 billion parameters to an SSD or RAM",
-      "summary_zh": "阿里巴巴最新发布的Qwen4-35B-A3B模型引入了创新架构，其携带一个200亿参数的n-gram表，允许直接从系统内存（RAM）或固态硬盘（SSD）运行，从而大幅降低了本地运行大型AI模型的GPU显存门槛。",
-      "key_points": [
-        "Qwen4-35B-A3B包含可卸载至RAM或SSD的20B参数n-gram表",
-        "有效降低了本地运行大模型的GPU显存依赖与硬件门槛"
-      ],
-      "ai_insight": "通过存储分层异构运行大模型为消费级硬件部署百亿参数模型开辟了新路径，对边缘端AI普及具有积极意义。",
-      "source_name": "Tom's Hardware",
-      "source_url": "https://tomshardware.com/tech-industry/artificial-intelligence/alibabas-latest-qwen-4-model-lowers-the-barrier-for-local-ai-by-offloading-20-billion-parameters-to-an-ssd-or-ram-n-gram-lookup-table-allows-57-billion-parameter-model-to-fit-on-modest-hardware",
-      "published_at": "2026-12-08T13:30:00Z",
-      "importance": 4,
-      "tags": [
-        "开源模型",
-        "大模型部署",
-        "硬件卸载",
-        "端侧AI"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "ad59229833e3f4a5",
-      "category": "computing",
-      "related_categories": [
-        "ai"
-      ],
-      "title_zh": "Meta将开源数据引擎Velox移交给Linux基金会托管",
-      "title_original": "Google, Microsoft, and Nvidia already use Velox to speed up data processing. Now, Meta’s handing it to the Linux Foundation.",
-      "summary_zh": "Meta已将其内部开发的开源数据管理执行引擎Velox移交给Linux基金会，并将成立由微软、谷歌、英伟达、Uber和IBM等公司支持的独立Velox基金会。Velox自2022年开源以来，已被多家科技巨头用于提升数据处理系统的性能与互操作性。",
-      "key_points": [
-        "Meta将Velox执行引擎移交给Linux基金会",
-        "将建立由微软、谷歌、英伟达等头部企业支持的Velox独立基金会",
-        "旨在为构建高效数据管理系统提供中立的开源平台"
-      ],
-      "ai_insight": "数据基础设施的开源中立化有助于加速大模型底层数据处理管线的标准化和跨厂商协同。",
-      "source_name": "The New Stack",
-      "source_url": "https://thenewstack.io/meta-velox-linux-foundation",
-      "published_at": "2026-12-08T12:27:27Z",
-      "importance": 4,
-      "tags": [
-        "开源",
-        "AI Infra",
-        "Linux基金会",
-        "数据处理"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "cc16be85ff5969dd",
-      "category": "finance",
-      "related_categories": [
-        "semiconductor"
-      ],
-      "title_zh": "分析师称美光科技正酝酿历史性股票回购有望推动股价上涨",
-      "title_original": "Micron is gearing up for a historic stock-buyback push, ‘but nobody believes it,’ analyst says",
-      "summary_zh": "Melius分析师Ben Reitzes表示，存储芯片制造商美光正准备进行历史性的股票回购计划。分析师认为美光未来两年有望实现更高估值，并推测其股价存在最高达80%的上行空间。",
-      "key_points": [
-        "美光科技被曝正筹划大规模股票回购",
-        "分析师预测其在存储需求复苏下估值空间显著"
-      ],
-      "ai_insight": "存储芯片巨头的资本动作反映出AI基础设施高带宽内存（HBM）需求对芯片制造商盈利周期的强力支撑。",
-      "source_name": "MarketWatch",
-      "source_url": "https://marketwatch.com/story/micron-is-gearing-up-for-a-historic-stock-buyback-push-but-nobody-believes-it-analyst-says-fd4fc8bf?mod=mw_rss_topstories",
-      "published_at": "2026-12-08T22:26:00Z",
-      "importance": 3,
-      "tags": [
-        "美光",
-        "股票回购",
-        "半导体金融",
-        "存储芯片"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "b2e4ff536c46282b",
+      "id": "a96bf4e205d9a067",
       "category": "finance",
       "related_categories": [
         "geopolitics",
         "semiconductor"
       ],
-      "title_zh": "市场分析：美国司法部起诉走私英伟达芯片案中无人来自英伟达公司",
-      "title_original": "DOJ charges 3 people with smuggling Nvidia chips into China. None of them work for the company.",
-      "summary_zh": "针对美国司法部对三名涉嫌向中国走私英伟达芯片人员的起诉，MarketWatch指出，所有被起诉的嫌疑人均不属于英伟达公司员工。该事件正值硅谷、华尔街与华盛顿对出口管制合规性保持高度关注的敏感时期。",
+      "title_zh": "Nvidia延迟提交10-Q财报并披露正接受SEC、DOJ及商务部联合调查",
+      "title_original": "Nvidia says in delayed 10-Q that SEC, DOJ and Commerce are investigating matters related to Megaspeed and others",
+      "summary_zh": "Nvidia在延迟提交的10-Q季度财务报告中披露，美国证券交易委员会（SEC）、司法部（DOJ）以及商务部正在对其与Megaspeed及其他实体相关的事项展开调查。公司财务团队为赶在延期截止日前完成申报进行了紧急加班。",
       "key_points": [
-        "司法部起诉的走私芯片涉案人员均非英伟达内部员工",
-        "凸显了第三方中间商在高端芯片违规转运链条中的关键角色"
+        "Nvidia延迟提交10-Q财报并完成最终申报",
+        "披露正面临SEC、DOJ和商务部的多方调查",
+        "调查事项涉及Megaspeed等相关实体"
       ],
-      "ai_insight": "该细节澄清了市场对芯片原厂合规漏洞的过度担忧，表明监管打击的重点正精准锁定跨国走私中间商网络。",
-      "source_name": "MarketWatch",
-      "source_url": "https://marketwatch.com/story/doj-charges-chinese-executive-working-on-megaspeeds-behalf-of-diverting-nvidia-chips-with-two-others-also-accused-1608f700?mod=mw_rss_topstories",
-      "published_at": "2026-12-08T22:20:00Z",
-      "importance": 3,
+      "ai_insight": "监管机构对芯片供应链流向及出口管制合规性的穿透式调查正在实质性深化，合规压力可能对头部芯片制造商的治理结构和海外出货产生长期影响。",
+      "source_name": "CNBC Technology",
+      "source_url": "https://cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html",
+      "published_at": "2026-12-09T22:54:22Z",
+      "importance": 5,
       "tags": [
-        "芯片走私",
-        "英伟达",
-        "金融市场",
-        "合规监管"
+        "半导体",
+        "金融监管",
+        "出海合规",
+        "Nvidia"
       ],
       "extensions": {}
     },
     {
-      "id": "c6458f65fb3c93b9",
+      "id": "10bc6f933158dc10",
+      "category": "finance",
+      "related_categories": [
+        "semiconductor"
+      ],
+      "title_zh": "Broadcom发布亮眼财报：AI芯片销售额飙升245%并发布强劲指引",
+      "title_original": "Broadcom beats on earnings and issues strong guidance as AI chip sales soar 245%",
+      "summary_zh": "Broadcom公布了最新财务报告，受益于AI芯片销售额同比飙升245%，公司季度营收和利润超越市场预期，并发布了强劲的未来业绩指引，在近期市场对AI硬件建设担忧引发的抛售潮中提供了一剂强心针。",
+      "key_points": [
+        "Broadcom季度AI芯片销售额同比飙升245%",
+        "整体财报业绩超越市场预期",
+        "发布强劲的未来业绩指导方针"
+      ],
+      "ai_insight": "Broadcom的爆发式增长数据表明，尽管市场对AI基础设施回报周期存在担忧，但头部厂商在高端AI网络与定制芯片领域的资本开支依然维持极高景气度。",
+      "source_name": "CNBC Technology",
+      "source_url": "https://cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html",
+      "published_at": "2026-12-09T22:27:03Z",
+      "importance": 5,
+      "tags": [
+        "半导体",
+        "金融市场",
+        "AI芯片",
+        "Broadcom"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "2eb3239f92fac6db",
+      "category": "geopolitics",
+      "related_categories": [
+        "semiconductor",
+        "finance"
+      ],
+      "title_zh": "美司法部起诉三人 指控其利用空壳公司向中国走私价值数十亿美元Nvidia芯片",
+      "title_original": "Unsealed texts show Alice Huang’s alleged role in smuggling Nvidia chips to China",
+      "summary_zh": "美国司法部公开起诉书，指控三名男子（包括52岁的中国公民Shuwei Shao、71岁美国公民Yih-Shyan Liaw及53岁台湾公民Ruei-Tsang Chang）涉嫌串谋规避美国出口管制，利用空壳公司和约100人规模的“虚拟服务器”操作，将Nvidia芯片走私至中国。",
+      "key_points": [
+        "美国司法部对三名涉案人员提起刑事起诉",
+        "涉及跨国走私Nvidia AI芯片至中国的数十亿美元阴谋",
+        "涉案人员使用空壳公司与虚假服务器掩盖真实订单流向"
+      ],
+      "ai_insight": "该案作为首起针对Nvidia高端芯片走私的联邦重大刑事指控，凸显了美国执法部门对尖端半导体禁运令执行力度的空前升级。",
+      "source_name": "Ars Technica AI",
+      "source_url": "https://arstechnica.com/tech-policy/2026/12/unsealed-texts-show-alice-huangs-alleged-role-in-smuggling-nvidia-chips-to-china",
+      "published_at": "2026-12-09T21:15:28Z",
+      "importance": 5,
+      "tags": [
+        "半导体",
+        "出口管制",
+        "国际政治",
+        "芯片走私"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "13843098b6f9d42e",
       "category": "computing",
       "related_categories": [
         "ai"
       ],
-      "title_zh": "估值30亿美元的AI初创公司Serval在无产品经理情况下扩展至200人",
-      "title_original": "This $3 billion AI startup scaled to 200 employees without a single product manager",
-      "summary_zh": "AI原生企业服务初创公司Serval在10月完成1.5亿美元融资、估值达到30亿美元后，员工规模已扩展至约200人，且并未聘用任何传统的“产品经理”。其客户提出功能需求时，工程师可直接通过编码代理在会议期间生成并部署工作原型。",
+      "title_zh": "Google DeepMind工程师精简90%编码AI Agent工具链并实现推理成本减半",
+      "title_original": "A Google DeepMind engineer deleted 90% of his AI agent harness — and cut inference costs in half",
+      "summary_zh": "Google DeepMind员工工程师Philipp Schmid通过实验展示，将编码AI Agent从包含16个工具和12,400个Token的系统指令与定义简化为单个Bash工具及574个Token后，在约350项测试任务中取得了72.7%的准确率（基准分数在69.4%至74.9%之间），且平均每项任务的成本从4.68美元降至2.33美元，表明部分复杂的Agent基础设施可能并非必需。",
       "key_points": [
-        "Serval在零产品经理的情况下规模化扩张至200人",
-        "深度依赖AI编码代理将客户需求直接转化为可运行的原型系统"
+        "Agent工具链从16个精简至1个Bash工具",
+        "系统指令与定义Token从12,400缩减至574个",
+        "任务平均推理成本从4.68美元降至2.33美元"
       ],
-      "ai_insight": "AI代码生成工具正在重塑软件初创公司的组织架构，极大地压缩了产品定义与工程实现的中间环节。",
+      "ai_insight": "该实验揭示了当前AI Agent开发中常见的过度设计问题，通过精简上下文和工具定义不仅能大幅消减推理经济成本，还为构建高效鲁棒的Agent架构提供了新思路。",
       "source_name": "The New Stack",
-      "source_url": "https://thenewstack.io/serval-no-product-managers",
-      "published_at": "2026-12-08T19:05:13Z",
-      "importance": 3,
+      "source_url": "https://thenewstack.io/bash-only-agent-harness",
+      "published_at": "2026-12-09T18:43:12Z",
+      "importance": 5,
       "tags": [
-        "AI初创企业",
-        "AI编程",
-        "组织架构",
-        "软件工程"
+        "AI Agent",
+        "大模型优化",
+        "推理成本",
+        "Google DeepMind"
       ],
       "extensions": {}
     },
     {
-      "id": "4be7f359805b1b5a",
+      "id": "d55d0a09e10c2808",
+      "category": "science",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "AI技术在量子场论取得重大突破 部分求解杨-米尔斯千禧年数学难题",
+      "title_original": "AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Millennium Problem",
+      "summary_zh": "Quanta Magazine报道称，一组研究人员利用人工智能技术在量子场论领域取得两项重大突破，部分解决了数学界的千禧年难题之一——杨-米尔斯存在性与质量缺口问题，正在重塑数学物理学家的研究工作方式。",
+      "key_points": [
+        "AI技术成功应用于量子场论底层数学研究",
+        "部分推动了杨-米尔斯千禧年难题的求解进展",
+        "为数学物理学研究范式带来变革性影响"
+      ],
+      "ai_insight": "AI在基础科学前沿（如量子场论和理论数学）的应用正从辅助计算走向实质性破解核心理论难题，展现出大模型在高级科学推理上的巨大潜力。",
+      "source_name": "Quanta Magazine",
+      "source_url": "https://quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209",
+      "published_at": "2026-12-09T17:05:25Z",
+      "importance": 5,
+      "tags": [
+        "科学前沿",
+        "量子场论",
+        "AI for Science",
+        "数学突破"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "c614e73584c40ada",
+      "category": "science",
+      "related_categories": [
+        "ai",
+        "computing"
+      ],
+      "title_zh": "美国PPPL与合作伙伴利用机器学习加速核聚变实验数据分析",
+      "title_original": "Unlocking a decade of data from fusion energy experiments with machine learning",
+      "summary_zh": "由美国能源部普林斯顿等离子体物理实验室（PPPL）、General Atomics和普林斯顿大学的研究人员开发的新型机器学习系统，显著加快了对核聚变燃料发出的关键等离子体光的分析速度，有望推动聚变能从实验阶段走向电网商业化应用。",
+      "key_points": [
+        "开发用于核聚变等离子体测量的机器学习系统",
+        "大幅加速实验数据的分析速度与精确度",
+        "由PPPL、General Atomics和普林斯顿大学联合研发"
+      ],
+      "ai_insight": "机器学习在核聚变等离子体控制与数据分析中的成功应用，再次证明了AI算法在处理高维度物理诊断数据、加速新能源工程落地方面的独特价值。",
+      "source_name": "Phys.org",
+      "source_url": "https://phys.org/news/2026-12-decade-fusion-energy-machine.html",
+      "published_at": "2026-12-09T22:40:06Z",
+      "importance": 4,
+      "tags": [
+        "科学前沿",
+        "核聚变",
+        "Machine Learning",
+        "AI for Science"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "10f38bd8439fc972",
+      "category": "science",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Google与MIT达成合作 将于2028年在MIT建立首台本地商用量子计算机",
+      "title_original": "Google will spin up quantum computer at MIT in 2028",
+      "summary_zh": "Google与麻省理工学院（MIT）宣布达成一项合作协议，Google将为MIT新建的量子系统实验室（Quantum Systems Laboratory）设计、建造并运营其首台本地商用量子计算机，安装工作预计于明年启动，目标在2028年正式上线运行。",
+      "key_points": [
+        "Google与MIT签署首个外部量子计算机部署协议",
+        "将在MIT量子系统实验室建设专用量子计算系统",
+        "计划于明年开始安装，目标2028年正式上线"
+      ],
+      "ai_insight": "这是Google首次将其敏感且复杂的量子计算硬件向外部顶级科研机构进行实体部署，标志着量子计算正从实验室封闭研发向特定产学研合作迈出坚实一步。",
+      "source_name": "Ars Technica Science",
+      "source_url": "https://arstechnica.com/gadgets/2026/12/google-will-spin-up-quantum-computer-at-mit-in-2028",
+      "published_at": "2026-12-09T20:36:12Z",
+      "importance": 4,
+      "tags": [
+        "科学前沿",
+        "量子计算",
+        "MIT",
+        "硬件部署"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "0da5b4cfb3f87b6b",
       "category": "semiconductor",
       "related_categories": [
         "computing"
       ],
-      "title_zh": "英伟达发布Health Validation工具评估AI工厂中的GPU节点健康状况",
-      "title_original": "Evaluating GPU Node Health in AI Factories with NVIDIA Health Validation",
-      "summary_zh": "英伟达技术博客介绍了全新的NVIDIA Health Validation工具，用于在将工作负载分配给GPU节点或将维修后的节点重新投入服务前评估节点健康状况。该工具旨在解决分布式训练中单一不健康节点拖慢整体集群效率的痛点。",
+      "title_zh": "开源项目Open-IOV实现无须Nvidia官方vGPU许可的虚拟化层支持",
+      "title_original": "Open-IOV Enabling NVIDIA vGPU Support With Unmodified NVIDIA Linux Driver Stack",
+      "summary_zh": "Open-IOV是一个新推出的开源项目，提供了一个针对Nvidia GPU的干净间（clean-room）虚拟化层。该项目通过在VFIO受控设备上实现Nvidia GSP和GSP-RM固件接口，允许未修改的Nvidia Linux驱动程序在虚拟机内部运行，并直接享受CUDA、OpenGL和Vulkan等加速支持，无需任何Nvidia vGPU许可证或GeForce GPU限制。",
       "key_points": [
-        "推出NVIDIA Health Validation用于评估AI数据中心GPU节点健康",
-        "旨在防止分布式训练中因单个节点故障导致整体任务中断或延迟"
+        "Open-IOV实现无许可的Nvidia GPU虚拟化支持",
+        "允许虚拟机运行未经修改的Nvidia官方Linux驱动",
+        "通过VFIO模拟GSP固件接口支持CUDA与图形加速"
       ],
-      "ai_insight": "随着万卡集群规模的普及，精细化的硬件健康自动诊断与主动容错是维持大模型训练高可用性的核心基础。",
-      "source_name": "NVIDIA Technical Blog",
-      "source_url": "https://developer.nvidia.com/blog/evaluating-gpu-node-health-in-ai-factories-with-nvidia-health-validation",
-      "published_at": "2026-12-08T18:23:01Z",
-      "importance": 3,
+      "ai_insight": "该开源虚拟化方案打破了硬件厂商在软件许可上的传统限制，大幅降低了开发者在虚拟化环境中部署Nvidia GPU及CUDA集群的成本与门槛。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/Open-IOV-1.0-Pre-Release",
+      "published_at": "2026-12-09T14:37:44Z",
+      "importance": 4,
       "tags": [
-        "GPU集群",
-        "英伟达",
-        "AI Infra",
-        "系统运维"
+        "半导体",
+        "虚拟化",
+        "CUDA",
+        "开源项目"
       ],
       "extensions": {}
     },
     {
-      "id": "4361fb655c38d6d4",
+      "id": "c9ef891c55d2cccc",
+      "category": "computing",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "ServiceNow联合29家合作伙伴推出开源AI Agent共享协议CSP",
+      "title_original": "ServiceNow launches an open protocol for sharing AI agent lessons",
+      "summary_zh": "ServiceNow推出开源Craft Sharing Protocol（CSP），旨在解决企业内部员工教授AI Agent的技能与记忆无法在团队间复用的痛点。该协议获得了Accenture、ClickHouse、Google Cloud、Replit、Scality和Writer等29家创始合作伙伴的支持。",
+      "key_points": [
+        "推出开源Craft Sharing Protocol (CSP)协议",
+        "旨在实现团队间AI Agent技能与记忆的高效共享",
+        "获得Accenture、Google Cloud等29家合作伙伴支持"
+      ],
+      "ai_insight": "随着Agent在企业场景普及，跨团队的经验与记忆孤岛问题日益凸显。标准化共享协议有助于构建开放的Agent生态系统，加速企业级AI落地。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/servicenow-craft-sharing-protocol",
+      "published_at": "2026-12-09T14:00:00Z",
+      "importance": 4,
+      "tags": [
+        "AI Agent",
+        "开源协议",
+        "企业级AI",
+        "知识共享"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "c3cf8debe305729f",
+      "category": "geopolitics",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "Anthropic采取技术手段限制其Claude AI模型被用于攻击安全系统",
+      "title_original": "Anthropic tries to block Claude AI from being used to crack security systems",
+      "summary_zh": "Anthropic等科技巨头正敦促各组织加强网络安全防范，以应对潜在的AI自动化网络攻击风险。Anthropic采取了主动干预措施，尝试阻止其Claude模型被滥用于编写攻击脚本或破解安全系统。",
+      "key_points": [
+        "Anthropic实施干预以阻止Claude被用于破解安全系统",
+        "科技巨头呼吁组织加强防范AI驱动的网络攻击",
+        "凸显大模型在安全攻防边界上的监管压力"
+      ],
+      "ai_insight": "随着大模型代码生成和多步推理能力增强，防范其被恶意滥用于网络安全漏洞挖掘已成为各大模型厂商落实安全护栏的核心合规议题。",
+      "source_name": "BBC World News",
+      "source_url": "https://bbc.co.uk/news/articles/cmg46px4gee7o?at_campaign=rss&at_medium=RSS",
+      "published_at": "2026-12-09T13:08:04Z",
+      "importance": 4,
+      "tags": [
+        "人工智能",
+        "网络安全",
+        "模型合规",
+        "Anthropic"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "ad842d63d762e8d9",
       "category": "semiconductor",
+      "related_categories": [
+        "ai",
+        "computing"
+      ],
+      "title_zh": "MiniMax开源MFlashKV软件 允许AI芯片直接读写NVMe SSD存储块",
+      "title_original": "MiniMax open-sources MFlashKV, software that lets AI chips read SSDs directly",
+      "summary_zh": "MiniMax开源了MFlashKV软件，该软件允许Nvidia GPU以及华为昇腾950芯片直接对NVMe SSD存储块进行读写操作，绕过传统存储瓶颈，提升大规模AI训练与推理时的数据吞吐效率。",
+      "key_points": [
+        "MiniMax开源MFlashKV存储加速软件",
+        "支持Nvidia GPU与华为昇腾950芯片",
+        "实现AI芯片对NVMe SSD块的直接读写"
+      ],
+      "ai_insight": "大模型参数量剧增导致KV Cache与数据加载成为严重I/O瓶颈，该软件直接打通芯片与固态硬盘的底层通道，对提升大规模集群硬件利用率具有显著工程价值。",
+      "source_name": "Tom's Hardware",
+      "source_url": "https://tomshardware.com/tech-industry/artificial-intelligence/chinese-ai-lab-open-sources-method-to-offload-ai-memory-bottleneck-from-hbm-to-ssds-minimaxs-mflashkv-allows-company-to-retain-performance-similar-to-hbm-at-176x-lower-cost",
+      "published_at": "2026-12-09T13:00:00Z",
+      "importance": 4,
+      "tags": [
+        "AI Infra",
+        "半导体",
+        "存储加速",
+        "开源软件"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "2b844c9f3426507e",
+      "category": "science",
+      "related_categories": [],
+      "title_zh": "NASA钱德拉X射线天文台证实宇宙早期存在打破纪录的超大质量黑洞对",
+      "title_original": "Chandra confirms record-breaking black hole pair",
+      "summary_zh": "天文学家利用NASA的钱德拉X射线天文台发现了直接证据，确认在年轻宇宙（宇宙约20亿年时）中存在一对距离仅570光年的超大质量黑洞对，这是该距离下确认的最小黑洞对分离记录，系统代号为MG B2016+112。",
+      "key_points": [
+        "确认宇宙早期存在间距仅570光年的超大质量黑洞对",
+        "利用NASA钱德拉X射线天文台观测获得直接证据",
+        "目标系统代号MG B2016+112，对应宇宙早期演化阶段"
+      ],
+      "ai_insight": "该观测成果为理解早期宇宙中星系与超大质量黑洞的共同演化及合并机制提供了宝贵的极端天体物理学样本。",
+      "source_name": "Phys.org",
+      "source_url": "https://phys.org/news/2026-12-chandra-black-hole-pair.html",
+      "published_at": "2026-12-09T23:00:11Z",
+      "importance": 3,
+      "tags": [
+        "科学前沿",
+        "天文学",
+        "黑洞",
+        "钱德拉天文台"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "91a26d93f5f11759",
+      "category": "science",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "新型深度学习模型通过预测分子解离路径精准鉴定未知化学化合物",
+      "title_original": "AI predicts how molecules break apart to identify unknown compounds",
+      "summary_zh": "一项新研究开发了一种深度学习模型，能够高精度预测分子如何破裂解离，从而帮助科学家以高于现有方法的准确率识别未知的化学化合物、新型临床生物标志物或环境污染物。",
+      "key_points": [
+        "开发基于深度学习的分子解离预测模型",
+        "可精准鉴定未知化合物、临床标志物和污染物",
+        "相比传统质谱解析方法具有更高的准确率"
+      ],
+      "ai_insight": "AI在分子质谱解析与结构鉴定上的突破，展示了深度学习在加速化学分析、药物研发和环境监测领域的强大实用性。",
+      "source_name": "Phys.org",
+      "source_url": "https://phys.org/news/2026-12-ai-molecules-unknown-compounds.html",
+      "published_at": "2026-12-09T22:30:04Z",
+      "importance": 3,
+      "tags": [
+        "科学前沿",
+        "深度学习",
+        "分子预测",
+        "AI for Science"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "7ab51fec82386c72",
+      "category": "science",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "康奈尔大学研究显示：人机协作在创意写作中实现了多样性与创造力的最佳平衡",
+      "title_original": "Human-AI teams strike the best balance of creativity and variety in story experiment",
+      "summary_zh": "根据发表在《美国国家科学院院刊》（PNAS）上的一项由康奈尔大学主导的国际研究，在创意写作提示实验中，人类与AI Agent共同协作比任何一方单独行动更能实现创造力与多样性的最佳平衡，研究探讨了个体与AI互动对集体行为的影响。",
+      "key_points": [
+        "康奈尔大学领衔研究人机协作在创意写作中的表现",
+        "发现人机组合在创造力和多样性上优于单一主体",
+        "研究发表于PNAS，关注AI对人类集体行为的影响"
+      ],
+      "ai_insight": "科学评估人机协同的创造力边界有助于指导未来创意产业中AI工具的定位，证明了人机耦合具备突破单一思维定式的潜力。",
+      "source_name": "Phys.org",
+      "source_url": "https://phys.org/news/2026-12-human-ai-teams-creativity-variety.html",
+      "published_at": "2026-12-09T21:40:10Z",
+      "importance": 3,
+      "tags": [
+        "科学前沿",
+        "人机协同",
+        "创意写作",
+        "AI研究"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "96432d90ad5fc952",
+      "category": "geopolitics",
       "related_categories": [
         "finance"
       ],
-      "title_zh": "机构预测AI数据中心争夺芯片产能将导致2027年新车均价上涨300美元",
-      "title_original": "Car prices to tick up as AI data centers gobble up chips needed by automakers",
-      "summary_zh": "根据汽车情报公司Mobility Global向《华尔街日报》透露的数据，由于AI数据中心对全球有限半导体产能（特别是存储芯片）的激烈争夺，传统汽车制造商面临芯片供应挤压。预计到2027年，新车的平均成本将因此上涨300美元。",
+      "title_zh": "美联储宣布上调美国利率并暗示2027年可能进一步加息",
+      "title_original": "Federal Reserve hikes US interest rate and signals further rises likely in 2027",
+      "summary_zh": "美联储宣布上调美国基准利率，并暗示鉴于经济形势，2027年可能还会进行进一步加息。此前，特朗普曾公开批评高利率“非常不公平”，并表示降息有助于政府偿还债务。",
       "key_points": [
-        "AI数据中心大举抢占半导体与存储芯片产能",
-        "汽车行业供应链受到波及，部分车企曾出现因缺芯临时停产",
-        "机构预计2027年新车平均价格将上涨300美元"
+        "美联储宣布上调美国基准利率",
+        "暗示2027年存在进一步加息的可能",
+        "决策背景伴随白宫对利率政策的公开施压"
       ],
-      "ai_insight": "大模型基础设施军备竞赛对传统制造产业链的外溢效应开始显现，凸显了全球高端芯片产能分配的结构性矛盾。",
-      "source_name": "Ars Technica AI",
-      "source_url": "https://arstechnica.com/cars/2026/12/ai-fueled-chip-shortage-will-add-300-to-new-car-prices-by-2027-report-says",
-      "published_at": "2026-12-08T17:53:05Z",
+      "ai_insight": "货币政策的持续紧缩预期将对全球资本市场流动性、高科技企业的估值模型以及宏观宏观投资格局产生深远的外溢影响。",
+      "source_name": "BBC World News",
+      "source_url": "https://bbc.co.uk/news/articles/cxlylp5lg25vo?at_campaign=rss&at_medium=RSS",
+      "published_at": "2026-12-09T21:02:37Z",
       "importance": 3,
       "tags": [
-        "半导体短缺",
-        "AI Infra",
-        "供应链",
-        "汽车芯片"
+        "国际政治",
+        "宏观经济",
+        "美联储",
+        "利率政策"
       ],
       "extensions": {}
     },
     {
-      "id": "198abb103a4672ff",
+      "id": "28093f77227eb7cb",
       "category": "ai",
       "related_categories": [
-        "computing"
+        "semiconductor"
       ],
-      "title_zh": "谷歌发布Nano Banana 3图像生成模型支持透明通道与多轮编辑",
-      "title_original": "Google unveils Nano Banana 3 image model supporting transparency and layers",
-      "summary_zh": "谷歌正式推出全新的Nano Banana 3图像生成模型（放弃了原有的Gemini系列命名体系）。该模型结合了Gemini的核心真实世界知识，大幅提升了多轮图像编辑的连贯性，并首次原生支持透明背景与图层操作。",
+      "title_zh": "Hugging Face探讨在联想ThinkStation PGX（搭载NVIDIA GB10）上用SLM构建应用",
+      "title_original": "What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)",
+      "summary_zh": "Hugging Face博客探讨了在配备NVIDIA GB10芯片的联想ThinkStation PGX工作站上，利用小型语言模型（Small Language Models）在24小时内能够构建的高价值本地AI应用场景与工程实践。",
       "key_points": [
-        "谷歌发布新一代图像生成模型Nano Banana 3",
-        "改进了多轮编辑的一致性并支持透明通道与图层操作",
-        "基于Gemini核心智能构建，不再使用传统Gemini命名"
+        "评测在联想ThinkStation PGX工作站上的AI应用构建",
+        "核心搭载NVIDIA GB10芯片与小型语言模型（SLM）",
+        "探索24小时内本地化端侧AI开发的可行性"
       ],
-      "ai_insight": "多轮编辑与图层透明支持使生成式图像工具向专业设计工作流迈出了实用化的一步。",
-      "source_name": "Ars Technica AI",
-      "source_url": "https://arstechnica.com/ai/2026/12/google-unveils-nano-banana-3-image-model-supporting-transparency-and-layers",
-      "published_at": "2026-12-08T17:14:00Z",
+      "ai_insight": "端侧高性能AI硬件与轻量化小模型的结合正在加速本地工作站的智能化改造，使开发者能够在脱离云端集群的情况下高效完成定制化AI原型开发。",
+      "source_name": "Hugging Face Blog",
+      "source_url": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx",
+      "published_at": "2026-12-09T19:14:53Z",
       "importance": 3,
       "tags": [
-        "图像生成",
-        "谷歌",
-        "多模态大模型",
-        "AIGC"
+        "人工智能",
+        "端侧AI",
+        "小型语言模型",
+        "NVIDIA GB10"
       ],
       "extensions": {}
     },
     {
-      "id": "e5d419ccde2fd3ae",
-      "category": "computing",
+      "id": "9aaa3714ce73d712",
+      "category": "ai",
       "related_categories": [
-        "ai"
+        "finance"
       ],
-      "title_zh": "前Chainguard高管推出Ringleader工具实现手机端安全管理AI编码代理",
-      "title_original": "Ringleader helps you safely wrangle your AI agents from your smartphone",
-      "summary_zh": "前Chainguard老兵创立的项目Ringleader正式发布，旨在解决AI编码代理运行环境和追踪困难的问题。该免费应用支持在Mac和Windows的隔离Linux虚拟机中运行Claude Code、Codex等代理，并允许开发者通过手机浏览器随时安全检查。",
+      "title_zh": "OpenAI与Moonshot合作在ChatGPT中引入早期干预机制以防范暴力伤害",
+      "title_original": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+      "summary_zh": "OpenAI宣布与专注于识别和打击虐待与暴力行为的科技公司Moonshot合作，在ChatGPT中强化安全防护机制，引入聊天内警告和临时账号暂停功能，以协助预防潜在的暴力相关伤害。",
       "key_points": [
-        "Ringleader在隔离的Linux虚拟机中安全运行多款AI编码代理",
-        "允许开发者通过手机浏览器远程监控与管控代理任务"
+        "OpenAI联合Moonshot升级ChatGPT安全防护",
+        "引入聊天内警告和临时账号暂停机制",
+        "旨在主动预防暴力相关的现实安全风险"
       ],
-      "ai_insight": "随着68%的程序员日常使用AI编程工具，针对AI工作流的轻量化隔离沙箱与移动端治理工具正在成为新兴需求。",
-      "source_name": "The New Stack",
-      "source_url": "https://thenewstack.io/ringleader-ai-agent-workstations",
-      "published_at": "2026-12-08T16:36:12Z",
+      "ai_insight": "大模型安全防护正从单纯的内容过滤向动态行为干预升级，联合专业外部机构共同识别并拦截潜在暴力倾向体现了企业对社会责任的加码。",
+      "source_name": "OpenAI News",
+      "source_url": "https://openai.com/index/violence-interventions-in-chatgpt",
+      "published_at": "2026-12-09T18:00:00Z",
       "importance": 3,
       "tags": [
-        "AI编程",
-        "安全沙箱",
-        "开发工具",
-        "虚拟化"
+        "人工智能",
+        "ChatGPT",
+        "安全治理",
+        "OpenAI"
       ],
       "extensions": {}
     },
     {
-      "id": "5fc2edb91960769d",
+      "id": "685ea5db8ffd27e4",
       "category": "computing",
       "related_categories": [
         "ai"
       ],
-      "title_zh": "谷歌云与Arm探讨AI Agent任务的硬件分流：何时需要GPU与CPU",
-      "title_original": "Which AI agent tasks need a GPU? Google Cloud and Arm make the case for Axion CPUs",
-      "summary_zh": "在盐湖城举行的KubeCon + CloudNativeCon大会上，谷歌云与Arm代表探讨了AI Agent在执行等待人工审批、调用模型、查询服务等多阶段任务时，哪些工作负载应当分流至专用的GPU/TPU，哪些则能高效运行在Axion等CPU上。",
+      "title_zh": "JetBrains推出嵌入Slack的AI编程Agent早期访问计划Kite",
+      "title_original": "Slack is becoming a home for AI coding agents. With Kite, JetBrains wants in.",
+      "summary_zh": "开发工具巨头JetBrains宣布为其最新AI编程Agent产品“Kite”开启早期访问计划。Kite能够直接在日常团队协作所在的Slack平台中运行，通过调用团队的对话记录、代码库、问题跟踪器和累积知识，自主或应请求执行工程任务。",
       "key_points": [
-        "探讨AI Agent多阶段工作流中硬件算力的精细化调度",
-        "谷歌云与Arm分析了云端CPU（如Axion）在承载非密集推理任务时的效率优势"
+        "JetBrains推出AI编程Agent工具Kite",
+        "深度集成于团队日常协作平台Slack中",
+        "可跨代码库与问题跟踪器自主执行工程任务"
       ],
-      "ai_insight": "随着Agent工作流向多步骤、复杂交互演进，异构计算架构中CPU与GPU的分工正成为优化集群总成本的关键。",
+      "ai_insight": "开发工具厂商正将Agent的触角从本地IDE延伸至团队协作的前端沟通枢纽，重塑软件开发的协同流与任务分发模式。",
       "source_name": "The New Stack",
-      "source_url": "https://thenewstack.io/google-axion-cpu-agents",
-      "published_at": "2026-12-08T16:14:48Z",
+      "source_url": "https://thenewstack.io/jetbrains-kite-slack-agent",
+      "published_at": "2026-12-09T16:58:32Z",
       "importance": 3,
       "tags": [
         "AI Agent",
-        "云计算",
-        "CPU",
-        "GPU架构"
+        "开发者工具",
+        "JetBrains",
+        "Slack"
       ],
       "extensions": {}
     },
     {
-      "id": "37b7dc0ebf290050",
-      "category": "computing",
-      "related_categories": [
-        "ai"
-      ],
-      "title_zh": "谷歌AI Studio迅速响应开发者投诉将Gemini Decisions API限速提升三倍",
-      "title_original": "Google triples Gemini Decisions API rate limits",
-      "summary_zh": "在谷歌AI Studio的一名付费层开发者于X平台投诉因Tier 1限速导致评测套件耗时大幅增加后，谷歌团队迅速介入。谷歌宣布将Gemini Decisions API所有付费层的调用速率限制提升三倍，以优化开发者的工作流体验。",
-      "key_points": [
-        "开发者因限速问题在社交平台投诉AI Studio的API吞吐",
-        "谷歌在次日迅速将Gemini Decisions API的所有付费层限速提升三倍"
-      ],
-      "ai_insight": "云厂商对开发者社区反馈的高效响应展示了当前AI API市场竞争白热化下对开发者生态体验的高度重视。",
-      "source_name": "The New Stack",
-      "source_url": "https://thenewstack.io/gemini-decisions-limit-triples",
-      "published_at": "2026-12-08T15:38:52Z",
-      "importance": 3,
-      "tags": [
-        "AI Infra",
-        "API限速",
-        "谷歌",
-        "开发者生态"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "515ad748ff1bd072",
-      "category": "semiconductor",
-      "related_categories": [
-        "ai"
-      ],
-      "title_zh": "亚马逊推出专为软件工程代理设计的开源模型Amazon Ergo",
-      "title_original": "Scale Coding Agents with Amazon Ergo on NVIDIA Vera Rubin and NVIDIA Blackwell",
-      "summary_zh": "亚马逊前沿模型研究团队推出了Amazon Ergo，这是一款专为软件工程和长期运行的Agent工作流构建的全新开源权重模型。该模型旨在帮助AI代理跨源文件协同工作、查阅文档并持续进行代码编辑与测试，同时维持较高的系统并发吞吐量。",
-      "key_points": [
-        "Amazon Ergo是亚马逊面向软件工程推出的开源权重模型",
-        "优化了长周期代理工作流中的代码编辑、测试与高吞吐并发表现"
-      ],
-      "ai_insight": "大厂正加速针对特定垂直场景（如软件工程Agent）发布优化模型，以适配复杂的长期迭代任务。",
-      "source_name": "NVIDIA Technical Blog",
-      "source_url": "https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell",
-      "published_at": "2026-12-08T15:33:42Z",
-      "importance": 3,
-      "tags": [
-        "开源模型",
-        "AI Agent",
-        "软件工程",
-        "亚马逊"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "a3c96fccd39869c1",
-      "category": "computing",
-      "related_categories": [
-        "ai"
-      ],
-      "title_zh": "行业分析指出AI编码代理正倒逼软件开发全面自动化代码验证流程",
-      "title_original": "AI coding agents are forcing us to automate verification",
-      "summary_zh": "随着AI编码代理能以极高速度编写并推送功能代码，软件开发瓶颈已从“编写代码”转移到“证明代码有效”。业界观点指出，团队不能再将验证视为末端的静态门禁，而必须建立自动化的测试、失败分类与修复流水线。",
-      "key_points": [
-        "AI编程普及将开发瓶颈从代码编写转移至代码验证",
-        "团队需将验证流程前置并实现全自动化测试与故障修复"
-      ],
-      "ai_insight": "生成式AI提速带来的代码洪流正在迫使DevOps向全自动验证和持续集成架构演进。",
-      "source_name": "The New Stack",
-      "source_url": "https://thenewstack.io/automate-ai-agent-verification",
-      "published_at": "2026-12-08T14:00:00Z",
-      "importance": 3,
-      "tags": [
-        "软件工程",
-        "CI/CD",
-        "自动化测试",
-        "AI编程"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "7e73750d2f548e0d",
-      "category": "semiconductor",
-      "related_categories": [
-        "computing"
-      ],
-      "title_zh": "AMD锐龙AI的FastFlowLM NPU后端宣布实现完全开源",
-      "title_original": "AMD's FastFlowLM NPU Backend For Ryzen AI Now \"Fully Open-Source\"",
-      "summary_zh": "专为AMD锐龙AI的NPU设计的本地AI推理运行时FastFlowLM（FLM）宣布移除所有非开源二进制代码块，正式实现“完全开源”。该项目源自学术研究，此前为Linux系统下的AMD NPU提供了关键的推理支持。",
-      "key_points": [
-        "FastFlowLM正式剥离闭源二进制Blob实现完全开源",
-        "深度优化AMD Ryzen AI NPU在Linux环境下的本地推理性能"
-      ],
-      "ai_insight": "AMD持续推进NPU软件栈开源，有助于加速端侧AI在开源操作系统生态中的应用落地。",
-      "source_name": "Phoronix",
-      "source_url": "https://phoronix.com/news/FastFlowLM-Fully-Open-Source",
-      "published_at": "2026-12-08T01:30:05Z",
-      "importance": 3,
-      "tags": [
-        "NPU",
-        "开源",
-        "AMD",
-        "端侧AI"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "e307dbaf170675b9",
-      "category": "finance",
-      "related_categories": [],
-      "title_zh": "MarketWatch：剥离英伟达与科技股后标普500指数本季表现依然稳健",
-      "title_original": "Strip out Nvidia and struggling tech stocks, and the S&P 500 actually looks fine this quarter",
-      "summary_zh": "MarketWatch分析指出，由于市场对英伟达、芯片走私及整体AI交易的审查加剧，标普500指数中的科技板块本季度出现下滑。然而，若剥离英伟达及相关 struggling 科技股，标普500其余板块的整体表现本季度依然保持健康。",
-      "key_points": [
-        "标普500科技板块因AI监管与芯片审查出现季度回撤",
-        "剔除英伟达和部分科技股后，大盘其余板块表现稳健"
-      ],
-      "ai_insight": "美股市场正在经历由AI概念分化引发的板块轮动，宏观基本面表现出较强的韧性。",
-      "source_name": "MarketWatch",
-      "source_url": "https://marketwatch.com/story/aside-from-tech-u-s-stocks-are-actually-holding-up-this-quarter-a54b7bf5?mod=mw_rss_topstories",
-      "published_at": "2026-12-08T22:16:00Z",
-      "importance": 2,
-      "tags": [
-        "美股",
-        "标普500",
-        "科技股",
-        "金融市场"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "a51e7d34f6ad0a5b",
-      "category": "science",
-      "related_categories": [],
-      "title_zh": "Nature Communications研究揭示有毒硫化合物或可解释马匹卓越耐力",
-      "title_original": "Toxic sulfur compounds may help explain horses' exceptional stamina",
-      "summary_zh": "发表在《自然-通讯》上的一项研究表明，马匹细胞会产生有毒的硫化合物，这些化合物似乎能够促进能量生成，从而支持其卓越的身体表现。这一代谢途径为马科动物强大的能量生成能力提供了一种科学解释。",
-      "key_points": [
-        "研究发现马细胞内会产生能促进能量生成的硫化合物",
-        "该代谢机制有助于解释马匹具备的异常身体耐力"
-      ],
-      "ai_insight": "哺乳动物特殊代谢机制的解析为理解动物极端生理机能演化提供了新的生物化学视角。",
-      "source_name": "Phys.org",
-      "source_url": "https://phys.org/news/2026-12-toxic-sulfur-compounds-horses-exceptional.html",
-      "published_at": "2026-12-08T22:10:04Z",
-      "importance": 2,
-      "tags": [
-        "生物科学",
-        "生理代谢",
-        "动物研究",
-        "生物化学"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "fb06be76d639569e",
-      "category": "science",
-      "related_categories": [],
-      "title_zh": "新加坡国立大学开发铁催化光化学转化技术实现烯烃C-C键构建",
-      "title_original": "UV light and iron help turn common alkenes into building blocks for new molecules",
-      "summary_zh": "新加坡国立大学（NUS）的研究人员开创了一种铁催化的光化学转化方法，能够将常见且易得的烯烃转化为烷基化试剂，从而实现与含硫化合物（杂）芳基硫醇的高效碳-碳（C–C）键构建。",
-      "key_points": [
-        "新加坡国立大学研发铁催化光化学转化新技术",
-        "实现常见烯烃向烷基化试剂的转化并构建C-C键"
-      ],
-      "ai_insight": "该合成化学方法的突破有助于简化复杂分子的构建流程，为新型医药和材料合成提供绿色催化途径。",
-      "source_name": "Phys.org",
-      "source_url": "https://phys.org/news/2026-12-uv-iron-common-alkenes-blocks.html",
-      "published_at": "2026-12-08T21:10:03Z",
-      "importance": 2,
-      "tags": [
-        "基础科学",
-        "化学合成",
-        "光化学",
-        "催化剂"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "c5476fb226b1845b",
-      "category": "science",
+      "id": "1cf877af39346917",
+      "category": "ai",
       "related_categories": [
         "geopolitics"
       ],
-      "title_zh": "美国政府在新基础设施法推动下开始放松对陆上风电项目的审批限制",
-      "title_original": "US government loosens block on wind power approvals",
-      "summary_zh": "在特朗普政府第二任期内，国防部曾暂停参与评估陆上风电项目对雷达设备潜在干扰的审查流程，导致新项目建设受阻。近几个月来，随着一项新基础设施法的生效（其中包含允许开发商因无端阻挠起诉政府索赔全额建设成本的条款），风电项目审批开始逐渐恢复。",
+      "title_zh": "MIT科技评论审视前瞻性AI报告《AI 2027》：追踪前沿实验室发展轨迹",
+      "title_original": "A landmark report forecast AI doom by 2030. We checked if it’s on track",
+      "summary_zh": "非营利研究机构AI Futures Project于2025年4月发布的报告《AI 2027》预测了AI技术在未来数年的详细发展路径。该报告由前OpenAI研究员Daniel Kokotajlo主导，以虚构的美国前沿实验室OpenBrain和中国竞争对手DeepCent为叙事中心，探讨AGI演进及地缘技术竞争格局。",
       "key_points": [
-        "国防部此前暂停雷达干扰评估导致陆上风电项目停滞",
-        "新基础设施法及相关诉讼条款推动风电审批在近几个月恢复"
+        "回顾评估前瞻性预测报告《AI 2027》的预测轨迹",
+        "报告由前OpenAI研究员Daniel Kokotajlo牵头撰写",
+        "模拟推演中美前沿AI实验室在技术冲刺阶段的潜在竞争场景"
       ],
-      "ai_insight": "政策和法律约束的调整对平衡国防安全与可再生能源基础设施建设进度具有直接影响。",
-      "source_name": "Ars Technica Science",
-      "source_url": "https://arstechnica.com/science/2026/12/us-government-loosens-block-on-wind-power-approvals",
-      "published_at": "2026-12-08T20:14:43Z",
-      "importance": 2,
+      "ai_insight": "通过对长期前瞻性AI发展报告的阶段性复盘，行业得以理性审视大模型 scaling 路径中潜藏的技术瓶颈、地缘博弈与安全治理挑战。",
+      "source_name": "MIT Technology Review AI",
+      "source_url": "https://technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track",
+      "published_at": "2026-12-09T14:54:05Z",
+      "importance": 3,
       "tags": [
-        "清洁能源",
-        "风电",
-        "基础设施法",
-        "政策动态"
+        "人工智能",
+        "AGI",
+        "行业报告",
+        "技术预测"
       ],
       "extensions": {}
     },
     {
-      "id": "dffb78c814c98f33",
-      "category": "computing",
-      "related_categories": [],
-      "title_zh": "GitHub安全实验室推出gh secure扩展支持一键配置仓库安全设置",
-      "title_original": "Secure your repository in two minutes with gh secure",
-      "summary_zh": "GitHub安全实验室发布了免费的GitHub CLI扩展工具gh secure。拥有公共仓库管理员权限的用户可以通过该工具一次性配置分支保护、私密漏洞报告、带推送保护的密钥扫描、Dependabot警报及CodeQL代码扫描等五项核心安全功能。",
-      "key_points": [
-        "推出免费GitHub CLI扩展gh secure",
-        "支持一键开启公共仓库的五项核心安全保护设置"
+      "id": "18d7182990f7c71f",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
       ],
-      "ai_insight": "通过简化CLI工具的配置门槛，能够有效提升开源维护者在项目初期的整体供应链安全防护水平。",
-      "source_name": "GitHub Blog",
-      "source_url": "https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure",
-      "published_at": "2026-12-08T20:06:26Z",
-      "importance": 2,
+      "title_zh": "Linux 7.5内核将引入配置选项 简化NVIDIA GPU在Nouveau与Nova驱动间的切换",
+      "title_original": "Linux 7.5 To Add Option For Easily Selecting Between Nouveau & Nova For NVIDIA GPUs",
+      "summary_zh": "由NVIDIA和Red Hat共同开发的Nova DRM内核驱动正在持续构建中，Linux 7.5内核将引入全新配置选项，使用户能够在传统的Nouveau与现代Rust编写的Nova内核驱动之间进行轻松选择，同时Linux 7.5也将进一步整合Rust DRM基础设施。",
+      "key_points": [
+        "Linux 7.5内核将提供Nouveau与Nova驱动切换选项",
+        "Nova是Nvidia与Red Hat合作开发的现代Rust开源GPU驱动",
+        "Rust DRM基础设施在Linux内核中持续深化整合"
+      ],
+      "ai_insight": "随着大厂持续推动Rust语言进入内核关键图形子系统，Nvidia开源驱动的现代化演进正在显著改善Linux生态下的显卡支持体验。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/Linux-7.5-Nova-Rust-DRM",
+      "published_at": "2026-12-09T13:20:21Z",
+      "importance": 3,
       "tags": [
-        "GitHub",
-        "代码安全",
-        "开源生态",
-        "DevSecOps"
+        "半导体",
+        "Linux内核",
+        "Rust",
+        "NVIDIA驱动"
       ],
       "extensions": {}
     }

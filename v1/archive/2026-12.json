@@ -1,8 +1,17 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "updated_at": "2026-12-08T22:51:19Z",
+  "updated_at": "2026-12-09T23:01:28Z",
   "editions": [
+    {
+      "edition_id": "2026-12-10",
+      "date": "2026-12-10",
+      "generated_at": "2026-12-09T23:01:28Z",
+      "article_count": 20,
+      "headline_preview": "2026年12月10日全球科技简报：AI大模型与Agent框架优化、半导体安全监管升级及前沿科学突破",
+      "edition_path": "editions/2026-12/2026-12-10.json",
+      "content_sha256": "26590a40a0665b66c82296fdf2be3d42d4144cf56aa39ceefb6012c7c07d6506"
+    },
     {
       "edition_id": "2026-12-09",
       "date": "2026-12-09",

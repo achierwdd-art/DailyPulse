@@ -1,8 +1,51 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "updated_at": "2026-12-08T22:51:19Z",
+  "updated_at": "2026-12-09T23:01:28Z",
   "runs": [
+    {
+      "schema_version": 1,
+      "run_id": "2026-12-10-230105Z",
+      "edition_date": "2026-12-10",
+      "timezone": "Asia/Shanghai",
+      "status": "succeeded",
+      "started_at": "2026-12-09T23:01:05Z",
+      "finished_at": "2026-12-09T23:01:28Z",
+      "duration_seconds": 22.5,
+      "stage_durations": {
+        "fetch_seconds": 1.97,
+        "dedup_select_seconds": 3.03,
+        "llm_seconds": 17.48,
+        "publish_seconds": 0.0
+      },
+      "llm_provider": "gemini",
+      "llm_model": "gemini-3.5-flash-lite",
+      "retry_count": 0,
+      "sources_attempted": 26,
+      "sources_succeeded": 26,
+      "source_success_rate": 1.0,
+      "failed_sources": [],
+      "raw_fetched_count": 218,
+      "deduplicated_count": 205,
+      "candidates_sent_count": 65,
+      "selected_count": 20,
+      "category_counts": {
+        "ai": 3,
+        "semiconductor": 3,
+        "computing": 3,
+        "finance": 2,
+        "geopolitics": 3,
+        "science": 6
+      },
+      "usage": {
+        "input_tokens": 11921,
+        "output_tokens": 5701,
+        "thought_tokens": 0,
+        "cached_tokens": 0,
+        "total_tokens": 17622
+      },
+      "estimated_cost_usd": 0.017829
+    },
     {
       "schema_version": 1,
       "run_id": "2026-12-09-225050Z",
