@@ -1,8 +1,17 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "updated_at": "2026-12-09T23:01:28Z",
+  "updated_at": "2026-12-10T23:06:19Z",
   "editions": [
+    {
+      "edition_id": "2026-12-11",
+      "date": "2026-12-11",
+      "generated_at": "2026-12-10T23:06:19Z",
+      "article_count": 22,
+      "headline_preview": "全球科技与宏观要闻：Linux 7.5预告PQC支持，Anthropic加速代码代理，半导体与AI Infra持续演进",
+      "edition_path": "editions/2026-12/2026-12-11.json",
+      "content_sha256": "0496436381d5cb40facfcd9ff333a4f1d945baf28b61373312a999942bd73163"
+    },
     {
       "edition_id": "2026-12-10",
       "date": "2026-12-10",

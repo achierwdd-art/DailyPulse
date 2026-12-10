@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T23:01:28Z",
+  "updated_at": "2026-12-10T23:06:19Z",
   "timezone": "Asia/Shanghai",
-  "latest_edition_id": "2026-12-10",
-  "latest_date": "2026-12-10",
+  "latest_edition_id": "2026-12-11",
+  "latest_date": "2026-12-11",
   "latest_path": "latest.json",
-  "latest_edition_path": "editions/2026-12/2026-12-10.json",
+  "latest_edition_path": "editions/2026-12/2026-12-11.json",
   "latest_archive_month": "2026-12",
   "months_index_path": "archive/months.json",
   "status_path": "status/latest_run.json",
-  "article_count": 20,
-  "headline_preview": "2026年12月10日全球科技简报：AI大模型与Agent框架优化、半导体安全监管升级及前沿科学突破",
-  "content_sha256": "26590a40a0665b66c82296fdf2be3d42d4144cf56aa39ceefb6012c7c07d6506"
+  "article_count": 22,
+  "headline_preview": "全球科技与宏观要闻：Linux 7.5预告PQC支持，Anthropic加速代码代理，半导体与AI Infra持续演进",
+  "content_sha256": "0496436381d5cb40facfcd9ff333a4f1d945baf28b61373312a999942bd73163"
 }
