@@ -1,8 +1,17 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "updated_at": "2026-12-10T23:06:19Z",
+  "updated_at": "2026-12-11T22:58:30Z",
   "editions": [
+    {
+      "edition_id": "2026-12-12",
+      "date": "2026-12-12",
+      "generated_at": "2026-12-11T22:58:30Z",
+      "article_count": 20,
+      "headline_preview": "OpenAI发布GPT-6.3 Astra大模型，AMD推出AI Agent迁移工具MOAT",
+      "edition_path": "editions/2026-12/2026-12-12.json",
+      "content_sha256": "58294372bcac60bbde806a09cb1fd477b87a90f7739072c5d2b7424287e1aa23"
+    },
     {
       "edition_id": "2026-12-11",
       "date": "2026-12-11",

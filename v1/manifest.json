@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T23:06:19Z",
+  "updated_at": "2026-12-11T22:58:30Z",
   "timezone": "Asia/Shanghai",
-  "latest_edition_id": "2026-12-11",
-  "latest_date": "2026-12-11",
+  "latest_edition_id": "2026-12-12",
+  "latest_date": "2026-12-12",
   "latest_path": "latest.json",
-  "latest_edition_path": "editions/2026-12/2026-12-11.json",
+  "latest_edition_path": "editions/2026-12/2026-12-12.json",
   "latest_archive_month": "2026-12",
   "months_index_path": "archive/months.json",
   "status_path": "status/latest_run.json",
-  "article_count": 22,
-  "headline_preview": "全球科技与宏观要闻：Linux 7.5预告PQC支持，Anthropic加速代码代理，半导体与AI Infra持续演进",
-  "content_sha256": "0496436381d5cb40facfcd9ff333a4f1d945baf28b61373312a999942bd73163"
+  "article_count": 20,
+  "headline_preview": "OpenAI发布GPT-6.3 Astra大模型，AMD推出AI Agent迁移工具MOAT",
+  "content_sha256": "58294372bcac60bbde806a09cb1fd477b87a90f7739072c5d2b7424287e1aa23"
 }
