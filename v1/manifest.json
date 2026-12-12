@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T22:58:30Z",
+  "updated_at": "2026-12-12T22:55:54Z",
   "timezone": "Asia/Shanghai",
-  "latest_edition_id": "2026-12-12",
-  "latest_date": "2026-12-12",
+  "latest_edition_id": "2026-12-13",
+  "latest_date": "2026-12-13",
   "latest_path": "latest.json",
-  "latest_edition_path": "editions/2026-12/2026-12-12.json",
+  "latest_edition_path": "editions/2026-12/2026-12-13.json",
   "latest_archive_month": "2026-12",
   "months_index_path": "archive/months.json",
   "status_path": "status/latest_run.json",
   "article_count": 20,
-  "headline_preview": "OpenAI发布GPT-6.3 Astra大模型，AMD推出AI Agent迁移工具MOAT",
-  "content_sha256": "58294372bcac60bbde806a09cb1fd477b87a90f7739072c5d2b7424287e1aa23"
+  "headline_preview": "OpenAI发布旗舰模型GPT-6.3 Astra，英特尔下一代酷睿Ultra 9现身Geekbench",
+  "content_sha256": "81c6d7691caf1af112c9b3e2dbb0d05226edfedb77869870f40425d0fc2610d8"
 }

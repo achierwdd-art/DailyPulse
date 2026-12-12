@@ -1,8 +1,17 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "updated_at": "2026-12-11T22:58:30Z",
+  "updated_at": "2026-12-12T22:55:54Z",
   "editions": [
+    {
+      "edition_id": "2026-12-13",
+      "date": "2026-12-13",
+      "generated_at": "2026-12-12T22:55:54Z",
+      "article_count": 20,
+      "headline_preview": "OpenAI发布旗舰模型GPT-6.3 Astra，英特尔下一代酷睿Ultra 9现身Geekbench",
+      "edition_path": "editions/2026-12/2026-12-13.json",
+      "content_sha256": "81c6d7691caf1af112c9b3e2dbb0d05226edfedb77869870f40425d0fc2610d8"
+    },
     {
       "edition_id": "2026-12-12",
       "date": "2026-12-12",

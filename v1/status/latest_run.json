@@ -1,43 +1,49 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-12-225807Z",
-  "edition_date": "2026-12-12",
+  "run_id": "2026-12-13-225532Z",
+  "edition_date": "2026-12-13",
   "timezone": "Asia/Shanghai",
   "status": "succeeded",
-  "started_at": "2026-12-11T22:58:07Z",
-  "finished_at": "2026-12-11T22:58:30Z",
-  "duration_seconds": 22.77,
+  "started_at": "2026-12-12T22:55:32Z",
+  "finished_at": "2026-12-12T22:55:54Z",
+  "duration_seconds": 22.44,
   "stage_durations": {
-    "fetch_seconds": 2.91,
-    "dedup_select_seconds": 3.18,
-    "llm_seconds": 16.65,
+    "fetch_seconds": 2.67,
+    "dedup_select_seconds": 1.89,
+    "llm_seconds": 17.86,
     "publish_seconds": 0.0
   },
   "llm_provider": "gemini",
   "llm_model": "gemini-3.5-flash-lite",
   "retry_count": 0,
   "sources_attempted": 26,
-  "sources_succeeded": 26,
-  "source_success_rate": 1.0,
-  "failed_sources": [],
-  "raw_fetched_count": 194,
-  "deduplicated_count": 182,
+  "sources_succeeded": 25,
+  "source_success_rate": 0.9615,
+  "failed_sources": [
+    {
+      "source_id": "nature-news",
+      "category": "science",
+      "error": "<unknown>:15:4: not well-formed (invalid token)"
+    }
+  ],
+  "raw_fetched_count": 157,
+  "deduplicated_count": 143,
   "candidates_sent_count": 65,
   "selected_count": 20,
   "category_counts": {
-    "ai": 4,
+    "ai": 2,
     "semiconductor": 4,
     "computing": 4,
     "finance": 3,
-    "geopolitics": 2,
-    "science": 3
+    "geopolitics": 5,
+    "science": 2
   },
   "usage": {
-    "input_tokens": 10979,
-    "output_tokens": 5691,
+    "input_tokens": 11011,
+    "output_tokens": 5736,
     "thought_tokens": 0,
     "cached_tokens": 0,
-    "total_tokens": 16670
+    "total_tokens": 16747
   },
-  "estimated_cost_usd": 0.017521
+  "estimated_cost_usd": 0.017643
 }
