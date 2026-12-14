@@ -1,8 +1,17 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "updated_at": "2026-12-13T22:58:01Z",
+  "updated_at": "2026-12-14T23:11:23Z",
   "editions": [
+    {
+      "edition_id": "2026-12-15",
+      "date": "2026-12-15",
+      "generated_at": "2026-12-14T23:11:23Z",
+      "article_count": 20,
+      "headline_preview": "全球科技与宏观要闻：DeepSeek开源模型Coding得分飙升，谷歌发布Gemini Agent，半导体与AI Infra持续演进",
+      "edition_path": "editions/2026-12/2026-12-15.json",
+      "content_sha256": "312d48d45fd3072478d9dd5fd9a0fc26bc2a71996fc5cee500bc9046319fda7b"
+    },
     {
       "edition_id": "2026-12-14",
       "date": "2026-12-14",

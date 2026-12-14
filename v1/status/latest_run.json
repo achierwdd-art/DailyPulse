@@ -1,43 +1,54 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-14-225742Z",
-  "edition_date": "2026-12-14",
+  "run_id": "2026-12-15-231100Z",
+  "edition_date": "2026-12-15",
   "timezone": "Asia/Shanghai",
   "status": "succeeded",
-  "started_at": "2026-12-13T22:57:42Z",
-  "finished_at": "2026-12-13T22:58:01Z",
-  "duration_seconds": 19.0,
+  "started_at": "2026-12-14T23:11:00Z",
+  "finished_at": "2026-12-14T23:11:23Z",
+  "duration_seconds": 22.84,
   "stage_durations": {
-    "fetch_seconds": 1.76,
-    "dedup_select_seconds": 0.76,
-    "llm_seconds": 16.47,
+    "fetch_seconds": 1.74,
+    "dedup_select_seconds": 1.55,
+    "llm_seconds": 19.54,
     "publish_seconds": 0.0
   },
   "llm_provider": "gemini",
   "llm_model": "gemini-3.5-flash-lite",
-  "retry_count": 0,
+  "retry_count": 1,
   "sources_attempted": 26,
-  "sources_succeeded": 26,
-  "source_success_rate": 1.0,
-  "failed_sources": [],
-  "raw_fetched_count": 131,
-  "deduplicated_count": 121,
+  "sources_succeeded": 24,
+  "source_success_rate": 0.9231,
+  "failed_sources": [
+    {
+      "source_id": "cnbc-tech",
+      "category": "finance",
+      "error": "空订阅源"
+    },
+    {
+      "source_id": "cnbc-finance",
+      "category": "finance",
+      "error": "空订阅源"
+    }
+  ],
+  "raw_fetched_count": 168,
+  "deduplicated_count": 160,
   "candidates_sent_count": 65,
   "selected_count": 20,
   "category_counts": {
-    "ai": 3,
-    "semiconductor": 7,
-    "computing": 4,
+    "ai": 4,
+    "semiconductor": 6,
+    "computing": 2,
     "finance": 2,
-    "geopolitics": 0,
-    "science": 4
+    "geopolitics": 3,
+    "science": 3
   },
   "usage": {
-    "input_tokens": 11258,
-    "output_tokens": 5500,
+    "input_tokens": 11612,
+    "output_tokens": 5705,
     "thought_tokens": 0,
     "cached_tokens": 0,
-    "total_tokens": 16758
+    "total_tokens": 17317
   },
-  "estimated_cost_usd": 0.017127
+  "estimated_cost_usd": 0.017746
 }

@@ -1,0 +1,564 @@
+{
+  "schema_version": 1,
+  "edition_id": "2026-12-15",
+  "date": "2026-12-15",
+  "timezone": "Asia/Shanghai",
+  "generated_at": "2026-12-14T23:11:23Z",
+  "headline_preview": "全球科技与宏观要闻：DeepSeek开源模型Coding得分飙升，谷歌发布Gemini Agent，半导体与AI Infra持续演进",
+  "daily_overview": "今日全球科技与宏观焦点聚焦于AI模型与Agent的快速迭代。DeepSeek发布V4.1-Flash-1214，在编码测试中表现亮眼；微软开源Bash-only代理框架Freehand；谷歌推出Gemini Agent以强化跨应用协作。同时，半导体领域台积电规划3D堆叠SRAM以实现带宽跃升，开源社区实现多GPU显存共享，多项Linux内核更新与地缘政治动态也受到市场广泛关注。",
+  "stats": {
+    "sources_attempted": 26,
+    "sources_succeeded": 24,
+    "raw_fetched_count": 168,
+    "deduplicated_count": 160,
+    "candidates_sent_count": 65,
+    "selected_count": 20,
+    "llm_provider": "gemini",
+    "llm_model": "gemini-3.5-flash-lite",
+    "usage": {
+      "input_tokens": 11612,
+      "output_tokens": 5705,
+      "thought_tokens": 0,
+      "cached_tokens": 0,
+      "total_tokens": 17317
+    },
+    "estimated_cost_usd": 0.017746,
+    "duration_seconds": 22.84
+  },
+  "categories": [
+    {
+      "id": "ai",
+      "name": "人工智能",
+      "count": 4
+    },
+    {
+      "id": "semiconductor",
+      "name": "半导体",
+      "count": 6
+    },
+    {
+      "id": "computing",
+      "name": "计算机技术",
+      "count": 2
+    },
+    {
+      "id": "finance",
+      "name": "金融市场",
+      "count": 2
+    },
+    {
+      "id": "geopolitics",
+      "name": "国际政治",
+      "count": 3
+    },
+    {
+      "id": "science",
+      "name": "科学前沿",
+      "count": 3
+    }
+  ],
+  "articles": [
+    {
+      "id": "c16f698d42fe9b21",
+      "category": "ai",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "DeepSeek发布新一代V4.1-Flash-1214模型 编码基准测试表现大幅跃升",
+      "title_original": "DeepSeek’s cheapest AI model just beat GPT-6.2 Sol and Claude Opus 5.5 on a coding benchmark",
+      "summary_zh": "DeepSeek于周一发布DeepSeek-V4.1-Flash-1214，通过并行调用优化大幅减少了代理等待时间，且代币输出量无明显变化。在Terminal-Bench 4.1测试中，该模型得分从10月的39.2%跃升至61.1%，逼近OpenAI的GPT-6.2 Sol（61.5%）及Anthropic的Claude Opus 5.5（66.4%）。",
+      "key_points": [
+        "Terminal-Bench 4.1得分由10月的39.2%提升至61.1%。",
+        "优化并行调用显著缩短了代理等待时间，无需开发者修改代码。"
+      ],
+      "ai_insight": "DeepSeek以更低成本的模型逼近头部闭源旗舰表现，凸显了AI Infra与推理并行调化的工程效率对API经济的深远推动。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/deepseek-flash-parallel-calls",
+      "published_at": "2026-12-14T17:51:19Z",
+      "importance": 5,
+      "tags": [
+        "大模型",
+        "开源模型",
+        "AI Agent",
+        "基准测试"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "e21150abc9112db1",
+      "category": "semiconductor",
+      "related_categories": [
+        "science"
+      ],
+      "title_zh": "台积电规划至2029年通过3D堆叠SRAM实现830倍AI内存带宽飞跃",
+      "title_original": "TSMC targets 830x AI memory bandwidth leap by 2029 with 3D-stacked SRAM",
+      "summary_zh": "台积电正计划通过扩大的CoWoS封装、先进HBM基底芯片及垂直集成存储技术，推动未来AI加速器的内存带宽实现重大突破。目标在2029年达成830倍的AI内存带宽跃升，以满足下一代高性能AI芯片的严苛需求。",
+      "key_points": [
+        "目标到2029年实现AI内存带宽提升830倍。",
+        "依赖CoWoS封装、先进HBM基底与3D堆叠SRAM垂直集成技术。"
+      ],
+      "ai_insight": "随着算力规模扩展，存储墙成为AI硬件的瓶颈，3D垂直堆叠与先进封装将是决定下一代AI芯片性能的关键分水岭。",
+      "source_name": "Tom's Hardware",
+      "source_url": "https://tomshardware.com/tech-industry/artificial-intelligence/tsmc-targets-830x-ai-memory-bandwidth-leap-by-2029-with-3d-stacked-sram-cowos-roadmap-scales-to-24-hbm5e-stacks-on-massive-interposers-over-12-000-mm2",
+      "published_at": "2026-12-14T15:37:18Z",
+      "importance": 5,
+      "tags": [
+        "半导体",
+        "先进封装",
+        "AI芯片",
+        "台积电"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "eff205908f6e09fa",
+      "category": "finance",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "甲骨文股价因财报超预期及与谷歌、Meta达成新云服务合同而大幅上涨",
+      "title_original": "Oracle’s shares jump after earnings beat and new cloud deals",
+      "summary_zh": "甲骨文公布了超出市场预期的财务业绩，并宣布与谷歌和Meta达成全新的云服务合同。这向投资者释放了积极信号，显著提振了市场对其在人工智能云基础设施领域扩张势头的信心。",
+      "key_points": [
+        "甲骨文财报业绩超预期并斩获谷歌与Meta的新云服务合同。",
+        "新合作增强了投资者对甲骨文AI云计算业务增长的信心。"
+      ],
+      "ai_insight": "云厂商与互联网巨头在AI算力基础设施层面的大单频出，印证了企业级AI算力外包需求的持续强劲。",
+      "source_name": "MarketWatch",
+      "source_url": "https://marketwatch.com/story/oracles-shares-jump-after-earnings-beat-and-new-cloud-deals-4f4eb981?mod=mw_rss_topstories",
+      "published_at": "2026-12-14T21:30:00Z",
+      "importance": 4,
+      "tags": [
+        "金融",
+        "云计算",
+        "甲骨文",
+        "AI Infra"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "3439047483d3cc21",
+      "category": "finance",
+      "related_categories": [
+        "semiconductor"
+      ],
+      "title_zh": "分析师警告：新云服务商面临融资挑战 预示英伟达未来营收存在潜在风险",
+      "title_original": "Nvidia could be at ‘higher risk’ as neoclouds struggle with financing, an analyst says",
+      "summary_zh": "由于部分小型及新兴云服务商（Neoclouds）在外部融资方面遭遇困堵，某华尔街分析师已下调了对英伟达未来营收的预测。这表明AI算力基础设施的资金链健康度正受到资本市场的审慎评估。",
+      "key_points": [
+        "分析师因neoclouds融资困难而下调英伟达未来营收预期。",
+        "反映出中小AI算力云厂商面临资本开支压力。"
+      ],
+      "ai_insight": "AI淘金热中基础设施提供商的客户群现金流状况，正成为衡量整个半导体供应链景气度的重要风向标。",
+      "source_name": "MarketWatch",
+      "source_url": "https://marketwatch.com/story/nvidia-could-be-at-higher-risk-as-neoclouds-struggle-with-financing-an-analyst-says-27997abd?mod=mw_rss_topstories",
+      "published_at": "2026-12-14T21:25:00Z",
+      "importance": 4,
+      "tags": [
+        "金融",
+        "半导体",
+        "英伟达",
+        "云服务"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "e58edf4aa4e0a9e2",
+      "category": "geopolitics",
+      "related_categories": [
+        "finance",
+        "semiconductor"
+      ],
+      "title_zh": "美国跨党派参议员敦促立即停止向中国及东南亚出口英伟达AI芯片",
+      "title_original": "Senators push for an immediate halt of Nvidia AI chip sales to China and Southeast Asia",
+      "summary_zh": "由四名参议员组成的跨党派小组呼吁美国政府立即终止特定的出口许可证，彻底暂停英伟达向中国及东南亚地区销售AI芯片及相关服务器系统，以收紧高端半导体技术的出口管制。",
+      "key_points": [
+        "四名跨党派参议员联名人要求叫停特定出口许可证。",
+        "核心诉求是阻断英伟达AI芯片和服务器向中国及东南亚销售。"
+      ],
+      "ai_insight": "地缘政治博弈持续升级，半导体出口管制正在从单点打压向区域封锁和供应链穿透监管演变。",
+      "source_name": "MarketWatch",
+      "source_url": "https://marketwatch.com/story/senators-push-for-an-immediate-halt-of-nvidia-ai-chip-sales-to-china-and-southeast-asia-66c2ec36?mod=mw_rss_topstories",
+      "published_at": "2026-12-14T21:23:00Z",
+      "importance": 4,
+      "tags": [
+        "芯片管制",
+        "地缘政治",
+        "半导体",
+        "AI芯片"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "7440ca9187c7803c",
+      "category": "ai",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Meta发布Muse Ember 1.1：主打长文本低成本与高软件工程基准评分",
+      "title_original": "Muse Ember 1.1 vs. Claude Haiku 5.5: More accurate at a fifth of the cost",
+      "summary_zh": "Meta发布了低成本轻量化AI模型Muse Ember的第二代版本Muse Ember 1.1。由于Meta不针对长请求收取额外费用，该模型在Terminal-Bench测试中得分达到54分，超越Claude Haiku 5.5的33.3分，成为处理软件工程和系统任务的更具性价比选择。",
+      "key_points": [
+        "Muse Ember 1.1在Terminal-Bench上得分54分，优于Claude Haiku 5.5的33.3分。",
+        "Meta针对长请求不加收费用的策略提升了其性价比优势。"
+      ],
+      "ai_insight": "大厂在低成本模型领域的竞争已深入至软件工程基准与长文本定价策略，轻量级Agent的边际成本持续下探。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/muse-ember-claude-haiku",
+      "published_at": "2026-12-14T20:14:14Z",
+      "importance": 4,
+      "tags": [
+        "大模型",
+        "开源",
+        "AI Agent"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "2c8bc51574567721",
+      "category": "ai",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "谷歌全新Gemini Agent正式在美加澳韩Gemini应用中推送",
+      "title_original": "The free Gemini Agent begins rolling out in Gemini app today",
+      "summary_zh": "谷歌开始在其Gemini应用中向美国、加拿大、澳大利亚和韩国用户推送全新的Gemini Agent。该主动型对话助手支持跨移动端、网页端及桌面端的连续单聊会话，主打跨应用协作与多步骤复杂操作，标志着谷歌在智能助手领域的又一次重要产品重构。",
+      "key_points": [
+        "Gemini Agent支持跨应用与多步骤操作，提供连续单聊体验。",
+        "首批在美、加、澳、韩四国的Gemini应用中推送。"
+      ],
+      "ai_insight": "大厂智能助手正加速向全平台、多步骤调用的主动式Agent演进，操作系统级AI交互生态的竞争日益白热化。",
+      "source_name": "Ars Technica AI",
+      "source_url": "https://arstechnica.com/ai/2026/12/the-free-gemini-agent-begins-rolling-out-in-gemini-app-today",
+      "published_at": "2026-12-14T17:00:04Z",
+      "importance": 4,
+      "tags": [
+        "AI Agent",
+        "大模型",
+        "Google"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "1bbfacbf7e00fdfc",
+      "category": "semiconductor",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "NVIDIA TensorRT LLM助力Vera Rubin架构在MLPerf v6.1中实现最快强化学习训练",
+      "title_original": "NVIDIA TensorRT LLM Delivers Fastest MLPerf v6.1 RL Training on NVIDIA Vera Rubin",
+      "summary_zh": "在MLPerf Training v6.1基准测试中，采用Nvidia TensorRT LLM作为 rollout 引擎的提交方案在Nvidia Vera Rubin平台上，在56、64及1,024卡规模的GRPO强化学习基准测试中创下了最快训练纪录。TensorRT LLM集成了飞行中权重更新、暂停/恢复生成及代理训练API等强化学习核心功能。",
+      "key_points": [
+        "TensorRT LLM在Vera Rubin上取得MLPerf v6.1最快RL训练成绩。",
+        "支持飞行中权重更新及强化学习工作流所需的核心API。"
+      ],
+      "ai_insight": "硬件与推理引擎的深度协同正在加速大模型强化学习（RL）训练的工程落地，Vera Rubin展现出强悍的端到端吞吐能力。",
+      "source_name": "NVIDIA Technical Blog",
+      "source_url": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin",
+      "published_at": "2026-12-14T17:00:00Z",
+      "importance": 4,
+      "tags": [
+        "TensorRT",
+        "GPU",
+        "AI Infra",
+        "强化学习"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "bd6c4ea2d6e6ae2e",
+      "category": "computing",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "微软开源实验性Bash代理框架Freehand 赋予AI模型更高操作自主权",
+      "title_original": "“Mainstream harnesses have grown heavy”: Microsoft open-sourced a Bash-only agent that outscores Claude Code and Codex",
+      "summary_zh": "微软与三所中国高校的研究团队联合开源了实验性代理框架Freehand，旨在赋予AI模型更高的任务自主权，减少传统复杂harness的约束。自12月1日发布以来，该GitHub仓库已收获超过11,000个星标和900次fork，成为近期增长最快的开源新项目之一。",
+      "key_points": [
+        "Freehand采用Bash-only设计，减少了传统代理框架的冗余约束。",
+        "发布两周内获得超过11,000个GitHub星标。"
+      ],
+      "ai_insight": "剥离重型harness并回归简洁的Bash交互，代表了当前AI工程界对提升智能体执行效率与自主性的一次重要架构精简实践。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/microsoft-freehand-agent-harness",
+      "published_at": "2026-12-14T16:02:30Z",
+      "importance": 4,
+      "tags": [
+        "开源",
+        "AI Agent",
+        "AI Infra"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "242bdb7ae203c13d",
+      "category": "geopolitics",
+      "related_categories": [
+        "ai",
+        "finance"
+      ],
+      "title_zh": "G20峰会在佛罗里达州举行 人工智能与宏观经济政策成核心议题",
+      "title_original": "Trump hosts G20 summit in Florida. And, White House holds a 'hearing' for Lisa Cook",
+      "summary_zh": "全球领导人齐聚佛罗里达州参加G20峰会，重点围绕人工智能治理、地缘经济及宏观金融等关键议题展开讨论。与此同时，白宫举行了针对美联储理事丽莎·库克（Lisa Cook）的听证会。",
+      "key_points": [
+        "G20峰会将人工智能治理和关键宏观议题列为核心讨论内容。",
+        "白宫同期就美联储理事任免问题举行听证会。"
+      ],
+      "ai_insight": "人工智能已正式上升至全球最高级别多边外交议程，多国对前沿AI的安全监管与跨境治理协同正在加速形成。",
+      "source_name": "NPR World",
+      "source_url": "https://npr.org/2026/12/14/g-s1-159140/up-first-newsletter-g20-summit-congress-lisa-cook-white-house-hearing",
+      "published_at": "2026-12-14T12:02:02Z",
+      "importance": 4,
+      "tags": [
+        "地缘政治",
+        "宏观经济",
+        "人工智能"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "a5d2413de4f4855e",
+      "category": "ai",
+      "related_categories": [
+        "geopolitics"
+      ],
+      "title_zh": "谷歌拟1000万美元收购破产的精神航空员工数据用于训练AI引发劳工强烈反对",
+      "title_original": "AI vultures devour remains of bankrupt companies and feast on employee data",
+      "summary_zh": "精神航空（Spirit Airlines）破产后，谷歌提议以1000万美元收购其包含员工邮件、人事记录等在内的海量企业数据用于训练AI模型。此举遭到飞行员、空乘人员及工会代表的强烈反对，他们担忧隐私泄露及航空安全飞行报告的保密性受到损害。",
+      "key_points": [
+        "谷歌拟以1000万美元收购破产的精神航空企业数据用于AI训练。",
+        "工会与员工强烈反对，担忧隐私外泄及飞行安全报告受影响。"
+      ],
+      "ai_insight": "企业破产资产中的员工隐私和敏感数据正成为AI厂商争夺的新标的，这引发了严峻的法律合规与劳工伦理争议。",
+      "source_name": "Ars Technica AI",
+      "source_url": "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data",
+      "published_at": "2026-12-14T12:00:59Z",
+      "importance": 4,
+      "tags": [
+        "AI伦理",
+        "数据合规",
+        "大模型"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "8d7bf819ea2aad7e",
+      "category": "science",
+      "related_categories": [],
+      "title_zh": "科研团队成功利用DNA四面体精确控制原子级金纳米团簇数量",
+      "title_original": "DNA tetrahedra carry controlled numbers of atomically precise gold nanoclusters",
+      "summary_zh": "来自格勒诺布尔CEA与高级生物学研究所的研究团队成功构建出能够携带零、一、二、三或四个原子级精确金纳米团簇的DNA四面体结构。相关研究成果已发表在《生物大分子》（Biomacromolecules）上，实现了在三维空间中对纳米颗粒的原子级精确控制。",
+      "key_points": [
+        "研发出携带精准数量（0至4个）金纳米团簇的DNA四面体。",
+        "实现了三维空间中纳米级组件的原子级精确控制。"
+      ],
+      "ai_insight": "DNA纳米技术的精准自组装为分子级光电器件制造和靶向药物递送提供了高度可控的底层搭建工具。",
+      "source_name": "Phys.org",
+      "source_url": "https://phys.org/news/2026-12-dna-tetrahedra-atomically-precise-gold.html",
+      "published_at": "2026-12-14T22:20:01Z",
+      "importance": 3,
+      "tags": [
+        "科学前沿",
+        "纳米技术",
+        "DNA"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "6d97e039d4106e53",
+      "category": "computing",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "OpenCode母公司推出Psychoscript 旨在解决AI编码代理重复编写代码问题",
+      "title_original": "OpenCode wants to stop AI coding agents from rewriting the same code over and over",
+      "summary_zh": "开发流行开源编码代理OpenCode的公司Anomaly推出了一项新实验，利用独立开源的JavaScript解释器Psychoscript，允许AI编码代理在调试顽固bug时将常用辅助函数编写一次并重复调用，避免重复生成相同代码。",
+      "key_points": [
+        "基于Psychoscript解释器，防止代理在调试中反复重写相同代码。",
+        "由OpenCode背后的Anomaly公司开源孵化。"
+      ],
+      "ai_insight": "通过引入可执行脚本沙箱来规范和持久化AI代理生成的逻辑片段，是提升编程Agent长程任务稳定性的有效架构创新。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/opencode-persistent-javascript-repl",
+      "published_at": "2026-12-14T22:01:27Z",
+      "importance": 3,
+      "tags": [
+        "AI Agent",
+        "开源",
+        "JavaScript"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "8dcc5f21f5c3394b",
+      "category": "science",
+      "related_categories": [],
+      "title_zh": "阿尔托大学研究人员开发利用光改变超薄金属表面结构颜色的新技术",
+      "title_original": "Light changes the color of ultrathin metal surfaces by shifting nanoscale gaps",
+      "summary_zh": "阿尔托大学安东·库齐克（Anton Kuzyk）教授团队开发了一种基于等离激元表面利用光作为可编程工具来改变金属纳米结构间距的方法，突破了传统超薄金属表面光学属性在制造时即被固定死的局限。相关成果发表于《先进功能材料》。",
+      "key_points": [
+        "利用光作为编程工具动态调整金属结构间距，实现结构色改变。",
+        "突破了传统等离激元表面光学属性静态固定的限制。"
+      ],
+      "ai_insight": "动态可编程结构色材料在光学显示、动态伪装及新型光学传感器领域具有广阔的工程应用前景。",
+      "source_name": "Phys.org",
+      "source_url": "https://phys.org/news/2026-12-ultrathin-metal-surfaces-shifting-nanoscale.html",
+      "published_at": "2026-12-14T22:00:03Z",
+      "importance": 3,
+      "tags": [
+        "科学前沿",
+        "材料科学",
+        "光学"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "e18f2bc383b10539",
+      "category": "semiconductor",
+      "related_categories": [],
+      "title_zh": "英特尔Nova Lake桌面处理器曝光：原生支持DDR5-8000 高端内存套件售价高昂",
+      "title_original": "Intel Nova Lake CPUs unlock native DDR5-8000, but 32GB kits start at $710",
+      "summary_zh": "根据泄露的主板原理图显示，英特尔下一代Nova Lake桌面处理器将原生支持DDR5-8000高频内存。伴随极高的数据传输速率，初期32GB内存套件的市场售价预计将达到710美元起步，高频内存成本可能超越旗舰CPU本身。",
+      "key_points": [
+        "英特尔Nova Lake下一代CPU将原生支持DDR5-8000。",
+        "32GB高频内存套件起售价高达710美元。"
+      ],
+      "ai_insight": "内存频率向8000MT/s以上迈进对消费级平台带宽瓶颈有一定缓解作用，但高昂的初期溢价限制了高端平台的普及速度。",
+      "source_name": "Tom's Hardware",
+      "source_url": "https://tomshardware.com/pc-components/cpus/intel-nova-lake-cpus-unlock-native-ddr5-8000-your-ram-could-cost-more-than-the-cpu",
+      "published_at": "2026-12-14T20:00:00Z",
+      "importance": 3,
+      "tags": [
+        "处理器",
+        "内存",
+        "半导体",
+        "英特尔"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "8802f5570f40d42b",
+      "category": "science",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "结构生物学专家穆罕默德·阿尔库拉希谈AI时代的科学研究范式转变",
+      "title_original": "A Protein-Folding Expert Would Like a Word With Mathematicians",
+      "summary_zh": "哥伦比亚大学计算生物学家、蛋白质折叠专家穆罕默德·阿尔库拉希（Mohammed AlQuraishi）在接受采访时，分享了他在经历结构生物学“AI大地震”后的思考，探讨了模型可解释性、前沿科学边界以及在人工智能新时代下如何重新定义科学研究。",
+      "key_points": [
+        "探讨了AI大模型在结构生物学与蛋白质折叠领域的颠覆性影响。",
+        "关注算法的可解释性及科学方法论的演变。"
+      ],
+      "ai_insight": "AI驱动的科学研究（AI for Science）正迫使传统科研人员从数据测算转向对模型黑盒机制的可解释性追求。",
+      "source_name": "Quanta Magazine",
+      "source_url": "https://quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214",
+      "published_at": "2026-12-14T14:50:19Z",
+      "importance": 3,
+      "tags": [
+        "科学前沿",
+        "蛋白质折叠",
+        "AI for Science"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "6c2f2c0ddaea5918",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Linux内核提议引入NANA与waitid_batch系统调用 显著减少系统调用次数",
+      "title_original": "NANA Proposed For Linux In Up to 128x Fewer System Calls With waitid_batch()",
+      "summary_zh": "Linux内核开发者提议引入嵌套活动通知聚合器（NANA）及waitid_batch()系统调用，作为waitid()的高效替代方案。此项优化最高可将系统调用次数减少达128倍，大幅提升多任务处理效率。",
+      "key_points": [
+        "Linux内核提出NANA与waitid_batch()系统调用提案。",
+        "最多可减少128倍的系统调用，优化内核性能。"
+      ],
+      "ai_insight": "持续优化底层系统调用开销对于高并发服务器和大规模AI任务调度的系统吞吐量具有基础性的性能提升意义。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/Linux-NANA-waitid-batch",
+      "published_at": "2026-12-14T14:05:12Z",
+      "importance": 3,
+      "tags": [
+        "Linux",
+        "操作系统",
+        "性能优化"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "5fbb5e3c3d5affa1",
+      "category": "geopolitics",
+      "related_categories": [],
+      "title_zh": "以色列新政府打破前总理内塔尼亚胡立场 启动10月7日袭击事件独立调查",
+      "title_original": "Breaking with Netanyahu, Israel's new government launches Oct. 7 inquiry",
+      "summary_zh": "在哈马斯从加沙发动袭击三年后，以色列新任总理加迪·爱森科特（Gadi Eisenkot）正式启动了针对该国情报和军事失职的长期延宕的独立调查，此举打破了前总理内塔尼亚胡的反对立场。",
+      "key_points": [
+        "以色列新总理爱森科特启动对10月7日情报失职的独立调查。",
+        "该调查打破了此前内塔尼亚胡政府的搁置立场。"
+      ],
+      "ai_insight": "以色列政坛的更迭与独立调查的重启，将对中东地区的地缘政治走向及内政安全产生深远影响。",
+      "source_name": "NPR World",
+      "source_url": "https://npr.org/2026/12/14/nx-s1-6078064/israels-new-govt-oct-7-inquiry",
+      "published_at": "2026-12-14T12:42:40Z",
+      "importance": 3,
+      "tags": [
+        "地缘政治",
+        "中东局势"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "358c3f40e0127267",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "开源项目VRAMShare实现单台Linux电脑中Nvidia与AMD GPU直接共享显存",
+      "title_original": "Dev's open-source program lets Nvidia and AMD GPUs share VRAM directly in one PC",
+      "summary_zh": "开发者Kamil Skowron推出开源程序VRAMShare，允许单台Linux PC中的Nvidia和AMD Radeon显卡绕过系统内存，实现显存（VRAM）的直接共享。该技术为混合硬件环境下的内存扩展提供了新的软件级解决方案。",
+      "key_points": [
+        "VRAMShare让Nvidia和AMD GPU在Linux系统下实现直接显存共享。",
+        "整个过程无需经过系统主内存（System RAM）。"
+      ],
+      "ai_insight": "跨品牌硬件的显存打通拓展了本地异构计算的边界，对于预算有限的开发者在本地运行大模型具有极高的实用价值。",
+      "source_name": "Tom's Hardware",
+      "source_url": "https://tomshardware.com/pc-components/gpus/devs-open-source-program-lets-nvidia-and-amd-gpus-share-vram-directly-in-one-pc-rtx-3080-and-radeon-rx-6800-xt-train-an-ai-model-20-percent-faster-by-skipping-system-ram-using-vramshare",
+      "published_at": "2026-12-14T11:05:00Z",
+      "importance": 3,
+      "tags": [
+        "开源",
+        "GPU",
+        "Linux",
+        "半导体"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "83cfd7ce507b6680",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "开源项目Open-IOV-RS实现单张RTX 3090分割为四个虚拟机且无需vGPU授权",
+      "title_original": "Open-source project splits one GeForce RTX 3090 between four virtual machines without Nvidia’s vGPU license",
+      "summary_zh": "Open-IOV-RS作为Open-IOV的Rust分支版本正式推出，允许用户在不使用Nvidia官方vGPU授权、仅依靠官方驱动的情况下，将一张GeForce RTX 3090显卡切分给四个虚拟机共同使用。",
+      "key_points": [
+        "基于Rust开发的Open-IOV-RS可将单张RTX 3090拆分给四个VM。",
+        "无需官方vGPU许可证即可使用原厂驱动运行。"
+      ],
+      "ai_insight": "该项目有效降低了边缘及中小团队构建多虚拟机GPU虚拟化环境的硬件与授权成本。",
+      "source_name": "Tom's Hardware",
+      "source_url": "https://tomshardware.com/pc-components/gpus/open-source-project-splits-one-geforce-rtx-3090-between-four-virtual-machines-without-nvidias-vgpu-license-developers-tests-show-near-passthrough-cuda-speed-but-a-third-less-opengl-performance",
+      "published_at": "2026-12-14T10:05:00Z",
+      "importance": 3,
+      "tags": [
+        "Rust",
+        "虚拟化",
+        "GPU",
+        "开源"
+      ],
+      "extensions": {}
+    }
+  ]
+}

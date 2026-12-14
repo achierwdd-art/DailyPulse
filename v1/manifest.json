@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T22:58:01Z",
+  "updated_at": "2026-12-14T23:11:23Z",
   "timezone": "Asia/Shanghai",
-  "latest_edition_id": "2026-12-14",
-  "latest_date": "2026-12-14",
+  "latest_edition_id": "2026-12-15",
+  "latest_date": "2026-12-15",
   "latest_path": "latest.json",
-  "latest_edition_path": "editions/2026-12/2026-12-14.json",
+  "latest_edition_path": "editions/2026-12/2026-12-15.json",
   "latest_archive_month": "2026-12",
   "months_index_path": "archive/months.json",
   "status_path": "status/latest_run.json",
   "article_count": 20,
-  "headline_preview": "AMD发布FastFlowLM 1.0.16，百度被曝使用B300训练大模型，F1赛车2028年引入GPU仿真",
-  "content_sha256": "216a7b997e85c0d47a4d2c6c0e6b12a58293ba717805369cebe6e2f8adb15460"
+  "headline_preview": "全球科技与宏观要闻：DeepSeek开源模型Coding得分飙升，谷歌发布Gemini Agent，半导体与AI Infra持续演进",
+  "content_sha256": "312d48d45fd3072478d9dd5fd9a0fc26bc2a71996fc5cee500bc9046319fda7b"
 }
