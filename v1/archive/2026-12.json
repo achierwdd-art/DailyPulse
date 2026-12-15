@@ -1,8 +1,17 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "updated_at": "2026-12-14T23:11:23Z",
+  "updated_at": "2026-12-15T23:05:50Z",
   "editions": [
+    {
+      "edition_id": "2026-12-16",
+      "date": "2026-12-16",
+      "generated_at": "2026-12-15T23:05:50Z",
+      "article_count": 22,
+      "headline_preview": "2026年12月16日全球科技与宏观要闻速览：AI Agent决策模型、开源工具及算力基础设施迎来密集更新。",
+      "edition_path": "editions/2026-12/2026-12-16.json",
+      "content_sha256": "cd7833ea8f7a1798929a09d39ccca12dace8e4e3f85c1f6c56c3cb390e0fb5d9"
+    },
     {
       "edition_id": "2026-12-15",
       "date": "2026-12-15",
