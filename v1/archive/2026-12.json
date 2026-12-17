@@ -1,8 +1,17 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "updated_at": "2026-12-16T22:26:54Z",
+  "updated_at": "2026-12-17T22:26:43Z",
   "editions": [
+    {
+      "edition_id": "2026-12-18",
+      "date": "2026-12-18",
+      "generated_at": "2026-12-17T22:26:43Z",
+      "article_count": 20,
+      "headline_preview": "全球科技与宏观动态速览：AI多模型协作、开源模型演进、硬件升级及相关地缘政治博弈",
+      "edition_path": "editions/2026-12/2026-12-18.json",
+      "content_sha256": "de41860c181e7904612ee4e085920ba3bc0bc4c9376be13a917d2b5bdbc62d1a"
+    },
     {
       "edition_id": "2026-12-17",
       "date": "2026-12-17",

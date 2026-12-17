@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "edition_id": "2026-12-18",
+  "date": "2026-12-18",
+  "timezone": "Asia/Shanghai",
+  "generated_at": "2026-12-17T22:26:43Z",
+  "headline_preview": "全球科技与宏观动态速览：AI多模型协作、开源模型演进、硬件升级及相关地缘政治博弈",
+  "daily_overview": "当日科技与宏观焦点涵盖多个领域：AI领域中多模型协作网络（如Claude与Gemini协同）及开源模型持续推进；半导体与计算领域出现Linux内核更新、GCC编译器升级及多款高性能软硬件产品发布；同时，美国国会针对芯片出口管制的听证会与地缘政治动态亦备受关注。",
+  "stats": {
+    "sources_attempted": 26,
+    "sources_succeeded": 26,
+    "raw_fetched_count": 213,
+    "deduplicated_count": 196,
+    "candidates_sent_count": 65,
+    "selected_count": 20,
+    "llm_provider": "gemini",
+    "llm_model": "gemini-3.5-flash-lite",
+    "usage": {
+      "input_tokens": 12015,
+      "output_tokens": 4623,
+      "thought_tokens": 0,
+      "cached_tokens": 0,
+      "total_tokens": 16638
+    },
+    "estimated_cost_usd": 0.015162,
+    "duration_seconds": 19.93
+  },
+  "categories": [
+    {
+      "id": "ai",
+      "name": "人工智能",
+      "count": 6
+    },
+    {
+      "id": "semiconductor",
+      "name": "半导体",
+      "count": 3
+    },
+    {
+      "id": "computing",
+      "name": "计算机技术",
+      "count": 3
+    },
+    {
+      "id": "finance",
+      "name": "金融市场",
+      "count": 3
+    },
+    {
+      "id": "geopolitics",
+      "name": "国际政治",
+      "count": 3
+    },
+    {
+      "id": "science",
+      "name": "科学前沿",
+      "count": 2
+    }
+  ],
+  "articles": [
+    {
+      "id": "36a2bee0da9967d0",
+      "category": "ai",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Letta研究显示：Claude与Gemini联合构建的代理集群提升了解码速度",
+      "title_original": "Claude and Gemini worked better together — Letta’s agent swarm shows why",
+      "summary_zh": "Letta研究发现，将Anthropic的Claude Opus 5.5与Google的Gemini 4 Carbon相结合的代理集群，在六小时内将vLLM解码速度提升了11.5%，优于单一模型及同构集群表现。该初创公司正探索通过分布式上下文提升长周期任务性能。",
+      "key_points": [
+        "混合代理集群将vLLM解码速度提升11.5%。",
+        "表现超过全Claude、全Gemini或单模型代理。"
+      ],
+      "ai_insight": "多模型异构协作展现出超越单一闭源大模型的潜力，通过水平上下文扩展优化推理效率是当前工程探索的重要方向。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/letta-multi-model-swarm",
+      "published_at": "2026-12-17T19:27:54Z",
+      "importance": 5,
+      "tags": [
+        "AI Agent",
+        "大模型",
+        "开源生态",
+        "vLLM"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "035b2991b218e0b0",
+      "category": "science",
+      "related_categories": [],
+      "title_zh": "瑞典查尔姆斯理工大学在极低温下取得突破，为互联量子计算机铺平道路",
+      "title_original": "Extreme cold advance paves the way for interconnected quantum computers",
+      "summary_zh": "瑞典查尔姆斯理工大学的研究人员在极低温环境下取得重要进展，朝将多台量子计算机连接成网络迈出了关键一步，这被认为是实现未来大规模量子计算的关键解决方案。",
+      "key_points": [
+        "查尔姆斯理工大学实现极低温量子互联突破。",
+        "为未来构建大规模量子计算网络奠定基础。"
+      ],
+      "ai_insight": "量子计算的扩展性瓶颈正在通过分布式量子网络架构逐步攻克，为未来算力跃升提供可能。",
+      "source_name": "Phys.org",
+      "source_url": "https://phys.org/news/2026-12-extreme-cold-advance-paves-interconnected.html",
+      "published_at": "2026-12-17T22:00:04Z",
+      "importance": 4,
+      "tags": [
+        "量子计算",
+        "前沿科学",
+        "极低温物理"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "ad148c1b398cd49c",
+      "category": "finance",
+      "related_categories": [
+        "semiconductor"
+      ],
+      "title_zh": "Nvidia股价录得CEO重任以来的最大单日涨幅",
+      "title_original": "Nvidia’s stock books its biggest gain since the day of Jensen Huang’s return as CEO",
+      "summary_zh": "受传闻中的Anthropic芯片合作协议以及半导体板块整体热情的推动，Nvidia股价在周四攀升，创下自黄仁勋重任CEO以来的最大单日涨幅。",
+      "key_points": [
+        "Nvidia股价大幅上涨，创近期最大单日涨幅。",
+        "市场对新芯片合作及半导体前景保持乐观。"
+      ],
+      "ai_insight": "大模型厂商与算力巨头的深度绑定持续提振资本市场对AI芯片产业链的信心。",
+      "source_name": "MarketWatch",
+      "source_url": "https://marketwatch.com/story/nvidias-stock-is-on-track-for-its-biggest-gain-since-the-day-of-jensen-huangs-return-759828c6?mod=mw_rss_topstories",
+      "published_at": "2026-12-17T21:44:00Z",
+      "importance": 4,
+      "tags": [
+        "Nvidia",
+        "股市",
+        "半导体",
+        "商业合作"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "36f84f9108477ab9",
+      "category": "geopolitics",
+      "related_categories": [
+        "semiconductor",
+        "finance"
+      ],
+      "title_zh": "美国商务部长卢特尼克在听证会上驳斥芯片流向中国指控",
+      "title_original": "US commerce secretary rejects blame for Nvidia chips going to China in fiery hearing",
+      "summary_zh": "美国商务部长霍华德·卢特尼克在参议院银行委员会的激烈听证会上，驳斥了有关Nvidia芯片流向中国的指责，称参议员引用了“假新闻”，引发了激烈的两党唇枪舌剑。",
+      "key_points": [
+        "卢特尼克出席参议院听证会并否认相关芯片流向指控。",
+        "听证会现场气氛激烈，面临共和党议员批评。"
+      ],
+      "ai_insight": "半导体出口管制与供应链审查已演变为高强度的政治博弈，出口合规监管持续面临国会严厉审视。",
+      "source_name": "BBC World News",
+      "source_url": "https://bbc.co.uk/news/articles/c5dj11rl8jz9o?at_campaign=rss&at_medium=RSS",
+      "published_at": "2026-12-17T21:20:29Z",
+      "importance": 4,
+      "tags": [
+        "芯片管制",
+        "地缘政治",
+        "商务部",
+        "Nvidia"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "3e44f5390e74e7d6",
+      "category": "computing",
+      "related_categories": [],
+      "title_zh": "OpenCode发布2.6.0版本：放弃Electron转用Rust，宣称性能提升百倍",
+      "title_original": "OpenCode ditches Electron for Rust and claims its desktop app is up to 100x faster",
+      "summary_zh": "OpenCode 2.6.0版本正式发布，全面放弃Electron，转为基于Rune构建的原生Rust桌面应用。官方称性能最高提升100倍，内存占用显著降低，安装包体积减少40%。",
+      "key_points": [
+        "从Electron重构为原生Rust桌面应用。",
+        "宣称性能提升达100倍，内存占用大幅减少。"
+      ],
+      "ai_insight": "桌面应用领域的“去Electron化”趋势延续，Rust与WebAssembly的结合正成为构建高性能跨平台工具的主流选择。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/opencode-rust-desktop-rewrite",
+      "published_at": "2026-12-17T21:07:15Z",
+      "importance": 4,
+      "tags": [
+        "Rust",
+        "Electron",
+        "桌面应用",
+        "性能优化"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "47a4144a0c05fe2f",
+      "category": "finance",
+      "related_categories": [
+        "geopolitics"
+      ],
+      "title_zh": "MarketWatch：AI投资热潮推高美国关键进口商品成本",
+      "title_original": "The AI boom is driving up the cost of critical U.S. imports at the fastest pace on record",
+      "summary_zh": "受2025年关税政策及地缘政治引发的油价上涨影响，美国通胀压力持续。MarketWatch分析指出，当前由人工智能驱动的历史性投资热潮，正进一步以史上最快速度推高美国关键进口商品的成本。",
+      "key_points": [
+        "AI投资热潮加速推高关键进口商品成本。",
+        "叠加前期关税及能源价格波动共同加剧通胀。"
+      ],
+      "ai_insight": "AI基础设施建设的大规模资本开支正在对宏观供应链和实体经济通胀产生外溢效应。",
+      "source_name": "MarketWatch",
+      "source_url": "https://marketwatch.com/story/ai-boom-is-driving-up-the-cost-of-critical-u-s-imports-at-the-fastest-pace-on-record-fc3c0416?mod=mw_rss_topstories",
+      "published_at": "2026-12-17T20:34:00Z",
+      "importance": 4,
+      "tags": [
+        "宏观经济",
+        "通胀",
+        "AI投资",
+        "供应链"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "5399dd02a1606f3e",
+      "category": "ai",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Meta面向开发者开放Muse实时语音模型",
+      "title_original": "Meta makes the voice model that powers Muse available to developers",
+      "summary_zh": "Meta周四宣布将Muse实时语音模型（即Muse语音助手的底层语音模型）通过Meta Model API以及LiveKit和Pipecat向开发者开放。Meta表示，该模型基准性能接近Google的Gemini Live 1，并具备成本优势。",
+      "key_points": [
+        "Muse Realtime Voice正式向开发者开放。",
+        "支持Meta Model API、LiveKit与Pipecat集成。"
+      ],
+      "ai_insight": "语音到语音实时模型的商业化进程加速，Meta通过开放API进一步丰富了开发者的实时交互技术栈。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/meta-muse-realtime-voice",
+      "published_at": "2026-12-17T18:00:00Z",
+      "importance": 4,
+      "tags": [
+        "语音模型",
+        "API",
+        "Meta",
+        "AI Infra"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "23899f6c7072b831",
+      "category": "ai",
+      "related_categories": [
+        "semiconductor"
+      ],
+      "title_zh": "NVIDIA推出基于PyTorch的可微调模型Nemotron 3.5 Decision",
+      "title_original": "Fine-Tune NVIDIA Nemotron 3.5 Decision with PyTorch",
+      "summary_zh": "NVIDIA发布了Nemotron 3.5 Decision，这是一款全新的开源、可后训练的80亿参数模型，旨在根据特定领域的类别和标准对金融新闻、财报及网络安全事件等标题进行分类和评分。",
+      "key_points": [
+        "模型拥有80亿参数，支持后训练微调。",
+        "专注于对金融和安全等领域的工作流进行决策分类。"
+      ],
+      "ai_insight": "针对垂直领域的开源小参数模型正在成为企业级定制化AI工作流的重要基础设施。",
+      "source_name": "NVIDIA Technical Blog",
+      "source_url": "https://developer.nvidia.com/blog/fine-tune-nvidia-nemotron-3-5-decision-with-pytorch",
+      "published_at": "2026-12-17T18:00:00Z",
+      "importance": 4,
+      "tags": [
+        "开源模型",
+        "PyTorch",
+        "NVIDIA",
+        "AI Infra"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "8483b1efd9a4276f",
+      "category": "ai",
+      "related_categories": [
+        "semiconductor"
+      ],
+      "title_zh": "NVIDIA推出Torch-TensorRT-RTX以降低RTX GPU上扩散模型延迟",
+      "title_original": "Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX",
+      "summary_zh": "针对RTX显卡上的扩散模型应用，NVIDIA推出了Torch-TensorRT-RTX工具，旨在优化多数十亿参数变压器的顺序前向传递，从而降低推理延迟，提升视觉AI应用体验。",
+      "key_points": [
+        "优化RTX机器上的扩散模型工作负载。",
+        "显著降低多变压器前向传递的推理延迟。"
+      ],
+      "ai_insight": "端侧和本地工作站的AI推理加速对于实时生成式视觉应用至关重要，软件优化正不断释放硬件潜能。",
+      "source_name": "NVIDIA Technical Blog",
+      "source_url": "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx",
+      "published_at": "2026-12-17T16:00:00Z",
+      "importance": 4,
+      "tags": [
+        "TensorRT",
+        "GPU",
+        "扩散模型",
+        "推理加速"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "f381f40f6028cf08",
+      "category": "finance",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "摩根大通为其近1.1万名财富顾问配备大量AI代理",
+      "title_original": "JPMorgan's bankers for the ultra rich are getting a small army of AI agents",
+      "summary_zh": "摩根大通正在为其近11,000名财富顾问每人配备超过25个AI代理组成的系统，该系统旨在模拟顶级银行家的行为模式，以提升理财业务效率。",
+      "key_points": [
+        "近1.1万名财富顾问将获得AI代理支持。",
+        "系统旨在复刻顶尖银行家的业务行为。"
+      ],
+      "ai_insight": "金融机构正加速将垂直AI代理深入部署至一线业务场景，以规模化复制专家经验并降低运营成本。",
+      "source_name": "CNBC Technology",
+      "source_url": "https://cnbc.com/2026/12/17/jpmorgan-wealth-management-ai-agents.html",
+      "published_at": "2026-12-17T14:30:01Z",
+      "importance": 4,
+      "tags": [
+        "金融科技",
+        "AI Agent",
+        "财富管理"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "3fb60aac79222d4d",
+      "category": "geopolitics",
+      "related_categories": [],
+      "title_zh": "美国国会罕见推翻总统否决，爱泼斯坦档案法案正式生效",
+      "title_original": "New Epstein files bill becomes law after US Congress overrides Trump veto",
+      "summary_zh": "在总统否决数小时后，美国国会罕见地投票推翻了否决，使爱泼斯坦档案相关法案正式成为法律。此前特朗普曾以保护受害者隐私为由对该法案行使否决权。",
+      "key_points": [
+        "美国国会成功推翻总统对法案的否决。",
+        "爱泼斯坦档案解密相关法案正式成为法律。"
+      ],
+      "ai_insight": "美国立法与行政分支在敏感政治议题上的罕见公开对抗，体现了当前政治生态的高度撕裂与制衡。",
+      "source_name": "BBC World News",
+      "source_url": "https://bbc.co.uk/news/articles/cqj9mmre7v1mo?at_campaign=rss&at_medium=RSS",
+      "published_at": "2026-12-17T22:21:37Z",
+      "importance": 3,
+      "tags": [
+        "美国政治",
+        "法律",
+        "国会"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "8a0b05a279a3a1da",
+      "category": "geopolitics",
+      "related_categories": [],
+      "title_zh": "埃及与美国支持的委员会达成协议，将训练加沙新民事警察部队",
+      "title_original": "Egypt to train new police force in Gaza after deal with Trump’s Board of Peace",
+      "summary_zh": "特朗普的和平委员会及美国支持的巴勒斯坦管理机构与埃及签署协议，将由埃及负责为加沙地带训练一支新的民事警察部队，作为替代哈马斯统治安全安排的一部分。",
+      "key_points": [
+        "埃及将为加沙地带训练新的民事警察部队。",
+        "属于取代哈马斯统治后的安全过渡安排。"
+      ],
+      "ai_insight": "中东地区战后政治与安全重构进入实质性落地阶段，多方安全合作机制正在逐步建立。",
+      "source_name": "The Guardian World",
+      "source_url": "https://theguardian.com/world/2026/dec/17/gaza-police-egypt-trump",
+      "published_at": "2026-12-17T21:58:47Z",
+      "importance": 3,
+      "tags": [
+        "地缘政治",
+        "中东局势",
+        "安全协议"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "fcf327afe5310e74",
+      "category": "ai",
+      "related_categories": [
+        "finance"
+      ],
+      "title_zh": "消息称OpenAI因供应链复杂性推迟智能音箱发布",
+      "title_original": "OpenAI reportedly delays smart speaker as it mulls potential business use",
+      "summary_zh": "据报道，OpenAI已将原定于今年发布的智能音箱设备发布时间推迟至2027年3月或4月。该设备预计售价超过300美元，形状类似甜甜圈，运行高级模型交互。",
+      "key_points": [
+        "智能音箱发布时间推迟至2027年春季。",
+        "推迟原因与供应链复杂性有关。"
+      ],
+      "ai_insight": "AI大厂在探索硬件形态时面临供应链与成本的现实挑战，消费级智能硬件落地节奏有所放缓。",
+      "source_name": "Ars Technica AI",
+      "source_url": "https://arstechnica.com/gadgets/2026/12/openai-reportedly-delays-smart-speaker-as-it-mulls-potential-business-use",
+      "published_at": "2026-12-17T21:45:45Z",
+      "importance": 3,
+      "tags": [
+        "OpenAI",
+        "智能硬件",
+        "消费电子"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "eaf935eecdbff368",
+      "category": "science",
+      "related_categories": [],
+      "title_zh": "物理学家成功合成由39个碳原子组成的纳米级圣诞树结构",
+      "title_original": "Celebrate the holidays with this nanoscale Christmas tree",
+      "summary_zh": "国际伊比利亚纳米技术实验室等机构的物理学家合成了一种由39个碳原子组成的纳米级分子，形状呈圣诞树状。研究人员利用量子状态模拟为其赋予了节日色彩，展示了纳米石墨烯片段的精确制造能力。",
+      "key_points": [
+        "成功合成39个碳原子的纳米圣诞树分子。",
+        "展示了纳米级石墨烯结构的精准加工能力。"
+      ],
+      "ai_insight": "纳米材料合成与量子状态可视化的结合，体现了分子级工程在精确操控原子层面的高超水平。",
+      "source_name": "Ars Technica Science",
+      "source_url": "https://arstechnica.com/science/2026/12/celebrate-the-holidays-with-this-nanoscale-christmas-tree",
+      "published_at": "2026-12-17T20:51:14Z",
+      "importance": 3,
+      "tags": [
+        "纳米技术",
+        "材料科学",
+        "量子物理"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "d2147777830e4396",
+      "category": "semiconductor",
+      "related_categories": [],
+      "title_zh": "LG发布45英寸5K Tandem OLED显示屏，峰值亮度达1700尼特",
+      "title_original": "LG's 45-inch 5K Tandem OLED pumps peak brightness to 1700 nits",
+      "summary_zh": "LG推出了UltraGear 45GX950C显示器，采用45英寸Tandem OLED面板，具备5K2K分辨率及165Hz刷新率，峰值亮度提升至1700尼特。",
+      "key_points": [
+        "采用Tandem OLED面板，分辨率5K2K。",
+        "峰值亮度达到1700尼特，刷新率165Hz。"
+      ],
+      "ai_insight": "串联OLED技术在高阶显示器领域的应用进一步提升了亮度与色彩表现，满足专业与高端游戏需求。",
+      "source_name": "Tom's Hardware",
+      "source_url": "https://tomshardware.com/monitors/gaming-monitors/lgs-45-inch-tandem-oled-pumps-peak-brightness-to-1700-nits-ultragear-45gx950c-boasts-5k2k-resolution-and-an-ai-powered-assistant",
+      "published_at": "2026-12-17T19:41:22Z",
+      "importance": 3,
+      "tags": [
+        "OLED",
+        "硬件",
+        "显示器"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "b70260d4f8a55460",
+      "category": "computing",
+      "related_categories": [],
+      "title_zh": "Elastic CEO探讨云服务商故障根源：可观测性数据极度杂乱",
+      "title_original": "When you can see everything, why is an outage so hard to explain?",
+      "summary_zh": "随着2026年大型软件和云服务故障频发，Elastic CEO指出，云厂商排查故障困难的主要原因之一在于“可观测性数据是所有数据中最杂乱的”，给根本原因分析带来了巨大挑战。",
+      "key_points": [
+        "云提供商重大故障数量持续增加。",
+        "可观测性数据的复杂性和杂乱性阻碍了故障排查。"
+      ],
+      "ai_insight": "企业云基础设施的复杂性飙升使得故障排查成为运维痛点，提升可观测性数据的结构化处理能力刻不容缓。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/elastic-metrics-cloud-outages",
+      "published_at": "2026-12-17T15:30:00Z",
+      "importance": 3,
+      "tags": [
+        "云计算",
+        "可观测性",
+        "系统运维"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "b741be6457a10d8c",
+      "category": "computing",
+      "related_categories": [],
+      "title_zh": "systemd 263发布：引入Rust编写程序的初步支持",
+      "title_original": "systemd 263 Released With Initial Rust Code & Other New Additions",
+      "summary_zh": "Linux初始化系统systemd 263稳定版发布。这是该项目首个允许使用Rust编程语言编写程序的版本，不过核心代码尚未完全转为Rust。",
+      "key_points": [
+        "systemd 263稳定版正式发布。",
+        "首次引入对Rust编写程序的初步支持。"
+      ],
+      "ai_insight": "系统级软件逐步引入内存安全语言Rust，标志着底层基础设施向现代安全规范稳步迈进。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/systemd-263",
+      "published_at": "2026-12-17T15:13:01Z",
+      "importance": 3,
+      "tags": [
+        "systemd",
+        "Rust",
+        "Linux",
+        "系统安全"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "f622967c2fb735b7",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "GCC 17编译器合并ACEv2、AVX10.3及Intel新平台支持",
+      "title_original": "GCC 17 Compiler Merges ACEv2 + AVX10.3, Intel Razor Lake & Coral Rapids Support",
+      "summary_zh": "开源编译器GCC 17预计于2027年初发布17.1稳定版，近期合并了多项重要更新，包括ACEv2和AVX10.3指令集支持，以及对Intel Razor Lake和Coral Rapids芯片的支持。",
+      "key_points": [
+        "GCC 17合并AVX10.3与ACEv2指令集支持。",
+        "新增Intel Razor Lake和Coral Rapids架构支持。"
+      ],
+      "ai_insight": "主流编译工具链对下一代硬件特性的提前适配，为未来计算平台的性能释放奠定了基础。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/GCC-17-Adds-Razor-Lake-Coral",
+      "published_at": "2026-12-17T11:11:37Z",
+      "importance": 3,
+      "tags": [
+        "编译器",
+        "GCC",
+        "指令集",
+        "Intel"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "f44733d690446f66",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Linux 7.5内核开发预览：将引入AMD RDNA5与Intel D系列GPU默认支持",
+      "title_original": "Linux 7.5 To See Many Exciting Features: AMD RDNA5, Intel GPU D Series Default, AI Agent Skills",
+      "summary_zh": "在Linux 7.4即将稳定发布之际，Linux 7.5内核合并窗口的预览显示，其将带来包括AMD RDNA5支持、Intel GPU D系列默认支持以及AI Agent相关功能在内的多项更新。",
+      "key_points": [
+        "Linux 7.5将引入AMD RDNA5架构支持。",
+        "包含Intel GPU D系列默认驱动支持。"
+      ],
+      "ai_insight": "开源操作系统内核持续跟进最新硬件架构，同时开始在系统级融合AI代理相关技能。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/Linux-7.5-Feature-Preview",
+      "published_at": "2026-12-17T01:58:21Z",
+      "importance": 3,
+      "tags": [
+        "Linux",
+        "内核",
+        "AMD",
+        "Intel"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "fddf7091f40abcf8",
+      "category": "ai",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Datasette发布re2正则插件0.2a0版本并支持Datasette Agent",
+      "title_original": "datasette-enrichments-re2 0.2a0",
+      "summary_zh": "Datasette推出datasette-enrichments-re2 0.2a0版本，允许使用Google的re2库对SQLite数据运行正则表达式转换。新版本增加了对Datasette Agent的提示支持及编辑预览功能。",
+      "key_points": [
+        "支持通过Google re2库对SQLite进行正则处理。",
+        "新增对Datasette Agent的集成与配置提示。"
+      ],
+      "ai_insight": "轻量级数据分析工具正深度融合AI Agent能力，简化结构化数据的自动化清洗与提取流程。",
+      "source_name": "Simon Willison's Weblog",
+      "source_url": "https://simonwillison.net/2026/Dec/17/datasette-enrichments-re2",
+      "published_at": "2026-12-17T01:02:01Z",
+      "importance": 3,
+      "tags": [
+        "SQLite",
+        "AI Agent",
+        "开源工具",
+        "数据处理"
+      ],
+      "extensions": {}
+    }
+  ]
+}

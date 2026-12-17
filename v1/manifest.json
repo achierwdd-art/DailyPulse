@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T22:26:54Z",
+  "updated_at": "2026-12-17T22:26:43Z",
   "timezone": "Asia/Shanghai",
-  "latest_edition_id": "2026-12-17",
-  "latest_date": "2026-12-17",
+  "latest_edition_id": "2026-12-18",
+  "latest_date": "2026-12-18",
   "latest_path": "latest.json",
-  "latest_edition_path": "editions/2026-12/2026-12-17.json",
+  "latest_edition_path": "editions/2026-12/2026-12-18.json",
   "latest_archive_month": "2026-12",
   "months_index_path": "archive/months.json",
   "status_path": "status/latest_run.json",
-  "article_count": 23,
-  "headline_preview": "全球科技每日速览：AI决策模型激增、OpenAI发布GPT-6.3 Astra及三星扩大美国芯片投资",
-  "content_sha256": "ce0ae12cd2171025c9cc463737a9a62fd5e072573b8b9a40ffe4294fd66c1fad"
+  "article_count": 20,
+  "headline_preview": "全球科技与宏观动态速览：AI多模型协作、开源模型演进、硬件升级及相关地缘政治博弈",
+  "content_sha256": "de41860c181e7904612ee4e085920ba3bc0bc4c9376be13a917d2b5bdbc62d1a"
 }
