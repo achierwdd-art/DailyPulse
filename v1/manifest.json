@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T22:26:43Z",
+  "updated_at": "2026-12-18T22:26:06Z",
   "timezone": "Asia/Shanghai",
-  "latest_edition_id": "2026-12-18",
-  "latest_date": "2026-12-18",
+  "latest_edition_id": "2026-12-19",
+  "latest_date": "2026-12-19",
   "latest_path": "latest.json",
-  "latest_edition_path": "editions/2026-12/2026-12-18.json",
+  "latest_edition_path": "editions/2026-12/2026-12-19.json",
   "latest_archive_month": "2026-12",
   "months_index_path": "archive/months.json",
   "status_path": "status/latest_run.json",
-  "article_count": 20,
-  "headline_preview": "全球科技与宏观动态速览：AI多模型协作、开源模型演进、硬件升级及相关地缘政治博弈",
-  "content_sha256": "de41860c181e7904612ee4e085920ba3bc0bc4c9376be13a917d2b5bdbc62d1a"
+  "article_count": 25,
+  "headline_preview": "OpenAI发布GPT-Live-1.2与Intelligent UI，Google推出Gemini Helium，Anthropic设立1亿美元生物学研究基金",
+  "content_sha256": "87a132bc3330d5150c619b2a46a814d296c6419530182893b90c9133ffecc530"
 }
