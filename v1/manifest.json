@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T22:26:06Z",
+  "updated_at": "2026-12-19T22:22:51Z",
   "timezone": "Asia/Shanghai",
-  "latest_edition_id": "2026-12-19",
-  "latest_date": "2026-12-19",
+  "latest_edition_id": "2026-12-20",
+  "latest_date": "2026-12-20",
   "latest_path": "latest.json",
-  "latest_edition_path": "editions/2026-12/2026-12-19.json",
+  "latest_edition_path": "editions/2026-12/2026-12-20.json",
   "latest_archive_month": "2026-12",
   "months_index_path": "archive/months.json",
   "status_path": "status/latest_run.json",
-  "article_count": 25,
-  "headline_preview": "OpenAI发布GPT-Live-1.2与Intelligent UI，Google推出Gemini Helium，Anthropic设立1亿美元生物学研究基金",
-  "content_sha256": "87a132bc3330d5150c619b2a46a814d296c6419530182893b90c9133ffecc530"
+  "article_count": 23,
+  "headline_preview": "全球科技与宏观要闻速览：Anthropic发布Rattle验证语言，英伟达推出更模块化Dynamo",
+  "content_sha256": "c56ca14e478754ca9959fb48c8acf86fef77129dfc3568b7c0b36f873f6d69fe"
 }
