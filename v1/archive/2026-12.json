@@ -1,8 +1,17 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "updated_at": "2026-12-19T22:22:51Z",
+  "updated_at": "2026-12-20T22:34:43Z",
   "editions": [
+    {
+      "edition_id": "2026-12-21",
+      "date": "2026-12-21",
+      "generated_at": "2026-12-20T22:34:43Z",
+      "article_count": 25,
+      "headline_preview": "美国会参议院通过多项AI芯片出口管制法案，Bun 1.5 正式发布并引入 AOT 编译",
+      "edition_path": "editions/2026-12/2026-12-21.json",
+      "content_sha256": "1f3ff2717d317a5cc23a847f0d7401542193694b2cb5e1a23eb8db93f15b0f0f"
+    },
     {
       "edition_id": "2026-12-20",
       "date": "2026-12-20",
