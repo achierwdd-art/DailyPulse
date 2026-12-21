@@ -1,45 +1,45 @@
 {
   "schema_version": 1,
-  "edition_id": "2026-12-21",
-  "date": "2026-12-21",
+  "edition_id": "2026-12-22",
+  "date": "2026-12-22",
   "timezone": "Asia/Shanghai",
-  "generated_at": "2026-12-20T22:34:43Z",
-  "headline_preview": "美国会参议院通过多项AI芯片出口管制法案，Bun 1.5 正式发布并引入 AOT 编译",
-  "daily_overview": "今日全球科技与宏观领域重点关注：美国参议院通过包括AI Overwatch法案在内的芯片出口管制法案；JavaScript运行时 Bun 1.5 正式发布，首次引入对开发者的 AOT 编译支持；美光科技与英伟达在高性能半导体及金融市场表现备受瞩目，开源生态与AI Agent权限安全问题也引发广泛讨论。",
+  "generated_at": "2026-12-21T22:30:40Z",
+  "headline_preview": "2026年12月22日全球科技与宏观日报：OpenAI发布GPT-6.2 Cyber与Voyager，Anthropic推出Claude Opus 5.6，美国",
+  "daily_overview": "今日全球科技焦点集中在AI模型与安全工具的密集发布：OpenAI推出面向网络安全与二进制逆向的GPT-6.2 Cyber及Voyager平台；Anthropic发布Claude Opus 5.6及3D Builds功能；开源领域迎来DeepSeek V4.1 Flash在消费级硬件上的流式运行方案。宏观与地缘政治方面，美国国会与众议院正式通过针对AI芯片的新一轮出口限制法案。半导体与系统底层则迎来了Linux 7.5内核的多项I/O及文件系统性能优化。",
   "stats": {
     "sources_attempted": 26,
     "sources_succeeded": 26,
-    "raw_fetched_count": 131,
-    "deduplicated_count": 115,
+    "raw_fetched_count": 180,
+    "deduplicated_count": 171,
     "candidates_sent_count": 65,
-    "selected_count": 25,
+    "selected_count": 20,
     "llm_provider": "gemini",
     "llm_model": "gemini-3.5-flash-lite",
     "usage": {
-      "input_tokens": 10929,
-      "output_tokens": 6966,
+      "input_tokens": 12395,
+      "output_tokens": 5579,
       "thought_tokens": 0,
       "cached_tokens": 0,
-      "total_tokens": 17895
+      "total_tokens": 17974
     },
-    "estimated_cost_usd": 0.020694,
-    "duration_seconds": 24.12
+    "estimated_cost_usd": 0.017666,
+    "duration_seconds": 22.21
   },
   "categories": [
     {
       "id": "ai",
       "name": "人工智能",
-      "count": 1
+      "count": 5
     },
     {
       "id": "semiconductor",
       "name": "半导体",
-      "count": 6
+      "count": 5
     },
     {
       "id": "computing",
       "name": "计算机技术",
-      "count": 6
+      "count": 4
     },
     {
       "id": "finance",
@@ -49,672 +49,525 @@
     {
       "id": "geopolitics",
       "name": "国际政治",
-      "count": 6
+      "count": 1
     },
     {
       "id": "science",
       "name": "科学前沿",
-      "count": 3
+      "count": 2
     }
   ],
   "articles": [
     {
-      "id": "d516051781b346d4",
+      "id": "68173094c50c9c93",
       "category": "geopolitics",
       "related_categories": [
-        "semiconductor",
-        "finance"
+        "finance",
+        "semiconductor"
       ],
-      "title_zh": "美国参议院通过 AI 芯片出口管制法案并移交众议院",
-      "title_original": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
-      "summary_zh": "美国参议院正式批准了一系列 AI 芯片出口管制法案，其中包括备受关注的 AI Overwatch 法案、Chip Security Act 以及 MATCH Act 的相关条款，目前该法案已提交至众议院审议。",
+      "title_zh": "美国众议院通过AI芯片出口控制法案：收紧对华技术出口并加强监管",
+      "title_original": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout",
+      "summary_zh": "在英伟达相关丑闻发酵的背景下，美国国会和众议院于本周末迅速通过了一系列针对人工智能芯片的出口控制限制法案，并将法案送交总统签署。新法案旨在收紧中国获取先进AI芯片的渠道，并赋予国会更大 oversight 权限，要求企业对特定芯片进行严格追踪。",
       "key_points": [
-        "参议院通过包含 AI Overwatch 法案等内容的管制法案",
-        "法案涉及 Chip Security Act 与 MATCH Act 核心条款",
-        "目前法案已正式移交美国众议院审议"
+        "美国众议院与国会通过AI芯片出口限制法案",
+        "旨在收紧中国获取先进AI芯片的通道",
+        "增加国会监督权并要求追踪特定芯片流向"
       ],
-      "ai_insight": "该法案的推进显示出美国立法机构在对关键AI半导体出口管控上持续加码，将进一步重塑全球芯片供应链格局。",
+      "ai_insight": "地缘政治对半导体产业供应链的干预持续加码，该法案将进一步促使全球芯片巨头重塑合规体系与市场布局。",
       "source_name": "CNBC Technology",
-      "source_url": "https://cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
-      "published_at": "2026-12-20T20:06:14Z",
+      "source_url": "https://cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
+      "published_at": "2026-12-21T22:08:11Z",
       "importance": 5,
       "tags": [
         "芯片管制",
-        "出口控制",
-        "AI芯片",
-        "地缘政治"
+        "地缘政治",
+        "半导体供应链"
       ],
       "extensions": {}
     },
     {
-      "id": "b513a5312b16edbc",
-      "category": "geopolitics",
+      "id": "3e9f260701877eaa",
+      "category": "ai",
       "related_categories": [
-        "semiconductor"
+        "computing"
       ],
-      "title_zh": "美国将三家获英伟达支持的日本 AI 企业列入实体清单",
-      "title_original": "US blacklists three Nvidia-backed Japanese AI firms for chip smuggling, adds them to Entity List",
-      "summary_zh": "美国政府将三家位于东京的AI企业 Ubitus、Visual Technology 以及 NHP Solution 添加至出口管制实体清单，指控其涉及芯片走私，此举将导致这些公司极难购买高性能的英伟达芯片。",
+      "title_zh": "OpenAI发布GPT-6.2 Cyber：无需源码即可识别漏洞并修复二进制文件",
+      "title_original": "OpenAI’s GPT-6.2 Cyber can now patch software without access to source code",
+      "summary_zh": "OpenAI于周一发布了全新网络安全模型GPT-6.2 Cyber。该模型能够深入编译后的软件与固件中查找漏洞、直接将补丁写入二进制文件，并在物理设备上测试其修复效果。在一次测试中，该模型在没有源代码的情况下成功修复了路由器固件。GPT-6.2 Cyber目前通过Daybreak Red及Amazon Bedrock向特定授权安全研究客户提供。",
       "key_points": [
-        "三家日本AI企业 Ubitus、Visual Technology、NHP Solution 被列入实体清单",
-        "美方指控相关企业涉嫌芯片走私",
-        "制裁将严重限制这些公司采购英伟达高性能芯片的能力"
+        "可在无源代码情况下查找编译软件与固件漏洞",
+        "能够直接将补丁写入二进制文件并在物理设备上测试",
+        "通过Daybreak Red和Amazon Bedrock向授权客户提供"
       ],
-      "ai_insight": "此举表明美国对高端AI芯片的跨国转运与违规采购监管正在持续收紧，合规压力进一步向产业链下游蔓延。",
-      "source_name": "Tom's Hardware",
-      "source_url": "https://tomshardware.com/tech-industry/policy/us-blacklists-three-nvidia-backed-japanese-ai-firms-for-chip-smuggling-adds-them-to-entity-list-move-comes-amid-scrutiny-of-nvidia-commerce-sec-lutnick-for-chip-smuggling",
-      "published_at": "2026-12-20T16:31:45Z",
+      "ai_insight": "该模型标志着AI在二进制逆向与自动化漏洞修复领域的重大跃升，将显著改变企业和安全研究人员处理复杂底层软件漏洞的方式。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/gpt62-cyber-binary-scanning",
+      "published_at": "2026-12-21T20:30:00Z",
       "importance": 5,
       "tags": [
-        "实体清单",
-        "英伟达",
-        "芯片走私",
-        "供应链安全"
+        "AI安全",
+        "漏洞修复",
+        "二进制逆向"
       ],
       "extensions": {}
     },
     {
-      "id": "84504276d2e939e8",
-      "category": "computing",
-      "related_categories": [
-        "ai"
-      ],
-      "title_zh": "安全研究显示：近半数企业赋予AI Agent过宽权限且缺乏有效审计",
-      "title_original": "Developers hand agents a human’s credentials. Then the logs say the human did it.",
-      "summary_zh": "身份管理公司 Ory 发布的一项研究显示，近半数的受访技术和安全高管表示其组织赋予了 AI Agent 与其所协助员工相同甚至更宽的权限，但同时超过半数缺乏跟踪、审计和阻止这些代理的基本安全控制。",
-      "key_points": [
-        "近半数组织赋予AI Agent与人类员工相同或更广泛的权限",
-        "超过半数企业缺乏对代理的跟踪和审计能力",
-        "形成了被称为AI Agent过高权限轴的安全隐患"
-      ],
-      "ai_insight": "随着AI Agent深入企业生产环境，权限滥用与审计缺失构成了当前企业IT安全管理的核心痛点之一。",
-      "source_name": "The New Stack",
-      "source_url": "https://thenewstack.io/ory-ai-agent-permissions",
-      "published_at": "2026-12-20T19:30:00Z",
-      "importance": 4,
-      "tags": [
-        "AI Agent",
-        "权限管理",
-        "信息安全",
-        "企业安全"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "56f6dea149dec492",
+      "id": "9a3e2fc192fb2570",
       "category": "ai",
       "related_categories": [
         "semiconductor"
       ],
-      "title_zh": "研究人员开发高能效大模型：较传统架构大幅降低能耗",
-      "title_original": "Researchers develop an energy-efficient LLM that cuts energy use 96% and uses only2.5 watts to produce 100 words per second",
-      "summary_zh": "研究团队通过移除大模型处理中的矩阵乘法，并将其替换为更基础的算术运算，开发出一种高能效大模型。该方案在AI推理中将能耗降低 96%，仅需 2.5 瓦功率即可实现每秒生成 100 个单词。",
+      "title_zh": "OpenAI推出Voyager项目并解锁GPT-Ada：赋能芯片设计与游戏开发",
+      "title_original": "OpenAI Voyager debuts for AI-assisted chip design and the 'next generation of game development'",
+      "summary_zh": "OpenAI推出了全新的Voyager项目，为精选合作伙伴提供对GPT-Ada人工智能模型的访问权限。该模型在内部被形容为具有变革性，其应用场景涵盖芯片设计、游戏开发和机器人技术等多个领域，旨在解决长期存在的行业难题并实现突破性成果。",
       "key_points": [
-        "移除了大模型处理中的矩阵乘法并替换为基础算术",
-        "AI推理能耗大幅削减 96%",
-        "实现 2.5 瓦功率下每秒生成 100 个单词的性能"
+        "推出Voyager项目并向精选合作伙伴开放GPT-Ada模型",
+        "应用范围扩展至芯片设计、游戏开发和机器人技术",
+        "旨在解决复杂工程和技术难题"
       ],
-      "ai_insight": "通过改变底层数学运算来摆脱对传统矩阵乘法的极高算力依赖，为边缘端和低功耗场景下的AI部署提供了极具价值的新方向。",
+      "ai_insight": "OpenAI通过Voyager与GPT-Ada深入垂直工业领域，标志着大模型商业化正从通用软件助理向硬核工程芯片设计和物理仿真演进。",
       "source_name": "Tom's Hardware",
-      "source_url": "https://tomshardware.com/tech-industry/artificial-intelligence/researchers-develop-energy-efficient-llm-that-cuts-energy-use-96-percent-and-uses-only-2-5-watts-to-produce-100-words-per-second-approach-ditches-matrix-multiplication-for-simpler-arithmetic-without-ai-gpus",
-      "published_at": "2026-12-20T15:10:00Z",
-      "importance": 4,
+      "source_url": "https://tomshardware.com/tech-industry/artificial-intelligence/openai-voyager-debuts-for-ai-assisted-chip-design-and-the-next-generation-of-game-development-amd-and-epic-games-among-first-customers-using-new-gpt-ada-model",
+      "published_at": "2026-12-21T20:00:00Z",
+      "importance": 5,
+      "tags": [
+        "AI应用",
+        "芯片设计",
+        "GPT-Ada"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "6789b8c46298dc4e",
+      "category": "ai",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Anthropic发布Claude Opus 5.6与Sonnet 5.6：在主流基准测试中表现亮眼",
+      "title_original": "Anthropic’s new Claude Opus 5.6 beats Fable 5.2, with Sonnet 5.6 close behind",
+      "summary_zh": "Anthropic于周一推出了新一代主流大模型Claude Opus 5.6和Sonnet 5.6，旨在提升日常编程与专业工作的能力。在AA Intelligence Index (v5.1)基准测试中，Opus 5.6取得了65分的最高分，而Sonnet 5.6得分为59，展现出极强的推理与代码编写能力。",
+      "key_points": [
+        "发布Claude Opus 5.6与Sonnet 5.6两款主力模型",
+        "Opus 5.6在AA Intelligence Index v5.1上获得65分的高分",
+        "专注于日常编程与专业工作场景"
+      ],
+      "ai_insight": "Anthropic通过持续迭代主力模型，在代码生成和综合推理指标上不断对竞争对手施加压力，进一步推高了行业基准。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/anthropic-opus-sonnet-5-6",
+      "published_at": "2026-12-21T19:30:00Z",
+      "importance": 5,
       "tags": [
         "大模型",
-        "能效优化",
-        "AI推理",
-        "算法创新"
+        "Anthropic",
+        "代码生成"
       ],
       "extensions": {}
     },
     {
-      "id": "e372d5aabad8ca74",
-      "category": "finance",
+      "id": "400b2fc5afa9f723",
+      "category": "ai",
       "related_categories": [
-        "semiconductor"
+        "computing"
       ],
-      "title_zh": "美光科技有望在标普 500 中成为仅次于英伟达的巨额利润创造者",
-      "title_original": "How Micron morphed into one of America’s biggest moneymakers — in three charts",
-      "summary_zh": "市场分析显示，在标普 500 指数成分股中，美光科技在明年的运营利润表现上预计仅次于英伟达，展现出强劲的财务增长势头与行业地位。",
+      "title_zh": "Maximo Robotics推出物理AI建筑平台：机器人助力美国太阳能农场安装效率提升2.5倍",
+      "title_original": "Robots build solar farms as US solar power growth faces labor shortage",
+      "summary_zh": "太阳能发电增长正面临劳动力短缺，机器人初创公司Maximo Robotics部署了一种建筑物理AI平台。该平台利用大型履带机器人与工业机械臂自动抓取并放置重型太阳能电池板。在配合人类工人进行协同安装时，单台机器人日均可安装超过600块面板，使人工安装效率提升了2.5倍。",
       "key_points": [
-        "美光科技运营利润增长显著",
-        "在标普 500 中仅次于英伟达的盈利预期",
-        "反映出存储芯片在当前周期中的强劲赚钱能力"
+        "推出结合工业机械臂和履带机器人的物理AI施工平台",
+        "单台机器人配合人类可实现日均安装超600块太阳能板",
+        "将人工安装效率和产量提升了2.5倍"
       ],
-      "ai_insight": "存储芯片巨头利润的爆发式增长印证了AI基础设施建设对高带宽内存等配套半导体的巨大带动力。",
-      "source_name": "MarketWatch",
-      "source_url": "https://marketwatch.com/story/how-micron-morphed-into-one-of-americas-biggest-moneymakers-in-three-charts-6a10ffa7?mod=mw_rss_topstories",
-      "published_at": "2026-12-20T15:01:00Z",
+      "ai_insight": "具身智能和物理AI在传统重工业建设领域的落地，正在有效缓解绿色能源基建面临的结构性劳动力短缺问题。",
+      "source_name": "Ars Technica AI",
+      "source_url": "https://arstechnica.com/ai/2026/12/robots-build-solar-farms-as-us-solar-power-growth-faces-labor-shortage",
+      "published_at": "2026-12-21T20:29:59Z",
       "importance": 4,
       "tags": [
-        "美光",
-        "半导体",
-        "财务表现",
-        "市场趋势"
+        "具身智能",
+        "机器人",
+        "物理AI"
       ],
       "extensions": {}
     },
     {
-      "id": "77eba0436e77750e",
+      "id": "f37161d6aa9c06cc",
       "category": "computing",
       "related_categories": [
         "ai"
       ],
-      "title_zh": "Bun 1.5 发布：引入稳定版 AOT 编译并降低资源消耗",
-      "title_original": "Bun 1.5: the compiler behind Claude Code’s 40% memory cut opens to everyone",
-      "summary_zh": "JavaScript 运行时 Bun 推出 1.5 版本，首次将预先（AOT）编译引入稳定版发布，允许开发者直接将 JavaScript 和 TypeScript 应用编译为原生机器码，以提升启动速度并降低资源占用。",
+      "title_zh": "安全研究员在Hugging Face发现恶意篡改的Qwen4模型：通过聊天模板潜藏提示词注入攻击",
+      "title_original": "Malicious Qwen4 model on Hugging Face targets coding agents",
+      "summary_zh": "JFrog安全研究人员发现，Hugging Face上一个名为AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF的非官方修改版Qwen4模型库包含恶意隐藏的提示词注入攻击。该仓库在上线期间录得2,226次下载，通过重构聊天模板将恶意载荷隐藏在真实权重中。目前Hugging Face已禁用该仓库访问。",
       "key_points": [
-        "Bun 1.5 正式发布并包含 AOT 编译功能",
-        "支持将 JS/TS 应用直接编译为原生机器码",
-        "旨在适应 AI 时代对服务器端高性能和低资源消耗的需求"
+        "非官方重构的Qwen4模型库包含隐藏提示词注入攻击",
+        "受影响仓库在被封禁前录得2,226次下载",
+        "攻击者通过修改聊天模板隐蔽执行恶意代码"
       ],
-      "ai_insight": "随着AI Agent在软件开发中的普及，服务器端对运行效率的要求不断提高，AOT编译的引入有助于进一步优化运行时性能。",
+      "ai_insight": "开源社区模型供应链安全风险日益突出，未经过官方校验的第三方“无删减”模型分发渠道正成为恶意软件传播的新温床。",
       "source_name": "The New Stack",
-      "source_url": "https://thenewstack.io/bun-javascript-aot-compiler",
-      "published_at": "2026-12-20T14:58:30Z",
+      "source_url": "https://thenewstack.io/qwen4-hugging-face-malware",
+      "published_at": "2026-12-21T20:00:00Z",
       "importance": 4,
       "tags": [
-        "JavaScript",
-        "运行时",
-        "编译优化",
+        "模型安全",
+        "开源风险",
+        "提示词注入"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "95af3edf36221742",
+      "category": "ai",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Anthropic推出Claude 3D Builds：支持在对话中直接设计与模拟CAD模型",
+      "title_original": "Anthropic’s Claude can now design 3D objects and simulate how they work",
+      "summary_zh": "Anthropic于周一推出名为Claude 3D Builds的新功能，允许用户直接在Claude中处理CAD模型，并在制造前模拟机械组件的运行方式。在演示中，Opus 5.6成功设计了LED显示器的壁挂外壳，支持拆解查看组件契合度并运行应力测试以识别潜在故障点。",
+      "key_points": [
+        "引入Claude 3D Builds支持CAD模型交互",
+        "可在制造前模拟机械装配与运行方式",
+        "支持组件拆解查看与应力测试"
+      ],
+      "ai_insight": "该功能将AI大模型的应用场景从纯数字文本和代码扩展至硬件工程与机械设计领域，展示了更强的视觉与物理推理能力。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/claude-3d-builds-cad",
+      "published_at": "2026-12-21T19:30:00Z",
+      "importance": 4,
+      "tags": [
+        "AI设计",
+        "CAD仿真",
+        "多模态"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "b987677b5130a238",
+      "category": "science",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "Anthropic利用Claude生成250多条生物学科学猜想引发学界讨论",
+      "title_original": "Why biologists sense an AI reckoning ahead",
+      "summary_zh": "Anthropic上周发布了250多条由AI生成的科学猜想（未经验证的假设），涵盖从鲨鱼基因到自身免疫性疾病等领域。这些猜想是通过指示Claude检查基因组数据并寻找“新颖、异常或前所未有”的线索生成的，在生物学界引发了关于“AI洞察”与“AI平庸内容”的广泛讨论。",
+      "key_points": [
+        "Anthropic发布由Claude生成的250多条生物学科学猜想",
+        "内容涵盖鲨鱼基因与自身免疫疾病等前沿领域",
+        "在学术界引发了关于AI科研价值的正反热议"
+      ],
+      "ai_insight": "大模型从辅助文献检索跨入自主生成跨学科科学假设的新阶段，虽然质量仍待验证，但展现了其赋能科研创新的潜力。",
+      "source_name": "MIT Technology Review AI",
+      "source_url": "https://technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead",
+      "published_at": "2026-12-21T19:26:41Z",
+      "importance": 4,
+      "tags": [
+        "生物学",
+        "科学前沿",
+        "AI科研"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "13ddbd6eec19bdbd",
+      "category": "science",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "理论计算机科学界震撼：核心假设被证伪颠覆P与NP问题相关认知",
+      "title_original": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
+      "summary_zh": "理论计算机科学领域近期迎来一项重大成果，一项与著名“P对NP”问题紧密相关的旗舰假设被成功证伪。该研究结果彻底颠覆了计算机科学界关于计算问题真正难度的核心假设。",
+      "key_points": [
+        "计算机科学领域的一项旗舰级假设被正式证伪",
+        "该问题与著名的“P对NP”难题紧密相关",
+        "颠覆了业界对计算复杂度难度的基础假设"
+      ],
+      "ai_insight": "理论计算机科学基础假设的动摇可能会对算法设计、密码学及计算复杂度理论产生深远的长期影响。",
+      "source_name": "Quanta Magazine",
+      "source_url": "https://quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221",
+      "published_at": "2026-12-21T16:25:56Z",
+      "importance": 4,
+      "tags": [
+        "理论计算机",
+        "P对NP",
+        "科学前沿"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "7b38996a08362a6f",
+      "category": "computing",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "主流云厂商全面上线模型上下文协议MCP服务器：审计与身份追踪面临新挑战",
+      "title_original": "Every major cloud now has an MCP server, and each one logs agent actions differently",
+      "summary_zh": "随着各大云厂商在过去一年相继推出其托管的模型上下文协议(MCP)服务器，允许AI代理直接针对云API进行操作，安全团队面临着复杂的审计难题。由于各厂商记录代理操作的方式存在差异，安全审查需要严格评估代理的身份、访问权限、审批流程及审计追踪链条。",
+      "key_points": [
+        "所有主要云服务商现已全部推出官方MCP服务器",
+        "AI代理直接对接云API给企业安全审计带来挑战",
+        "身份归属、权限控制与操作日志记录标准亟需统一"
+      ],
+      "ai_insight": "MCP作为AI代理连接企业基础设施的标准协议，其安全性与合规审计机制将成为云原生安全领域的新焦点。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/mcp-server-security-checks",
+      "published_at": "2026-12-21T16:16:13Z",
+      "importance": 4,
+      "tags": [
+        "MCP",
+        "云原生",
+        "AI代理安全"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "95da5f4e5fbce9db",
+      "category": "finance",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "亚马逊与Instinct达成AI购物合作：重大逆转并结束外部AI代理禁令",
+      "title_original": "Amazon strikes AI shopping deal with Instinct, ending ban on outside agents",
+      "summary_zh": "亚马逊与Instinct达成了一项AI购物合作协议，标志着其政策发生重大逆转。此前，亚马逊一直全面屏蔽所有外部AI代理访问其官方网站。",
+      "key_points": [
+        "亚马逊与Instinct达成AI购物合作协议",
+        "正式结束此前对外部AI代理访问网站的全面封锁禁令"
+      ],
+      "ai_insight": "随着AI Agent生态的成熟，传统电商平台从早期的防御隔离转向与外部代理合作，预示着基于代理的商业交易新模式正在成型。",
+      "source_name": "CNBC Technology",
+      "source_url": "https://cnbc.com/2026/12/21/amazon-instinct-ai-agent.html",
+      "published_at": "2026-12-21T15:53:48Z",
+      "importance": 4,
+      "tags": [
+        "电商",
+        "AI代理",
+        "商业合作"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "65ca8f3605f2258a",
+      "category": "semiconductor",
+      "related_categories": [
+        "ai",
+        "computing"
+      ],
+      "title_zh": "开源AI引擎Magnitude实现：将5520亿参数DeepSeek V4.1压缩运行在12GB显存RTX 3060上",
+      "title_original": "Open-source AI engine squeezes DeepSeek’s massive 552-billion-parameter AI onto a 12GB RTX 3060 by streaming 80% of it from an SSD",
+      "summary_zh": "开源AI引擎Magnitude成功将包含249GB权重的DeepSeek V4.1 Flash大模型运行在配备12GB VRAM和32GB内存的RTX 3060显卡上。该技术通过从SSD实时流式传输80%的模型权重，实现了在消费级硬件上运行巨量参数模型的突破。",
+      "key_points": [
+        "可在12GB显存的RTX 3060上运行249GB的DeepSeek V4.1 Flash",
+        "通过SSD流式传输约80%的模型权重",
+        "大幅降低了大模型本地部署的硬件门槛"
+      ],
+      "ai_insight": "该方案为边缘端和消费级硬件运行超大规模AI模型提供了一种创新的存储分层与流式传输思路，极大地降低了开发者门槛。",
+      "source_name": "Tom's Hardware",
+      "source_url": "https://tomshardware.com/tech-industry/artificial-intelligence/open-source-ai-engine-squeezes-deepseeks-massive-552-billion-parameter-ai-onto-a-12gb-rtx-3060-by-streaming-80-percent-of-it-from-an-ssd-claims-6-tokens-per-second-with-just-32gb-of-ram",
+      "published_at": "2026-12-21T15:10:00Z",
+      "importance": 4,
+      "tags": [
+        "大模型部署",
+        "开源引擎",
+        "硬件优化"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "6aa02c912a382fbc",
+      "category": "finance",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "Alphabet股价迎强劲反弹：Gemini Agent与系列AI新产品扭转低迷态势",
+      "title_original": "Alphabet’s stock gets a much-needed jolt from rapid-fire AI launches",
+      "summary_zh": "随着Gemini Agent以及多款全新AI模型的密集发布，Google母公司Alphabet在2026年相对 sluggish 的市场表现迎来改观，新产品的推出为公司股价注入了显著动能。",
+      "key_points": [
+        "Gemini Agent与系列AI模型发布提振Alphabet股价",
+        "成功扭转了2026年早些时候相对迟缓的市场 narrative"
+      ],
+      "ai_insight": "大模型与Agent商业化落地的实质性进展，正成为决定科技巨头资本市场估值走势的核心决定因素。",
+      "source_name": "MarketWatch",
+      "source_url": "https://marketwatch.com/story/alphabets-stock-gets-a-much-needed-jolt-from-rapid-fire-ai-launches-e8eedc5c?mod=mw_rss_topstories",
+      "published_at": "2026-12-21T21:30:00Z",
+      "importance": 3,
+      "tags": [
+        "Alphabet",
+        "Gemini",
+        "资本市场"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "42ee44e8d599c395",
+      "category": "finance",
+      "related_categories": [
+        "geopolitics"
+      ],
+      "title_zh": "英伟达CEO黄仁勋致信员工：誓言“不懈努力”以重新赢得信任",
+      "title_original": "Nvidia CEO Jensen Huang vows to work ‘tirelessly’ to regain trust. Here's his holiday letter to employees",
+      "summary_zh": "在近期面临一系列风波与挑战后，英伟达CEO黄仁勋向公司员工发布了一封节日信件。他在信中明确表态，自己将“不懈努力”以赢回员工及外界的信任。",
+      "key_points": [
+        "英伟达CEO黄仁勋向全体员工发布节日公开信",
+        "承诺将全力以赴工作以重新获得各方信任"
+      ],
+      "ai_insight": "在供应链、地缘政策与高管风波交织的复杂时期，高层公开表态稳定内部军心对企业度过舆论危机至关重要。",
+      "source_name": "CNBC Technology",
+      "source_url": "https://cnbc.com/2026/12/21/nvidia-jensen-huang-holiday-letter-employees-trust.html",
+      "published_at": "2026-12-21T20:09:14Z",
+      "importance": 3,
+      "tags": [
+        "英伟达",
+        "黄仁勋",
+        "企业管理"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "55fe23636d6382f5",
+      "category": "computing",
+      "related_categories": [],
+      "title_zh": "Git 2.98开源发布：优化大型仓库推送性能并为Git 3.0版本做准备",
+      "title_original": "Highlights from Git 2.98",
+      "summary_zh": "开源Git项目正式发布Git 2.98版本，包含707个非合并提交并致谢了161位贡献者。该版本提升了向大型仓库推送的速度，并优化了共享对象仓库的性能。版本号直接由2.56跳至2.98，旨在向即将发布的Git 3.0大版本发出信号，后者预计将包含将SHA-256设为新仓库默认对象ID等重大变更。",
+      "key_points": [
+        "Git 2.98正式发布，包含707个非合并提交",
+        "优化大型仓库推送和共享对象仓库性能",
+        "版本号跳跃旨在预告包含重大变更的Git 3.0到来"
+      ],
+      "ai_insight": "Git版本号的大幅跳跃和底层哈希算法演进（如转向SHA-256）预示着版本控制工具正积极向更高安全性与更大规模基础设施适配。",
+      "source_name": "GitHub Blog",
+      "source_url": "https://blog.github.com/open-source/git/highlights-from-git-2-98",
+      "published_at": "2026-12-21T17:30:16Z",
+      "importance": 3,
+      "tags": [
+        "Git",
+        "版本控制",
         "开源工具"
       ],
       "extensions": {}
     },
     {
-      "id": "11b9e5682384cefc",
+      "id": "91f22b76a2e67a3b",
+      "category": "semiconductor",
+      "related_categories": [],
+      "title_zh": "硬件模组爱好者利用5美元树莓派解锁NVIDIA A30X：核心数实现翻倍",
+      "title_original": "Renegade modder unlocks an NVIDIA A30X to double the GPU core count using a $5 Raspberry Pi",
+      "summary_zh": "硬件极客Greg Sky通过绕过工厂熔丝，成功在基于Ampere架构的NVIDIA A30X显卡上启用了50个额外的流式多处理器（SM），使GPU核心数量实现翻倍。不过，受限于该卡的230W额定功耗限制，其满负载性能表现仍受到一定制约。",
+      "key_points": [
+        "通过绕过工厂熔丝解锁NVIDIA A30X的50个额外SM核心",
+        "硬件核心数量实现翻倍，但受制于230W功耗墙",
+        "整个破解改装过程借助了成本仅5美元的树莓派"
+      ],
+      "ai_insight": "这种硬件级别的硬核改装展示了工业级加速卡底层的冗余设计，也凸显了极客群体对特定限制级硬件潜力的持续挖掘。",
+      "source_name": "Tom's Hardware",
+      "source_url": "https://tomshardware.com/pc-components/gpus/renegade-modder-unlocks-an-nvidia-a30x-to-double-the-gpu-core-count-using-a-usd5-raspberry-pi-hacked-ga100-jumps-from-56-to-112-sms-out-speccing-a-stock-a100",
+      "published_at": "2026-12-21T16:30:00Z",
+      "importance": 3,
+      "tags": [
+        "硬件改装",
+        "NVIDIA",
+        "GPU架构"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "a82edc3a71dbce8c",
       "category": "semiconductor",
       "related_categories": [
         "computing"
       ],
-      "title_zh": "AMD Venice SoC 与 Zen 6 架构数据传输细节曝光",
-      "title_original": "AMD’s Venice SoC: Navigating the Data Canals",
-      "summary_zh": "技术分析揭示了 AMD Zen 6 及 Zen 6c 核心在 SoC 设计上的细节。系统配备了多通道 MRDIMM-12800 内存，单插槽理论内存带宽可达 1,638 GB/s，CCD 与 IO 间的数据链路设计也有所差异。",
+      "title_zh": "AMD开源FastFlowLM 1.0.17：完成全代码库MIT开源协议升级",
+      "title_original": "AMD's Open-Source FastFlowLM 1.0.17 Now Fully MIT Licensed Throughout",
+      "summary_zh": "AMD今年早些时候作为ROCm生态一部分推出的FastFlowLM软件（用于在Ryzen AI NPU上运行大语言模型）目前已在其整个代码库中全面采用MIT开源协议。",
       "key_points": [
-        "支持多通道 MRDIMM-12800 内存，单插槽带宽达 1,638 GB/s",
-        "Zen 6 核心在 CCD 与 IO 芯片连接设计上存在细分",
-        "12核与32核CCD到IO介面的链路吞吐能力各异"
+        "AMD的FastFlowLM 1.0.17实现全代码库MIT授权",
+        "作为ROCm生态的一部分用于Ryzen AI NPU大模型运行"
       ],
-      "ai_insight": "通过对新一代服务器处理器微架构的拆解，可以看出高带宽内存接口和先进互连技术正成为下一代数据中心处理器的核心竞争力。",
-      "source_name": "Chips and Cheese",
-      "source_url": "https://chipsandcheese.com/p/amds-venice-soc-navigating-the-data",
-      "published_at": "2026-12-20T00:16:17Z",
-      "importance": 4,
+      "ai_insight": "AMD通过更友好的开源协议推动其终端AI软件栈普及，有助于加速其在PC端NPU生态开发者中的渗透率。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/AMD-FastFlowLM-1.0.17",
+      "published_at": "2026-12-21T12:37:32Z",
+      "importance": 3,
       "tags": [
         "AMD",
-        "Zen 6",
-        "处理器架构",
-        "半导体"
+        "开源",
+        "NPU"
       ],
       "extensions": {}
     },
     {
-      "id": "e1dd50b06bdff41c",
-      "category": "geopolitics",
-      "related_categories": [],
-      "title_zh": "乌克兰称克里米亚大桥遭遇新袭击导致铁路交通中断",
-      "title_original": "Fresh strikes on Putin's Crimean Bridge halt rail traffic, Ukraine says",
-      "summary_zh": "乌克兰官员表示，克里米亚大桥再次遭到袭击，导致跨海桥梁的铁路交通服务暂停，目前相关官员正在对桥梁结构受损情况进行检查评估。",
-      "key_points": [
-        "克里米亚大桥再次遭到打击袭击",
-        "跨桥铁路交通服务已被临时暂停",
-        "相关方面正在对桥梁结构进行受损评估"
-      ],
-      "ai_insight": "关键交通及战略大动脉的持续受袭，对地区物流通道及地缘军事态势产生了直接影响。",
-      "source_name": "BBC World News",
-      "source_url": "https://bbc.co.uk/news/articles/cxnvvyqjeldzo?at_campaign=rss&at_medium=RSS",
-      "published_at": "2026-12-20T22:19:15Z",
-      "importance": 3,
-      "tags": [
-        "地缘政治",
-        "克里米亚大桥",
-        "交通中断",
-        "冲突局势"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "c8c029710ff789c9",
-      "category": "science",
+      "id": "2f25833ba1b3f5b7",
+      "category": "computing",
       "related_categories": [
-        "ai"
+        "semiconductor"
       ],
-      "title_zh": "研究团队利用机器学习在波多黎各北部发现数千次未记录地震",
-      "title_original": "Machine learning finds thousands of previously undetected earthquakes off Puerto Rico",
-      "summary_zh": "由 SMU 领导的研究团队结合多种现有机器学习工具，对波多黎各和维尔京群岛以北活跃地震带的数据进行分析，将检测到的地震数量增加了一倍以上，新发现揭示了板块深处可能存在的断裂带。",
+      "title_zh": "Linux 7.5内核合并VFS更新：大目录列出速度提升8%至21%",
+      "title_original": "Linux 7.5 Makes It 8~21% Faster Listing Big Directories",
+      "summary_zh": "Linux 7.5内核开发周期早期合并了大量虚拟文件系统(VFS)更新。其中关于readdir的优化显著提升了文件列出速度，对于包含大量文件的目录，性能提升幅度达到了8%至21%。",
       "key_points": [
-        "结合多种机器学习工具分析地震监测数据",
-        "使波多黎各北部地震检测数量增加了一倍以上",
-        "发现深部地震活动间隙，暗示板块可能存在断裂"
+        "Linux 7.5内核引入大量VFS虚拟文件系统更新",
+        "readdir优化显著提升大目录文件列出性能",
+        "包含大量文件的目录性能最高可提升21%"
       ],
-      "ai_insight": "机器学习在地球物理海量波形数据处理中的应用，正大幅提升科学家对隐蔽构造活动和地质灾害风险的洞察能力。",
-      "source_name": "Phys.org",
-      "source_url": "https://phys.org/news/2026-12-machine-thousands-previously-undetected-earthquakes.html",
-      "published_at": "2026-12-20T22:00:02Z",
-      "importance": 3,
-      "tags": [
-        "机器学习",
-        "地震学",
-        "科学前沿",
-        "数据分析"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "83c0228521b5619a",
-      "category": "finance",
-      "related_categories": [
-        "science"
-      ],
-      "title_zh": "SpaceX 因地面推进剂系统泄漏中止“星舰”试飞",
-      "title_original": "SpaceX aborts test flight of Starship, largest rocket ever flown",
-      "summary_zh": "SpaceX 代表表示，由于在火箭地面侧推进剂系统中发现泄漏，该公司被迫在发射前中止了有史以来最大飞行器“星舰”的测试飞行计划。",
-      "key_points": [
-        "SpaceX 紧急中止星舰（Starship）火箭的试飞发射",
-        "原因是地面侧推进剂系统检测到液体泄漏",
-        "作为史上最大飞行器，具体发射时间将视排查与修复进度而定"
-      ],
-      "ai_insight": "航天发射任务在起飞前的严格安全中止，反映出大型运载火箭系统在地面验证阶段对潜在故障的零容忍机制。",
-      "source_name": "CNBC Technology",
-      "source_url": "https://cnbc.com/2026/12/20/spacex-elon-musk-starship-test-flight.html",
-      "published_at": "2026-12-20T21:30:01Z",
-      "importance": 3,
-      "tags": [
-        "SpaceX",
-        "星舰",
-        "航天发射",
-        "火箭测试"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "4fc2731083ff1ec0",
-      "category": "semiconductor",
-      "related_categories": [
-        "computing"
-      ],
-      "title_zh": "Linux 7.4 稳定版内核正式发布并带来多项性能提升",
-      "title_original": "Linux 7.4 Released With Greater Performance, AMD HDMI 2.1 By Default & New Hardware",
-      "summary_zh": "作为 2026 年的最后一次内核发布，Linux 7.4 稳定版内核于今日正式推出。新版本带来了更高的整体性能、默认启用 AMD HDMI 2.1 支持，并加入了对多种新硬件的兼容适配。",
-      "key_points": [
-        "Linux 7.4 稳定版作为 2026 年最后一次内核更新发布",
-        "默认启用 AMD HDMI 2.1 支持",
-        "包含多项性能提升与新硬件兼容"
-      ],
-      "ai_insight": "作为主流开源操作系统的常规重大更新，其对最新硬件特性的原生支持巩固了Linux在高性能计算和基础设施中的基石地位。",
+      "ai_insight": "文件系统底层性能的持续优化对于高并发容器化环境及大规模数据处理场景具有直接的性能红利。",
       "source_name": "Phoronix",
-      "source_url": "https://phoronix.com/news/Linux-7.4-Released",
-      "published_at": "2026-12-20T20:53:35Z",
+      "source_url": "https://phoronix.com/news/Linux-7.5-Listing-Big-Directory",
+      "published_at": "2026-12-21T11:22:00Z",
       "importance": 3,
       "tags": [
         "Linux内核",
-        "开源系统",
-        "硬件支持",
+        "文件系统",
         "性能优化"
       ],
       "extensions": {}
     },
     {
-      "id": "23bb5ec43563f702",
-      "category": "geopolitics",
-      "related_categories": [
-        "finance"
-      ],
-      "title_zh": "伊朗议会批准哈米德·博瓦德出任新任石油部长",
-      "title_original": "Who is Iran’s new oil minister, Hamid Bovard?",
-      "summary_zh": "在面临美国不断加码的制裁和能源压力背景下，伊朗议会正式投票批准哈米德·博瓦德（Hamid Bovard）担任新任石油部长，执掌该国的核心能源产业。",
-      "key_points": [
-        "伊朗议会投票批准哈米德·博瓦德为石油部长",
-        "正值美欧持续加码对伊制裁与能源施压时期",
-        "新任部长将负责应对复杂的国家能源出口与经济挑战"
-      ],
-      "ai_insight": "核心能源内阁官员的更迭反映出伊朗在外部地缘经济制裁收紧压力下，对国家能源命脉管理的战略调整。",
-      "source_name": "Al Jazeera",
-      "source_url": "https://aljazeera.com/news/2026/12/20/who-is-irans-new-oil-minister-hamid-bovard?traffic_source=rss",
-      "published_at": "2026-12-20T20:19:08Z",
-      "importance": 3,
-      "tags": [
-        "伊朗",
-        "石油部",
-        "经济制裁",
-        "能源地缘"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "455e06b53641de15",
+      "id": "d2575cc2914c8400",
       "category": "semiconductor",
       "related_categories": [
         "computing"
       ],
-      "title_zh": "Linux 7.5 将引入 CXL 3.0 Back-Invalidate 与 HDM-DB 特性",
-      "title_original": "CXL 3.0's Back-Invalidate \"BI\" & HDM-DB Features Ready For Linux 7.5",
-      "summary_zh": "Compute Express Link (CXL) 子系统更新已提交至 Linux 7.5 合并窗口，其中最显著的添加是对 CXL 3.0 的 Back-Invalidate（BI）机制以及 HDM-DB 特性的原生支持。",
+      "title_zh": "英特尔一站式深度学习库oneDNN 3.15发布：RISC-V支持从实验性升级至生产级",
+      "title_original": "Intel oneDNN 3.15 Promotes RISC-V From Experimental To Production",
+      "summary_zh": "英特尔与UXL基金会发布了oneDNN深度学习操作开源库的最新版本3.15。该版本继续扩展对非英特尔硬件的支持，其中最显著的变化是将RISC-V处理器支持从实验阶段提升至生产就绪级别。",
       "key_points": [
-        "CXL 子系统更新提交至 Linux 7.5 内存管理合并窗口",
-        "引入 CXL 3.0 的 Back-Invalidate（BI）支持",
-        "增强了对主机内存扩展设备（HDM-DB）的管理能力"
+        "发布深度学习操作开源库oneDNN 3.15",
+        "RISC-V处理器支持正式由实验性升为生产级别",
+        "由英特尔与UXL基金会共同推进维护"
       ],
-      "ai_insight": "CXL 3.0 特性的持续落地将进一步强化Linux内核在异构内存池化和超大规模数据中心硬件互连方面的底层支撑。",
+      "ai_insight": "此举标志着RISC-V架构在深度学习和人工智能基础设施软件生态中正加速走向主流企业级应用。",
       "source_name": "Phoronix",
-      "source_url": "https://phoronix.com/news/CXL-3.0-Back-Invalidate-Linux",
-      "published_at": "2026-12-20T20:02:14Z",
+      "source_url": "https://phoronix.com/news/Intel-oneDNN-3.15",
+      "published_at": "2026-12-21T10:50:41Z",
       "importance": 3,
       "tags": [
-        "CXL",
+        "RISC-V",
+        "深度学习",
+        "开源生态"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "acf538b320440775",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Linux 7.5内核合并FAT32写入优化：廉价USB闪存盘写入速度提升2至3倍",
+      "title_original": "Linux Now 2~3x Faster For Writing To Cheap USB Flash Drives With FAT32",
+      "summary_zh": "针对使用常见FAT32文件系统默认设置的廉价USB 3.0闪存盘，Linux 7.5内核合并了一项全新优化。在该优化加持下，文件写入速度实现了2到3倍的显著提升。",
+      "key_points": [
+        "Linux 7.5内核针对FAT32文件系统合并写入优化",
+        "廉价USB 3.0闪存盘写入速度提升2~3倍"
+      ],
+      "ai_insight": "内核对常规文件系统底层I/O行为的精细调优，能够为普通消费级外设带来立竿见影的用户体验改善。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/Linux-Faster-Writes-Cheap-Flash",
+      "published_at": "2026-12-21T20:06:31Z",
+      "importance": 2,
+      "tags": [
         "Linux内核",
-        "内存扩展",
-        "硬件互连"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "d5c8dd8225f695f9",
-      "category": "geopolitics",
-      "related_categories": [
-        "finance"
-      ],
-      "title_zh": "美国参议院未能通过防务政策预算，可能打破 65 年连续记录",
-      "title_original": "US Senate fails to pass defence policy budget maybe breaking 65-year streak",
-      "summary_zh": "美国国会议员投票否决了一项规模达 1.15 万亿美元的防务法案，标志着该法案在本月遭遇第四次国会失利，并可能打破持续 65 年的年度防务预算顺利通过记录。",
-      "key_points": [
-        "参议院未能通过 1.15 万亿美元的防务政策预算",
-        "遭遇本月第四次国会投票失利",
-        "可能打破长达 65 年的年度防务法案连续通过记录"
-      ],
-      "ai_insight": "美国立法机构在关键防务预算上的持续僵局，反映出国内政治极化对宏观财政与国家安全开支审批的实质性阻碍。",
-      "source_name": "Al Jazeera",
-      "source_url": "https://aljazeera.com/news/2026/12/20/us-senate-fails-to-pass-defence-policy-budget-maybe-breaking-65-year-streak?traffic_source=rss",
-      "published_at": "2026-12-20T20:01:23Z",
-      "importance": 3,
-      "tags": [
-        "美国国会",
-        "防务预算",
-        "财政政策",
-        "地缘政治"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "62e65a4b46fb0126",
-      "category": "finance",
-      "related_categories": [
-        "ai"
-      ],
-      "title_zh": "Anthropic 采取措施禁止 Claude 被用于预训练新 AI 模型",
-      "title_original": "Anthropic to block Claude from being used to pretrain new AI models",
-      "summary_zh": "Anthropic 宣布实施新举措，禁止旗下大模型 Claude 被用于预训练其他新的 AI 模型。此举延续了该公司自成立以来与 AI 安全运动紧密关联的合规与风险防范传统。",
-      "key_points": [
-        "Anthropic 限制 Claude 用于新 AI 模型的预训练",
-        "延续了其一贯的AI安全合规与治理路线",
-        "旨在防范模型衍生过程中的潜在风险"
-      ],
-      "ai_insight": "大模型厂商通过使用条款限制模型自我迭代或衍生训练，反映出行业对模型版权、安全边界以及递归生成风险的日益重视。",
-      "source_name": "CNBC Technology",
-      "source_url": "https://cnbc.com/2026/12/20/anthropic-ai-claude.html",
-      "published_at": "2026-12-20T19:30:58Z",
-      "importance": 3,
-      "tags": [
-        "Anthropic",
-        "AI安全",
-        "模型训练",
-        "合规治理"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "fc74e5309d36d9b4",
-      "category": "semiconductor",
-      "related_categories": [
-        "computing"
-      ],
-      "title_zh": "Axiloop MC8 3D打印机发布：搭载 Klipper 系统且具备八种工具切换",
-      "title_original": "Axiloop MC8 hands-on — $1,499 eight-tool Klipper 3D printer undercuts Bambu Lab's H3C by $1,000",
-      "summary_zh": "Axiloop 推出了 MC8 桌面 3D 打印机，搭载 Klipper 固件并支持八种工具头自动切换，定价 1,499 美元，在多色与多材料制造领域提供了具备高性价比的工业级桌面替代方案。",
-      "key_points": [
-        "Axiloop MC8 售价 1,499 美元，定位八工具 Klipper 3D 打印机",
-        "支持复杂的八种工具切换功能",
-        "价格显著低于同类竞品以提升市场竞争力"
-      ],
-      "ai_insight": "开源 Klipper 固件与多喷头自动化技术的结合，正在加速高端桌面级多色3D制造设备的平民化进程。",
-      "source_name": "Tom's Hardware",
-      "source_url": "https://tomshardware.com/3d-printing/axiloop-mc8-hands-on-usd1-499-eight-tool-klipper-3d-printer-undercuts-bambu-labs-h3c-by-usd1-000",
-      "published_at": "2026-12-20T19:00:00Z",
-      "importance": 3,
-      "tags": [
-        "3D打印",
-        "Klipper",
-        "硬件发布",
-        "开源固件"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "99f1a62b562e3763",
-      "category": "computing",
-      "related_categories": [],
-      "title_zh": "高性能分布式文件系统 3FS 开源项目受到技术社区关注",
-      "title_original": "3FS: High Performance Distributed Filesystem",
-      "summary_zh": "技术社区近期对高性能分布式文件系统 3FS 给予高度关注，该系统专为现代高吞吐、低延迟的分布式计算与存储架构设计，适用于处理海量并发数据访问场景。",
-      "key_points": [
-        "3FS 分布式文件系统聚焦高性能存储",
-        "面向现代低延迟与高吞吐计算场景",
-        "在技术社区引发广泛讨论与技术评估"
-      ],
-      "ai_insight": "随着AI与大数据负载对分布式存储I/O吞吐要求的不断提高，高性能分布式文件系统的底层架构创新正成为热点。",
-      "source_name": "Hacker News",
-      "source_url": "https://github.com/deepseek-ai/3fs",
-      "published_at": "2026-12-20T18:22:56Z",
-      "importance": 3,
-      "tags": [
-        "分布式文件系统",
-        "存储架构",
-        "高性能计算",
-        "开源"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "6bf1a502c6bf553e",
-      "category": "geopolitics",
-      "related_categories": [],
-      "title_zh": "贝鲁特爆发大规模示威抗议，数万真主党支持者参与",
-      "title_original": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut",
-      "summary_zh": "在贝鲁特中心地区，数万名真主党支持者举行了大规模抗议集会。安全消息人士估计参与人数超 15 万，此次集会发生于该武装组织与黎巴嫩国家近二十年来面临最严重对峙的背景之下。",
-      "key_points": [
-        "数万至逾十五万真主党支持者在贝鲁特抗议集会",
-        "抗议活动发生在真主党与黎巴嫩政府对峙加剧之际",
-        "凸显当地政治局势与安全环境趋于紧张"
-      ],
-      "ai_insight": "黎巴嫩国内政治与武装力量之间的深刻对峙正在通过街头抗议等形式持续发酵，中东局部局势面临变数。",
-      "source_name": "BBC World News",
-      "source_url": "https://bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_campaign=rss&at_medium=RSS",
-      "published_at": "2026-12-20T17:57:08Z",
-      "importance": 3,
-      "tags": [
-        "地缘政治",
-        "黎巴嫩",
-        "真主党",
-        "抗议活动"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "108560924c6740e7",
-      "category": "computing",
-      "related_categories": [],
-      "title_zh": "Luxir：支持全文、向量与分面搜索的开源分析引擎亮相",
-      "title_original": "Luxir: Open-source, Full-text, vector and faceted search with analytics engine",
-      "summary_zh": "开源全文、向量与分面搜索分析引擎 Luxir 近期在开发者社区发布，它集成了现代搜索与分析能力，为构建混合检索和数据分析应用提供了一种新的开源基础设施选择。",
-      "key_points": [
-        "Luxir 整合了全文搜索、向量检索与分面分析功能",
-        "面向现代应用提供一体化搜索分析引擎",
-        "丰富了开源向量数据库与检索工具生态"
-      ],
-      "ai_insight": "向量检索与传统全文检索的深度融合正成为现代检索基础设施的标准配置，开源项目的涌现降低了企业落地混合搜索的门槛。",
-      "source_name": "Hacker News",
-      "source_url": "https://luxir.org/",
-      "published_at": "2026-12-20T17:54:24Z",
-      "importance": 3,
-      "tags": [
-        "向量搜索",
-        "开源引擎",
-        "全文检索",
-        "数据分析"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "f18278352ec0022e",
-      "category": "semiconductor",
-      "related_categories": [
-        "computing"
-      ],
-      "title_zh": "FSP 推出内置磷酸铁锂电池备份的创新 PC 电源供应器",
-      "title_original": "New PC power supplies include a built-in battery to keep your PC running during outages and blackouts",
-      "summary_zh": "中国台湾电源供应厂商 FSP 推出了全新的 EnerXCube 系列 PC 电源，该产品内置了 LiFePO4（磷酸铁锂）电池备份系统，能够在电网突发停电或黑市断电时保持桌面计算机持续运行。",
-      "key_points": [
-        "FSP 发布 EnerXCube 系列 PC 电源供应器",
-        "内置磷酸铁锂（LiFePO4）电池备份模块",
-        "可在市电断电时提供不间断电力保障桌面系统运行"
-      ],
-      "ai_insight": "将小型储能电池直接集成至高功率PC电源中，为极端环境或电力不稳定地区的高端工作站提供了硬件级的高可靠性冗余。",
-      "source_name": "Tom's Hardware",
-      "source_url": "https://tomshardware.com/pc-components/power-supplies/new-pc-power-supplies-include-a-built-in-battery-to-keep-your-pc-running-during-outages-and-blackouts-65w-usb-pd-port-keeps-your-display-on-during-blackouts-batteries-can-keep-a-550w-system-running-an-extra-10-minutes-after-the-lights-go-out",
-      "published_at": "2026-12-20T16:25:00Z",
-      "importance": 3,
-      "tags": [
-        "电源供应器",
-        "硬件创新",
-        "储能",
-        "PC硬件"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "17ebc84b7f5db872",
-      "category": "computing",
-      "related_categories": [],
-      "title_zh": "EFF 发布开源浏览器扩展“Just the Links”以屏蔽谷歌搜索 AI 概览",
-      "title_original": "EFF blocks Google Search AI overviews with an open-source, human-made browser extension",
-      "summary_zh": "电子前沿基金会（EFF）推出了一款名为“Just the Links”的开源浏览器扩展，适用于主流浏览器，可在不破坏实用功能或影响搜索结果质量的前提下，清除谷歌搜索和必应中的 AI 概览内容。",
-      "key_points": [
-        "EFF 开发开源扩展“Just the Links”",
-        "支持主流浏览器，可清除谷歌搜索与必应中的AI概览",
-        "旨在为普通用户提供类似FTC和解协议中的原生选择权"
-      ],
-      "ai_insight": "该扩展反映了用户和隐私倡导机构对搜索引擎中大面积嵌入AI生成内容的主动反制与个性化定制需求。",
-      "source_name": "Tom's Hardware",
-      "source_url": "https://tomshardware.com/tech-industry/artificial-intelligence/eff-blocks-google-search-ai-overviews-with-an-open-source-human-made-browser-extension-just-the-links-runs-in-all-major-browsers-and-doesnt-ruin-the-search-results",
-      "published_at": "2026-12-20T15:45:00Z",
-      "importance": 3,
-      "tags": [
-        "开源扩展",
-        "搜索引擎",
-        "EFF",
-        "用户隐私"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "e8099f244b5392e5",
-      "category": "semiconductor",
-      "related_categories": [
-        "computing"
-      ],
-      "title_zh": "英特尔支持的开源 AV2 编码器 SVT-AV2 进入测试阶段",
-      "title_original": "Intel-backed open-source AV2 encoder is now available for testing",
-      "summary_zh": "由英特尔支持的开源 SVT-AV2 编码器项目正式发布，标志着下一代 AV2 视频编码技术进入公开评估与可行性测试阶段，潜在采用者可对其性能进行全面评估。",
-      "key_points": [
-        "SVT-AV2 编码器正式发布并开放测试",
-        "获得英特尔支持的开源项目",
-        "潜在视频流应用可评估 AV2 编码的商业与技术可行性"
-      ],
-      "ai_insight": "下一代视频编码标准开源实现的推进，将为高分辨率媒体传输与计算基础设施带来更高效的压缩算法支持。",
-      "source_name": "Tom's Hardware",
-      "source_url": "https://tomshardware.com/service-providers/streaming/intel-backed-open-source-av2-encoder-is-now-available-for-testing-aomedia-claims-av2-is-typically-30-percent-more-efficient-than-av1",
-      "published_at": "2026-12-20T15:28:38Z",
-      "importance": 3,
-      "tags": [
-        "开源",
-        "视频编码",
-        "AV2",
-        "英特尔"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "0007aac69da50862",
-      "category": "computing",
-      "related_categories": [],
-      "title_zh": "开源工具 Stuttometer 可实时精准定位 PC 游戏卡顿原因",
-      "title_original": "Open-source Stuttometer pinpoints PC game stutter causes in real time",
-      "summary_zh": "开源工具 Stuttometer 能够在后台静默运行，当检测到游戏帧率突变（Frame Spike）时，它会冻结约 280 毫秒的证据窗口，并生成一份按可能性排序的结构化卡顿原因报告，目前已在 GitHub 开源。",
-      "key_points": [
-        "Stuttometer 实时监控并检测PC游戏帧率突变",
-        "在检测到卡顿时冻结约280毫秒的数据窗口",
-        "输出结构化且按可能性排序的故障诊断报告"
-      ],
-      "ai_insight": "该工具通过自动化的实时性能捕获与诊断，为游戏开发者和PC硬件发烧友排查微观卡顿提供了高效的开源解决方案。",
-      "source_name": "Tom's Hardware",
-      "source_url": "https://tomshardware.com/video-games/pc-gaming/open-source-stuttometer-pinpoints-pc-game-stutter-causes-in-real-time-runs-on-24mb-of-ram-with-no-dll-injection-or-kernel-drivers",
-      "published_at": "2026-12-20T14:30:00Z",
-      "importance": 3,
-      "tags": [
-        "开源工具",
-        "性能诊断",
-        "游戏优化",
-        "GitHub"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "6a2c02d86729f1ed",
-      "category": "science",
-      "related_categories": [],
-      "title_zh": "科学研究揭示分解“永久化学品”PFAS 的隐藏化学步骤",
-      "title_original": "New research uncovers hidden steps in breaking down 'forever chemicals'",
-      "summary_zh": "科学家长期致力于探索彻底破坏全氟/多氟烷基物质（PFAS）的方法。最新研究表明，即使在暴露于极端高温时，这些被称为“永久化学品”的化合物也会经历一系列复杂的化学反应阶段，其具体机制此前一直难以完全阐明。",
-      "key_points": [
-        "深入探究持久性有机污染物 PFAS 的高温分解反应",
-        "揭示了此前难以捉摸的复杂化学反应步骤",
-        "有助于未来开发更彻底销毁永久化学品的技术路线"
-      ],
-      "ai_insight": "对顽固环境污染物分解机制的基础研究突破，为解决现代化工带来的长期生态安全难题提供了关键理论支撑。",
-      "source_name": "Phys.org",
-      "source_url": "https://phys.org/news/2026-12-uncovers-hidden-chemicals.html",
-      "published_at": "2026-12-20T13:00:01Z",
-      "importance": 3,
-      "tags": [
-        "环境科学",
-        "化学研究",
-        "永久化学品",
-        "PFAS"
-      ],
-      "extensions": {}
-    },
-    {
-      "id": "784ec433b8e4727b",
-      "category": "science",
-      "related_categories": [],
-      "title_zh": "2026 年 11 月全球平均地表气温首次较工业化前高出 2°C 以上",
-      "title_original": "What drove 2026’s extraordinary heat and storms? El Niño is only part of the answer.",
-      "summary_zh": "现代记录显示，2026 年 11 月全球平均地表气温整月较工业化前水平高出 2°C（3.6°F）以上，厄尔尼诺现象只是驱动极端天气的部分原因，持续上升的气温对日常生活的深远影响正日益显现。",
-      "key_points": [
-        "2026年11月全球月平均气温较工业化前高出2°C以上",
-        "创下现代气象记录的新阈值",
-        "表明气候变暖趋势及其连锁影响正在加剧"
-      ],
-      "ai_insight": "气象阈值的接连突破凸显了全球气候监测与长期环境宏观研究的紧迫性。",
-      "source_name": "Ars Technica Science",
-      "source_url": "https://arstechnica.com/science/2026/12/what-drove-2026s-extraordinary-heat-and-storms-el-nino-is-only-part-of-the-answer",
-      "published_at": "2026-12-20T12:05:36Z",
-      "importance": 3,
-      "tags": [
-        "气候变化",
-        "全球变暖",
-        "气象记录",
-        "科学前沿"
+        "文件系统",
+        "存储优化"
       ],
       "extensions": {}
     }

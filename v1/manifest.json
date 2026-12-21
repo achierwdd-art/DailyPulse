@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T22:34:43Z",
+  "updated_at": "2026-12-21T22:30:40Z",
   "timezone": "Asia/Shanghai",
-  "latest_edition_id": "2026-12-21",
-  "latest_date": "2026-12-21",
+  "latest_edition_id": "2026-12-22",
+  "latest_date": "2026-12-22",
   "latest_path": "latest.json",
-  "latest_edition_path": "editions/2026-12/2026-12-21.json",
+  "latest_edition_path": "editions/2026-12/2026-12-22.json",
   "latest_archive_month": "2026-12",
   "months_index_path": "archive/months.json",
   "status_path": "status/latest_run.json",
-  "article_count": 25,
-  "headline_preview": "美国会参议院通过多项AI芯片出口管制法案，Bun 1.5 正式发布并引入 AOT 编译",
-  "content_sha256": "1f3ff2717d317a5cc23a847f0d7401542193694b2cb5e1a23eb8db93f15b0f0f"
+  "article_count": 20,
+  "headline_preview": "2026年12月22日全球科技与宏观日报：OpenAI发布GPT-6.2 Cyber与Voyager，Anthropic推出Claude Opus 5.6，美国",
+  "content_sha256": "e9e509e9ef9d15e2c9fd004ebb8287bd7a165d6a96049cb71074b24a21039cd5"
 }
