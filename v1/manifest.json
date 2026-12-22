@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T22:30:40Z",
+  "updated_at": "2026-12-22T22:31:52Z",
   "timezone": "Asia/Shanghai",
-  "latest_edition_id": "2026-12-22",
-  "latest_date": "2026-12-22",
+  "latest_edition_id": "2026-12-23",
+  "latest_date": "2026-12-23",
   "latest_path": "latest.json",
-  "latest_edition_path": "editions/2026-12/2026-12-22.json",
+  "latest_edition_path": "editions/2026-12/2026-12-23.json",
   "latest_archive_month": "2026-12",
   "months_index_path": "archive/months.json",
   "status_path": "status/latest_run.json",
-  "article_count": 20,
-  "headline_preview": "2026年12月22日全球科技与宏观日报：OpenAI发布GPT-6.2 Cyber与Voyager，Anthropic推出Claude Opus 5.6，美国",
-  "content_sha256": "e9e509e9ef9d15e2c9fd004ebb8287bd7a165d6a96049cb71074b24a21039cd5"
+  "article_count": 21,
+  "headline_preview": "Anthropic发布Claude 5.6系列模型，美国国会通过严厉AI芯片出口管制法案",
+  "content_sha256": "9a5dcdcb24bae16467b0fa9b8e96ed093d2c8b0e1868ffc5b588f35826b9332f"
 }
