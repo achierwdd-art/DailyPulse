@@ -1,8 +1,17 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "updated_at": "2026-12-23T22:31:07Z",
+  "updated_at": "2026-12-25T22:31:17Z",
   "editions": [
+    {
+      "edition_id": "2026-12-26",
+      "date": "2026-12-26",
+      "generated_at": "2026-12-25T22:31:17Z",
+      "article_count": 23,
+      "headline_preview": "Linux 7.5内核更新引入多项硬件特性，Claude助力AI智能体显著提升记忆与解码效率",
+      "edition_path": "editions/2026-12/2026-12-26.json",
+      "content_sha256": "459699efe9a9c0899ac02a412a4d0789ad322fdb4f2c38b7ddb04d0d32e24643"
+    },
     {
       "edition_id": "2026-12-24",
       "date": "2026-12-24",

@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T22:31:07Z",
+  "updated_at": "2026-12-25T22:31:17Z",
   "timezone": "Asia/Shanghai",
-  "latest_edition_id": "2026-12-24",
-  "latest_date": "2026-12-24",
+  "latest_edition_id": "2026-12-26",
+  "latest_date": "2026-12-26",
   "latest_path": "latest.json",
-  "latest_edition_path": "editions/2026-12/2026-12-24.json",
+  "latest_edition_path": "editions/2026-12/2026-12-26.json",
   "latest_archive_month": "2026-12",
   "months_index_path": "archive/months.json",
   "status_path": "status/latest_run.json",
-  "article_count": 24,
-  "headline_preview": "2026年12月24日全球科技速览：Rust破局Nvidia GPU性能、Anthropic发布Claude Opus 5.6引发安全与市场震动、Linux 7",
-  "content_sha256": "4844968df503435d4430f378c3fdcf6dd2f2bfd7b79b8c9ec42926a5d8b2f3fe"
+  "article_count": 23,
+  "headline_preview": "Linux 7.5内核更新引入多项硬件特性，Claude助力AI智能体显著提升记忆与解码效率",
+  "content_sha256": "459699efe9a9c0899ac02a412a4d0789ad322fdb4f2c38b7ddb04d0d32e24643"
 }

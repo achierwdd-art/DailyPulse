@@ -1,0 +1,652 @@
+{
+  "schema_version": 1,
+  "edition_id": "2026-12-26",
+  "date": "2026-12-26",
+  "timezone": "Asia/Shanghai",
+  "generated_at": "2026-12-25T22:31:17Z",
+  "headline_preview": "Linux 7.5内核更新引入多项硬件特性，Claude助力AI智能体显著提升记忆与解码效率",
+  "daily_overview": "本日全球科技焦点集中于操作系统内核更新与AI智能体性能提升。Linux 7.5内核针对Intel TDX、AMD ESMTP及RISC-V RVA23支持做出重要调整；AI领域中，Claude等大模型在协助生成记忆和代码调试方面展现出显著的性能提升效果，同时多项开源与硬件架构进展引发行业广泛关注。",
+  "stats": {
+    "sources_attempted": 26,
+    "sources_succeeded": 25,
+    "raw_fetched_count": 140,
+    "deduplicated_count": 134,
+    "candidates_sent_count": 65,
+    "selected_count": 23,
+    "llm_provider": "gemini",
+    "llm_model": "gemini-3.5-flash-lite",
+    "usage": {
+      "input_tokens": 9833,
+      "output_tokens": 6368,
+      "thought_tokens": 0,
+      "cached_tokens": 0,
+      "total_tokens": 16201
+    },
+    "estimated_cost_usd": 0.01887,
+    "duration_seconds": 26.73
+  },
+  "categories": [
+    {
+      "id": "ai",
+      "name": "人工智能",
+      "count": 2
+    },
+    {
+      "id": "semiconductor",
+      "name": "半导体",
+      "count": 10
+    },
+    {
+      "id": "computing",
+      "name": "计算机技术",
+      "count": 2
+    },
+    {
+      "id": "finance",
+      "name": "金融市场",
+      "count": 2
+    },
+    {
+      "id": "geopolitics",
+      "name": "国际政治",
+      "count": 3
+    },
+    {
+      "id": "science",
+      "name": "科学前沿",
+      "count": 4
+    }
+  ],
+  "articles": [
+    {
+      "id": "879e73fdea49a9e0",
+      "category": "geopolitics",
+      "related_categories": [
+        "semiconductor",
+        "finance"
+      ],
+      "title_zh": "中国就美国芯片法案发出全球经济混乱警告，美方承认或引发大规模贸易战",
+      "title_original": "China warns of global economic chaos over US chip law",
+      "summary_zh": "针对美国推出的新芯片相关立法，中国公开警告此举将引发全球经济混乱。同时，美方官员也公开承认，该项立法“极有可能导致大规模贸易战甚至更糟的后果”。",
+      "key_points": [
+        "中国就美国芯片法案潜在影响发出全球经济混乱警告",
+        "美方承认该立法可能引发大规模贸易战"
+      ],
+      "ai_insight": "半导体地缘政治博弈进一步升级，强监管与出口限制政策正对全球半导体供应链、设备制造及宏观金融市场预期产生深远影响。",
+      "source_name": "BBC World News",
+      "source_url": "https://bbc.co.uk/news/articles/c9x22ny8pjpno?at_campaign=rss&at_medium=RSS",
+      "published_at": "2026-12-25T14:01:20Z",
+      "importance": 5,
+      "tags": [
+        "半导体管制",
+        "地缘政治",
+        "中美关系",
+        "芯片法案"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "c7f10c05ac46ee87",
+      "category": "ai",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Claude赋能开源AI智能体：无需重新训练成功将Kimi K3.1 Pro成功率从6.7%提升至77.8%",
+      "title_original": "Claude boosted an open-weight AI agent’s success rate from 6.7% to 77.8% — without retraining it",
+      "summary_zh": "Letta测试显示，Moonshot AI的Kimi K3.1 Pro在FrontierMemory基准测试中表现有限。当使用Anthropic的Claude Opus 5.6来根据早期会话转录本生成记忆时，该模型的测试成功率从原先的6.7%大幅跃升至77.8%，展现出大模型在跨系统记忆整理与外部工具链协同方面的强大效能。",
+      "key_points": [
+        "Kimi K3.1 Pro在FrontierMemory基准中原始通过率为6.7%",
+        "引入Claude Opus 5.6生成记忆后，成功率提升至77.8%",
+        "该提升无需对底层开源大模型进行重新训练"
+      ],
+      "ai_insight": "该测试证明了分层记忆管理与异构大模型协同在AI Agent架构中的决定性作用，展示了利用高阶模型辅助中小型开源模型突破长期记忆瓶颈的可行路径。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/letta-frontiermemory-kimi-benchmark",
+      "published_at": "2026-12-24T20:17:09Z",
+      "importance": 5,
+      "tags": [
+        "AI Agent",
+        "大模型",
+        "开源模型",
+        "记忆管理"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "890491fa6ef33d87",
+      "category": "geopolitics",
+      "related_categories": [
+        "ai",
+        "computing"
+      ],
+      "title_zh": "伊朗警告若战事重启将针对海湾地区的美国关联AI基础设施",
+      "title_original": "Iran threatens US AI infrastructure if war resumes. What is at stake?",
+      "summary_zh": "Al Jazeera报道称，伊朗官方发言人发出明确警告，若美军在地区内重新开展军事行动，其打击目标将扩展至海湾地区所有与美国关联的AI基础设施。",
+      "key_points": [
+        "伊朗警告若战事再起将锁定美关联AI基础设施",
+        "威胁波及海湾地区的人工智能与算力中心"
+      ],
+      "ai_insight": "随着算力和AI数据中心被各方视为核心战略资产，地缘政治冲突的目标正在从传统军事和能源设施向高科技数字基础设施延伸。",
+      "source_name": "Al Jazeera",
+      "source_url": "https://aljazeera.com/news/2026/12/25/iran-threatens-us-ai-infrastructure-if-war-resumes-what-is-at-stake?traffic_source=rss",
+      "published_at": "2026-12-25T22:13:39Z",
+      "importance": 4,
+      "tags": [
+        "地缘政治",
+        "AI Infra",
+        "数据中心",
+        "中东局势"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "2b5a1efcb2128ad7",
+      "category": "finance",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "美国国家安全局警告：AI自我升级能力可能压倒当前安全防御体系",
+      "title_original": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
+      "summary_zh": "市场消息显示，美国国家安全局（NSA）发出警告称，人工智能持续具备的自我改进和递归升级能力，极有可能在未来超越并压倒现有的网络与金融安全防御体系，对资产及数据安全构成潜在系统性威胁。",
+      "key_points": [
+        "NSA警告AI具备的自我改进能力可能超越现有防御",
+        "引发对未来金融账户与关键基础设施安全防线失效的担忧"
+      ],
+      "ai_insight": "当AI具备自主递归优化潜力时，传统的静态防御手段将难以为继，促使监管机构与安全行业加速探索基于博弈论和AI对抗的安全体系。",
+      "source_name": "MarketWatch",
+      "source_url": "https://marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
+      "published_at": "2026-12-25T20:30:00Z",
+      "importance": 4,
+      "tags": [
+        "国家安全",
+        "AI安全",
+        "网络防御",
+        "金融风险"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "357282f8ead54bae",
+      "category": "computing",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "Ruby 4.1发布命令行调试器批处理模式，专为AI编程智能体优化",
+      "title_original": "An AI coding agent was asked to debug a failing Ruby test — it debugged the wrong program instead",
+      "summary_zh": "针对AI编码智能体在调试Ruby应用时常因交互式等待而陷入停滞的问题，Ruby团队发布了Ruby 4.1，并在其命令行调试器rdbg中引入了全新的批处理模式。该模式允许智能体在启动时设置断点并指定每一步运行的命令，从而解决自动化脚本中缺乏人工输入交互的痛点。",
+      "key_points": [
+        "Ruby 4.1正式发布并引入rdbg命令行调试器批处理模式",
+        "专门针对AI编码智能体设计，避免断点等待超时"
+      ],
+      "ai_insight": "随着AI编程Agent深度介入复杂代码库，主流语言和工具链正在加速向非交互式、确定性批处理接口演进，以提升自动化开发工具链的鲁棒性。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/ruby-ai-agent-debugger",
+      "published_at": "2026-12-25T20:09:27Z",
+      "importance": 4,
+      "tags": [
+        "AI Coding",
+        "Ruby",
+        "Developer Tools"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "fd961eea564437d0",
+      "category": "computing",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "Earendil推出多玩家AI编程代理协作工具Pi Roam",
+      "title_original": "Earendil, the team behind Pi, thinks coding agents are too lonely",
+      "summary_zh": "开源AI编码工具Pi背后的团队Earendil推出了一款名为Pi Roam的新工具，旨在打破传统AI编程助手局限于单人、单应用的“孤岛”模式，将Pi编码代理引入支持多人多角色的共享工作空间中，不过其公开Alpha版本目前暂未包含沙箱隔离。",
+      "key_points": [
+        "Earendil发布多人协同AI编程工具Pi Roam",
+        "打破传统单人AI编码助手限制，引入团队共享工作流"
+      ],
+      "ai_insight": "AI编程正在从个人效率工具向团队协同基础设施演进，如何解决多智能体及多人共用代码库时的同步与安全沙箱隔离是当前架构面临的核心挑战。",
+      "source_name": "The New Stack",
+      "source_url": "https://thenewstack.io/pi-roam-agent-multiplayer",
+      "published_at": "2026-12-25T16:16:42Z",
+      "importance": 4,
+      "tags": [
+        "AI Agent",
+        "协同开发",
+        "Pi Roam",
+        "开发者工具"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "51207c3627cec7cb",
+      "category": "science",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "天文学家确认宇宙诞生首个十亿年内存在两座高强度星系工厂",
+      "title_original": "Two intensely star-forming galaxies confirmed in the universe's first billion years",
+      "summary_zh": "由巴黎-萨克莱大学Shuowen Jin领衔的研究团队在arXiv预印本服务器发表论文，确认了宇宙诞生后不到十亿年内的两座极具 luminosities 的尘埃遮蔽星系AzTECC63和S2COS-84，其恒星生成速率分别高达每年2,300倍和1,000倍太阳质量。",
+      "key_points": [
+        "确认宇宙早期大爆炸后十亿年内的两座极端星系",
+        "AzTECC63和S2COS-84星系正以惊人速率产生恒星"
+      ],
+      "ai_insight": "早期宇宙超高恒星生成率星系的发现，对现有宇宙学早期星系演化与暗物质晕模型提出了新的观测约束，彰显了现代天文观测技术的突破。",
+      "source_name": "Phys.org",
+      "source_url": "https://phys.org/news/2026-12-intensely-star-galaxies-universe-billion.html",
+      "published_at": "2026-12-25T14:30:01Z",
+      "importance": 4,
+      "tags": [
+        "天文学",
+        "星系演化",
+        "宇宙学"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "2158cc2ddfb2d124",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Ruby 4.1发布：引入更快的ZJIT、降低内存占用并支持后量子密码",
+      "title_original": "Ruby 4.1 Released With Faster ZJIT, Lower RAM Use & PQC",
+      "summary_zh": "Ruby编程语言按惯例在圣诞节期间发布了年度重大功能版本Ruby 4.1。新版本对Just-in-Time（JIT）引擎ZJIT进行了速度优化，大幅降低了运行内存占用，并加入了对后量子密码（PQC）的基础支持。",
+      "key_points": [
+        "Ruby 4.1带来更快的ZJIT引擎与更低内存占用",
+        "新增对后量子密码（PQC）的支持"
+      ],
+      "ai_insight": "Ruby 4.1兼顾了传统动态语言运行时的性能调优与面向未来的加密安全升级，展现了语言生态对后量子时代密码学迁移的早期准备。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/Ruby-4.1-Released",
+      "published_at": "2026-12-25T14:00:00Z",
+      "importance": 4,
+      "tags": [
+        "Ruby",
+        "JIT",
+        "后量子密码",
+        "编程语言"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "4e17777b77d3e9c3",
+      "category": "semiconductor",
+      "related_categories": [
+        "finance"
+      ],
+      "title_zh": "Cerebras面临诉讼：指控其全球最大AI芯片磨损速度远超招股书预期",
+      "title_original": "World’s largest AI chip is wearing out far faster than Cerebras told investors, lawsuit alleges",
+      "summary_zh": "根据最新提起的一项诉讼指控，Cerebras的晶圆级AI芯片在实际运行中的磨损速度远快于其在IPO上市文件中向投资者所披露的水平，引发市场对其硬件耐用性与商业化部署成本的担忧。",
+      "key_points": [
+        "诉讼指控Cerebras wafer-scale AI芯片磨损速度超预期",
+        "相关指控涉及其IPO申报文件中的披露数据"
+      ],
+      "ai_insight": "晶圆级超大规模AI芯片在极端算力密度下暴露出物理磨损与可靠性挑战，这可能会对相关硬件厂商的资本市场估值和数据中心大客户的采购决策产生影响。",
+      "source_name": "Tom's Hardware",
+      "source_url": "https://tomshardware.com/tech-industry/artificial-intelligence/worlds-largest-chip-is-wearing-out-far-faster-than-cerebras-told-investors-lawsuit-alleges-short-seller-pegs-real-lifespan-at-1-5-to-2-5-years-wafer-scale-system-measured-idling-at-80-percent-of-its-rated-power-versus-20-percent-for-nvidia-gpus",
+      "published_at": "2026-12-25T12:30:00Z",
+      "importance": 4,
+      "tags": [
+        "AI芯片",
+        "Cerebras",
+        "半导体制造",
+        "硬件可靠性"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "2f6150df54e09a5c",
+      "category": "science",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "詹姆斯·韦布空间望远镜发现正在成型的早期星系团核心“集市”",
+      "title_original": "JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy cluster core",
+      "summary_zh": "借助詹姆斯·韦布空间望远镜（JWST），天文学家在大爆炸后1.7亿年（redshift 3.74处）发现了由五个星系组成的致密群落“The Bazaar”，该系统包含一个大质量中央星系及富含气体的活动黑洞合并体，正逐步演化为最亮星系团核心（BCG）。",
+      "key_points": [
+        "JWST发现红移3.74处的早期星系群“The Bazaar”",
+        "该系统包含活动黑洞合并体，正聚合成星系团核心"
+      ],
+      "ai_insight": "JWST的高灵敏度红外观测正在不断刷新人类对宇宙极早期大型星系结构组装机制的理解，为理解超大质量黑洞与宿主星系共同演化提供关键样本。",
+      "source_name": "Phys.org",
+      "source_url": "https://phys.org/news/2026-12-jwst-bazaar-group-early-galaxies.html",
+      "published_at": "2026-12-24T20:20:05Z",
+      "importance": 4,
+      "tags": [
+        "JWST",
+        "天文学",
+        "黑洞",
+        "星系团"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "9beb675a498c140f",
+      "category": "science",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "华盛顿大学蛋白质设计研究所利用定制蛋白质支架实现原子级矿物晶体生长引导",
+      "title_original": "Custom protein scaffolds guide crystal growth with atomic precision",
+      "summary_zh": "华盛顿大学医学部蛋白质设计研究所的研究人员开发出能够引导无机材料组装的定制蛋白质，成功实现了以原子级别的精确度来控制矿物晶体的生长过程。",
+      "key_points": [
+        "研究所成功开发用于引导无机材料生长的定制蛋白质",
+        "实现了对矿物晶体生长过程的原子级精确控制"
+      ],
+      "ai_insight": "计算蛋白质设计与材料科学的深度交叉，打开了利用生物大分子模板直接构筑纳米半导体与无机功能材料的新大门。",
+      "source_name": "Phys.org",
+      "source_url": "https://phys.org/news/2026-12-custom-protein-scaffolds-crystal-growth.html",
+      "published_at": "2026-12-24T19:00:05Z",
+      "importance": 4,
+      "tags": [
+        "蛋白质设计",
+        "材料科学",
+        "纳米技术",
+        "前沿科学"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "1e70f4c36928be2c",
+      "category": "geopolitics",
+      "related_categories": [
+        "finance"
+      ],
+      "title_zh": "美方斡旋的俄乌圣诞停火协议到期，主要城市暂无重大空袭报告",
+      "title_original": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
+      "summary_zh": "由美国本月初斡旋达成的俄乌短期圣诞停火协议按期结束。作为本月三项涵盖圣诞、新年及东正教圣诞节停火协议的第一项，协议到期后各主要城市暂未收到重大空袭报告。",
+      "key_points": [
+        "美方斡旋的首个俄乌节日短期停火协议结束",
+        "停火期满后暂无主要城市遭受重大打击的报告"
+      ],
+      "ai_insight": "地缘政治局势的短暂缓和虽有利于缓解全球能源市场的短期波动，但深层次的结构性矛盾仍对大宗商品价格与宏观金融预期构成持续扰动。",
+      "source_name": "BBC World News",
+      "source_url": "https://bbc.co.uk/news/articles/cqlyyvv34eydo?at_campaign=rss&at_medium=RSS",
+      "published_at": "2026-12-25T22:23:34Z",
+      "importance": 3,
+      "tags": [
+        "地缘政治",
+        "俄乌冲突",
+        "宏观经济"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "6c3b43daf4f96815",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Mesa 27.0移除Google GFXSTREAM Vulkan虚拟化驱动以专注Venus",
+      "title_original": "Google's GFXSTREAM For Vulkan In VMs Removed For Mesa 27.0 To Focus On Venus",
+      "summary_zh": "在Mesa 27.0的合并中，由Google开发并于两年前上游化的GFXSTREAM Vulkan虚拟机图形驱动实现已被正式移除。移除原因主要是缺乏长期维护，且Mesa内部已有Venus作为替代方案。",
+      "key_points": [
+        "Mesa 27.0正式移除GFXSTREAM Vulkan虚拟化驱动",
+        "转向聚焦于维护表现更成熟的Venus替代方案"
+      ],
+      "ai_insight": "开源图形驱动生态在整合过程中通过清理低维护组件来集中资源，Venus已成为当前虚拟机Vulkan图形虚拟化的主要发展方向。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/Mesa-27.0-Drops-GFXSTREAM",
+      "published_at": "2026-12-25T20:45:15Z",
+      "importance": 3,
+      "tags": [
+        "Mesa",
+        "Vulkan",
+        "虚拟化",
+        "开源驱动"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "75d973606e881af3",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Linux 7.5加入AMD增强型SMT保护（ESMTP）以支持SEV-SNP虚拟机",
+      "title_original": "AMD Enhanced SMT Protection For Guest VMs Now Present In Linux 7.5",
+      "summary_zh": "经过AMD Linux工程师数月的开发，针对SEV-SNP运行虚拟机的增强型SMT保护（ESMTP）功能现已正式并入Linux 7.5内核，进一步提升了客体虚拟机在多线程环境下的安全隔离能力。",
+      "key_points": [
+        "AMD Linux团队完成ESMTP支持开发",
+        "Linux 7.5正式引入客体虚拟机ESMTP支持"
+      ],
+      "ai_insight": "该特性强化了基于硬件虚拟化的多租户环境安全，有助于降低多核共享缓存及SMT带来的潜在侧信道攻击风险。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/AMD-Guest-ESMTP-Linux-7.5",
+      "published_at": "2026-12-25T18:35:51Z",
+      "importance": 3,
+      "tags": [
+        "AMD",
+        "Linux内核",
+        "虚拟机安全"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "913aae224d27e62a",
+      "category": "science",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "国际科研团队发布全新小鼠大脑图谱，提供哺乳动物大脑布线清晰视角",
+      "title_original": "New mouse brain map offers a clearer picture of how mammalian brains are wired",
+      "summary_zh": "由乔治梅森大学等机构参与的国际科研团队发布了全新的小鼠大脑连接图谱，为科学界理解数十亿互联脑细胞如何协同产生运动、记忆与行为提供了更加清晰的结构视图。",
+      "key_points": [
+        "国际团队发布涵盖数十亿脑细胞连接的小鼠大脑新图谱",
+        "有助于深入理解哺乳动物大脑神经元布线与行为机制"
+      ],
+      "ai_insight": "高精度生物神经回路图谱的绘制不仅推动神经科学发展，也为启发类脑计算（Neuromorphic Computing）和人工神经网络架构设计提供了丰富的生物学参考。",
+      "source_name": "Phys.org",
+      "source_url": "https://phys.org/news/2026-12-mouse-brain-clearer-picture-mammalian.html",
+      "published_at": "2026-12-25T16:00:02Z",
+      "importance": 3,
+      "tags": [
+        "神经科学",
+        "大脑图谱",
+        "类脑计算"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "3de799db9ffd42bb",
+      "category": "ai",
+      "related_categories": [
+        "semiconductor"
+      ],
+      "title_zh": "主播利用Claude在20分钟内克隆未发布独立游戏引发行业争议",
+      "title_original": "Streamer clones unreleased indie game with Claude in 20 minutes, spurring backlash",
+      "summary_zh": "知名主播xQc利用AI大模型Claude在短短20分钟内克隆了一款即将登陆Steam的未发布独立游戏，此举引发了原独立游戏开发者的强烈不满和对侵权与行业道德的广泛讨论。",
+      "key_points": [
+        "主播xQc使用Claude在20分钟内克隆未发布独立游戏",
+        "事件引发独立游戏开发者对AI快速仿制行为的担忧与 backlash"
+      ],
+      "ai_insight": "生成式AI大幅降低了软件与游戏原型的开发门槛，但也迅速放大了数字版权、抄袭鉴定以及独立开发者权益保护等亟待解决的法律与伦理问题。",
+      "source_name": "Tom's Hardware",
+      "source_url": "https://tomshardware.com/tech-industry/artificial-intelligence/streamer-clones-unreleased-indie-game-with-claude-in-20-minutes-spurring-backlash-what-if-i-stole-this-guys-game-dev-fears-more-ai-copycats-will-follow",
+      "published_at": "2026-12-25T13:29:07Z",
+      "importance": 3,
+      "tags": [
+        "Claude",
+        "游戏开发",
+        "AI伦理",
+        "版权保护"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "692785b3c8910975",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Linux 7.5内核适配Intel TDX模块尺寸增长并引入全新ABI",
+      "title_original": "Linux 7.5 Adapts To Intel TDX Modules Growing Too Large",
+      "summary_zh": "由于英特尔可信域扩展（TDX）软件模块随着功能增加而不断变大，原有的Linux ABI已无法兼容未来版本。为此，Linux 7.5内核开始适配全新的ABI，以妥善处理不断增长的TDX模块尺寸。",
+      "key_points": [
+        "Intel TDX软件模块因功能增加导致体积膨胀",
+        "Linux 7.5内核引入新ABI以适配扩大的TDX模块"
+      ],
+      "ai_insight": "随着机密计算在云端数据中心和AI隐私保护中的普及，底层虚拟化与安全隔离模块的规模正快速增长，对内核ABI的兼容性与演进提出了更高要求。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/Linux-7.5-Intel-TDX",
+      "published_at": "2026-12-25T13:29:00Z",
+      "importance": 3,
+      "tags": [
+        "Linux内核",
+        "Intel TDX",
+        "机密计算"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "b114f1035ef16ba7",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Linux 7.5简化RISC-V RVA23架构支持状态检测",
+      "title_original": "Linux 7.5 Finally Makes It Easy To Check RISC-V RVA23 Support",
+      "summary_zh": "Linux 7.5中提交的RISC-V架构相关改动，使得用户和系统管理员能够更加简便地检查当前系统及CPU是否支持RVA23配置文件或未来的RISC-V高级标准配置文件。",
+      "key_points": [
+        "Linux 7.5改进RISC-V架构支持检测机制",
+        "支持便捷查询RVA23配置文件支持状态"
+      ],
+      "ai_insight": "此项改进有助于推动RISC-V生态在企业级和通用计算领域的标准化硬件落地，方便软件栈快速适配最新的指令集扩展。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/Linux-7.5-RISC-V",
+      "published_at": "2026-12-25T13:08:00Z",
+      "importance": 3,
+      "tags": [
+        "RISC-V",
+        "Linux内核",
+        "硬件架构"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "81dc6a8b3e175f78",
+      "category": "semiconductor",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "Ampixa Labs将完整文字转语音AI模型压缩至不到3KB的QR码中",
+      "title_original": "AI lab crams an entire text-to-speech AI into a 2,795-byte QR code",
+      "summary_zh": "Ampixa Labs成功将包含8,979个参数的开源sanoTTS文字转语音AI模型完整塞入了一个大小仅为2,795字节的单个QR二维码中，实现了极致的极简模型分发。",
+      "key_points": [
+        "sanoTTS文字转语音模型参数量为8,979个",
+        "整个模型被完整编码进大小为2,795字节的QR码中"
+      ],
+      "ai_insight": "这一极致压缩案例展示了微型专用神经网络在极限存储条件下的可行性，为边缘计算与极小化内嵌AI提供了极具极客精神的探索范例。",
+      "source_name": "Tom's Hardware",
+      "source_url": "https://tomshardware.com/tech-industry/artificial-intelligence/nepal-based-ai-lab-squeezes-a-text-to-speech-model-into-a-single-qr-code-all-2-795-bytes-load-from-the-square-itself-with-no-model-download",
+      "published_at": "2026-12-25T13:00:00Z",
+      "importance": 3,
+      "tags": [
+        "边缘AI",
+        "模型压缩",
+        "开源模型",
+        "音频AI"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "0f7a97900a51d1e4",
+      "category": "finance",
+      "related_categories": [
+        "ai"
+      ],
+      "title_zh": "安全专家指出AI正加速网络攻击，但黑客依然依赖熟悉的老旧突破战术",
+      "title_original": "AI is accelerating cyberattacks. The playbook looks familiar",
+      "summary_zh": "CNBC报道称，人工智能正在改变网络安全专家的防守与攻击格局，然而网络黑客在实际渗透时，依然大量使用诸如凭证窃取等熟悉而传统的初始突破战术。",
+      "key_points": [
+        "AI技术正在加速黑客的网络攻击效率",
+        "实际攻击中黑客仍普遍采用成熟且传统的入侵手法"
+      ],
+      "ai_insight": "虽然攻击者利用大模型提升了代码混淆和社工效率，但企业防御的底层短板往往依然是传统的身份认证与配置漏洞，安全防护重心仍需回归基础。",
+      "source_name": "CNBC Technology",
+      "source_url": "https://cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html",
+      "published_at": "2026-12-25T12:00:01Z",
+      "importance": 3,
+      "tags": [
+        "网络安全",
+        "AI威胁",
+        "信息安全"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "4eadc1cc5acaa6d6",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "SVT-AV2 v0.1正式打标发布：面向AV2视频格式的CPU高性能编码器",
+      "title_original": "SVT-AV2 v0.1 Tagged As First Official Release",
+      "summary_zh": "继近期开源之后，专注于性能的CPU端AV2视频格式编码器SVT-AV2正式发布了首个官方版本v0.1，旨在为下一代视频压缩标准提供高效的软件实现方案。",
+      "key_points": [
+        "SVT-AV2 v0.1为首个官方正式版本",
+        "专注于CPU端AV2格式的高性能编码"
+      ],
+      "ai_insight": "新一代AV2视频编码标准的软件生态正在加速成型，高性能CPU编码器的早期落地对于超高清流媒体及AI视觉数据集处理具有重要推动作用。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/SVT-AV2-0.1",
+      "published_at": "2026-12-25T07:00:00Z",
+      "importance": 3,
+      "tags": [
+        "AV2",
+        "视频编码",
+        "开源软件"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "e218ff18d46f9485",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Linux 7.5删除67行冗余代码以优化AMD Zen 4及老旧处理器性能",
+      "title_original": "67 Lines Of Code Deleted In Linux 7.5 Helps Performance For AMD Zen 4 & Older",
+      "summary_zh": "在持续开发的Linux 7.5内核x86/mm内存管理分支中，有一项精简了67行代码的补丁脱颖而出，其主要目的是显著提升AMD Zen 4及更早架构处理器的整体运行性能。",
+      "key_points": [
+        "Linux 7.5 x86/mm分支提交精简代码补丁",
+        "旨在提升AMD Zen 4及老旧CPU的性能"
+      ],
+      "ai_insight": "通过移除内存管理子系统中的冗余代码减少指令开销，体现了开源社区对主流处理器架构底层执行效率的持续打磨。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/Linux-7.5-x86-mm",
+      "published_at": "2026-12-24T22:36:25Z",
+      "importance": 3,
+      "tags": [
+        "Linux内核",
+        "AMD Zen 4",
+        "性能优化"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "7f976b577df37d62",
+      "category": "semiconductor",
+      "related_categories": [
+        "computing"
+      ],
+      "title_zh": "Coreboot 26.12发布：更新AI/LLM使用规则并支持新型AMD EPYC主板",
+      "title_original": "Coreboot 26.12 Released With Updated AI Rules, New AMD EPYC Motherboards",
+      "summary_zh": "开源系统固件Coreboot发布26.12版本，带来了针对开源固件代码的各种增强功能，新增了对多款新型AMD EPYC主板的支持，并确立了关于AI与大语言模型使用的新修订规则。",
+      "key_points": [
+        "Coreboot 26.12版本正式发布",
+        "增加对新型AMD EPYC主板的支持并更新AI/LLM使用规则"
+      ],
+      "ai_insight": "开源固件项目正通过规范AI工具在代码贡献中的使用边界来保障代码库质量，同时持续扩展对服务器级现代硬件的支持。",
+      "source_name": "Phoronix",
+      "source_url": "https://phoronix.com/news/Coreboot-26.12-Released",
+      "published_at": "2026-12-24T20:35:27Z",
+      "importance": 3,
+      "tags": [
+        "Coreboot",
+        "开源固件",
+        "AMD EPYC"
+      ],
+      "extensions": {}
+    }
+  ]
+}
